@@ -8,7 +8,7 @@
 <meta name="description" content="3D Kumluca: Kumluca'da ışıklı isim lambası, kişiye özel anahtarlık, figür ve dekoratif ürünler. Kendi tasarımını önizle, WhatsApp'tan sipariş ver.">
 <link rel="icon" href="img/logo.png">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Sora:wght@500;600;700&family=Manrope:wght@400;500;600;700;800&family=Fredoka:wght@600&family=Pacifico&family=Lilita+One&family=Baloo+2:wght@800&family=Dancing+Script:wght@700&family=Lobster&family=Bebas+Neue&family=Righteous&family=Bangers&family=Kaushan+Script&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@500;600;700&family=Manrope:wght@400;500;600;700;800&family=Nunito:wght@900&family=Pacifico&family=Rubik:wght@800&family=Baloo+2:wght@800&family=Dancing+Script:wght@700&family=Lobster&family=Bebas+Neue&family=Righteous&family=Bangers&family=Kaushan+Script&display=swap" rel="stylesheet">
 <style>
 /* VOICE  sıcak, el emeği bir mahalle atölyesi; teknik olarak iddialı
    IDEA   site bir 3D yazıcı gibi davranır: her şey katman katman yükselir, ışıklı ürünler karanlıkta parlar
@@ -821,6 +821,7 @@ function renderProduct(id){
 }
 
 /* ---------- ortak: renkler, sayaçlar ---------- */
+document.addEventListener('input',e=>{const t=e.target;if(t.matches&&t.matches('input[type=text],input:not([type]),textarea')){const v=t.value.normalize('NFC');if(v!==t.value){const p=t.selectionStart;t.value=v;try{t.setSelectionRange(p,p)}catch(_){}}}},true);
 const COLS=[["Turuncu","#ff7a1a"],["Kırmızı","#d7262e"],["Sarı","#ffcc1f"],["Yeşil","#2e9d5b"],["Turkuaz","#14a6a0"],["Mavi","#1b3fd6"],["Açık mavi","#7fb2ff"],["Mor","#7a3fd1"],["Pembe","#e8338a"],["Beyaz","#f4f4f0"],["Gri","#9aa0aa"],["Siyah","#22252b"],["Altın","#c9a24a"]];
 const swatches=(el,list,sel)=>{el.innerHTML=list.map(([n,c],i)=>`<button type="button" style="background:${c}" aria-label="${n}" title="${n}" aria-pressed="${i===sel}" data-i="${i}"></button>`).join('')};
 const pick=(el,fn)=>el.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;el.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));fn(b)});
@@ -830,7 +831,7 @@ const shade=(h,f)=>{const n=parseInt(h.slice(1),16);const c=[n>>16,n>>8&255,n&25
 const lc=s=>s.toLocaleLowerCase('tr');
 
 /* ---------- isim lambası tasarlayıcı ---------- */
-const FONTS=[["Yuvarlak","Fredoka, Manrope, sans-serif",600,40],["El yazısı","Pacifico, cursive",400,46],["Kalın","'Lilita One', Manrope, sans-serif",400,40],["Balon","'Baloo 2', Manrope, sans-serif",800,40],["Zarif","'Dancing Script', cursive",700,48],["Retro","Lobster, cursive",400,44],["Uzun","'Bebas Neue', sans-serif",400,36],["Modern","Righteous, sans-serif",400,40],["Çizgi roman","Bangers, sans-serif",400,38],["Fırça","'Kaushan Script', cursive",400,46]];
+const FONTS=[["Yuvarlak","Nunito, Manrope, sans-serif",900,40],["El yazısı","Pacifico, cursive",400,46],["Kalın","Rubik, Manrope, sans-serif",800,40],["Balon","'Baloo 2', Manrope, sans-serif",800,40],["Zarif","'Dancing Script', cursive",700,48],["Retro","Lobster, cursive",400,44],["Uzun","'Bebas Neue', sans-serif",400,36],["Modern","Righteous, sans-serif",400,40],["Çizgi roman","Bangers, sans-serif",400,38],["Fırça","'Kaushan Script', cursive",400,46]];
 const LIGHTS=[["Sıcak sarı","#ffb52e"],["Gün ışığı","#fff1c9"],["Mor","#c04dff"],["Mavi","#36b6ff"],["Yeşil","#35e07a"],["Pembe","#ff4fa3"],["Kırmızı","#ff3b30"]];
 const L={f:0,t:1,fr:11,li:0,on:true,night:true};
 $('lFont').innerHTML=FONTS.map(([n,f,w],i)=>`<button type="button" class="chip" style="font-family:${f};font-weight:${w};font-size:16px" aria-pressed="${i===0}" data-i="${i}">${n}</button>`).join('');
@@ -894,7 +895,7 @@ function keySvg(name,ci,sh,ic){
    <g transform="translate(8 12)" opacity=".3">${shape.replace(/fill="[^"]+"/,'fill="#000"')}</g>${shape}${shape.replace(/fill="[^"]+"/,'fill="url(#kp)"')}
    <circle cx="${ring[0]}" cy="${ring[1]+(big?14:20)}" r="9" fill="#15110e"/><circle cx="${ring[0]}" cy="${ring[1]-16}" r="26" fill="none" stroke="#e5e8f2" stroke-width="6"/>
    ${hasI&&!big?icon(ic,x+46,y+h/2,tc):''}${hasI&&big?icon(ic,200,215,tc):''}
-   <text x="${tx}" y="${ty}" text-anchor="middle" font-family="Sora,Manrope,sans-serif" font-weight="800" font-size="${f}" fill="${tc}">${esc(name)}</text>`;
+   <text x="${tx}" y="${ty}" text-anchor="middle" font-family="Nunito,Manrope,sans-serif" font-weight="900" font-size="${f}" fill="${tc}">${esc(name)}</text>`;
 }
 function drawKey(){$('kc').innerHTML=keySvg($('kName').value.trim()||'İsim',K.col,K.sh,K.ic);$('kColName').textContent=KC[K.col][0]}
 $('hubKey').innerHTML=`<svg viewBox="30 10 340 270" preserveAspectRatio="xMidYMid meet" style="background:radial-gradient(circle at 50% 40%,#3a312b,#15110e);padding:18px" aria-hidden="true">${keySvg('Elif',0,'oval','kalp')}</svg>`;
@@ -915,7 +916,7 @@ function plateSvg(txt,bg,st,backTxt,showBack){
   const [,bc,tc]=PBG[bg], tr=st==='tr'&&!showBack, x0=tr?122:84;
   const stars=[...Array(12)].map((_,i)=>{const a=i/12*Math.PI*2;return`<circle cx="${103+Math.cos(a)*11}" cy="${100+Math.sin(a)*11}" r="1.6" fill="#ffd21f"/>`}).join('');
   const main=showBack?(backTxt?`<text x="${(84+504)/2}" y="${132}" text-anchor="middle" font-family="Sora,Manrope,sans-serif" font-weight="600" font-size="${backTxt.length>12?30:38}" fill="${tc}">${esc(backTxt)}</text>`:`<text x="294" y="128" text-anchor="middle" font-family="Manrope,sans-serif" font-weight="600" font-size="22" fill="${tc}" opacity=".45">Arka yüz boş</text>`)
-   :`<text x="${(x0+496)/2}" y="140" text-anchor="middle" textLength="${Math.min(496-x0-16,txt.length*36)}" lengthAdjust="spacingAndGlyphs" font-family="'Arial Narrow','Roboto Condensed',Manrope,sans-serif" font-weight="800" font-size="70" fill="${tc}">${esc(txt)}</text>`;
+   :`<text x="${(x0+496)/2}" y="140" text-anchor="middle" textLength="${Math.min(496-x0-16,txt.length*36)}" lengthAdjust="spacingAndGlyphs" font-family="'Bebas Neue','Arial Narrow',sans-serif" font-weight="400" font-size="76" fill="${tc}">${esc(txt)}</text>`;
   return `<g transform="translate(6 10)" opacity=".35"><rect x="40" y="56" width="470" height="128" rx="16" fill="#000"/></g>
   <path d="M40 72a16 16 0 0 1 16-16h438a16 16 0 0 1 16 16v96a16 16 0 0 1-16 16H56a16 16 0 0 1-16-16Z" fill="${bc}"/>
   <rect x="49" y="65" width="452" height="110" rx="10" fill="none" stroke="${tc}" stroke-width="3" opacity=".85"/>
