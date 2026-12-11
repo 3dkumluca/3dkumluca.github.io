@@ -367,11 +367,9 @@ textarea.field{min-height:120px;resize:vertical}
     <div><span class="lbl" id="ltL">Harf rengi: <span id="ltN"></span></span><div class="sw" id="lText" role="group" aria-labelledby="ltL"></div></div>
     <div><span class="lbl" id="lcL">Çerçeve rengi: <span id="lcN"></span></span><div class="sw" id="lFrame" role="group" aria-labelledby="lcL"></div></div>
     <div><span class="lbl" id="llL">Işık rengi: <span id="llN"></span></span><div class="sw" id="lLight" role="group" aria-labelledby="llL"></div></div>
+    <div><span class="lbl" id="lwL">Boyut <span>(genişlik)</span></span><div class="seg" id="lW" role="group" aria-labelledby="lwL"><button type="button" class="chip" data-w="150" aria-pressed="false">15 cm</button><button type="button" class="chip" data-w="200" aria-pressed="true">20 cm</button><button type="button" class="chip" data-w="250" aria-pressed="false">25 cm</button><button type="button" class="chip" data-w="300" aria-pressed="false">30 cm</button></div></div>
     <div><label class="lbl" for="lQty">Adet</label><div class="qty"><button type="button" data-q="-1" data-for="lQty" aria-label="Azalt">−</button><input class="field" id="lQty" type="number" min="1" value="1" inputmode="numeric"><button type="button" data-q="1" data-for="lQty" aria-label="Artır">+</button></div></div>
     <a class="btn btn-or" id="lOrder" href="#siparis">Bu tasarımı sipariş et</a>
-    <div class="f3"><div><span class="lbl" id="lwL">3MF genişliği</span><div class="seg" id="lW" role="group" aria-labelledby="lwL"><button type="button" class="chip" data-w="150" aria-pressed="false">15 cm</button><button type="button" class="chip" data-w="200" aria-pressed="true">20 cm</button><button type="button" class="chip" data-w="250" aria-pressed="false">25 cm</button><button type="button" class="chip" data-w="300" aria-pressed="false">30 cm</button></div></div>
-    <button class="btn btn-soft" type="button" id="l3mf"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11m-5-5 5 5 5-5M4 19h16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>3MF dosyasını indir (deneme)</button>
-    <p class="note" id="l3s" aria-live="polite">Orca Slicer için 3 plaka: kutu (gövde 1. filaman, ışık penceresi 2. filaman), harfler (3. filaman) ve arka kapak (1. filaman). 2. yuvaya şeffaf filaman tak.</p></div>
     <a class="btn btn-soft js-wa" href="#iletisim" data-msg="Merhaba 3D Kumluca, ışıklı isim lambası hakkında bilgi almak istiyorum.">Önce soru sormak istiyorum</a>
   </div>
 </div></div>
@@ -697,7 +695,7 @@ details p{margin:0 0 20px;color:var(--soft);max-width:62ch}
   <div class="wrap">
     <div><h2>Aklındakini anlat, biz basalım.</h2><div class="cta"><a class="btn btn-or" href="#tasarla">Kendin tasarla</a><a class="btn btn-ghost" href="#siparis">Sipariş ver</a></div></div>
     <div><h3>Sayfalar</h3><ul id="fnav"></ul></div>
-    <div><h3>Bize ulaş</h3><ul><li><a class="js-wa" href="#iletisim" data-msg="Merhaba 3D Kumluca, bir ürün hakkında bilgi almak istiyorum." rel="noopener">WhatsApp</a></li><li><a href="https://www.instagram.com/3dkumluca/" rel="noopener">Instagram</a></li><li><a href="#iletisim">Kumluca, Antalya</a></li><li><a href="#panel">Yönetici paneli</a></li></ul></div>
+    <div><h3>Bize ulaş</h3><ul><li><a class="js-wa" href="#iletisim" data-msg="Merhaba 3D Kumluca, bir ürün hakkında bilgi almak istiyorum." rel="noopener">WhatsApp</a></li><li><a href="https://www.instagram.com/3dkumluca/" rel="noopener">Instagram</a></li><li><a href="#iletisim">Kumluca, Antalya</a></li></ul></div>
   </div>
   <div class="copy"><span>© 2026 3D Kumluca</span><span>Kişiye özel 3D baskı ürünleri</span></div>
 </footer>
@@ -842,12 +840,17 @@ function drawLamp(){
   const name=$('lName').value.trim()||'İsim', [,ff,fw,fsw]=FONTS[L.f], tcol=COLS[L.t][1], fcol=COLS[L.fr][1], lcol=LIGHTS[L.li][1];
   const SW=fsw, fs=130, on=L.on;
   const T=(attrs)=>`<text x="0" y="0" text-anchor="middle" font-family="${ff}" font-weight="${fw}" font-size="${fs}" stroke-linejoin="round" stroke-linecap="round" paint-order="stroke" ${attrs}>${esc(name)}</text>`;
-  const body=`<g id="lb">${[18,14,10,6].map(d=>T(`fill="${shade(fcol,-.45)}" stroke="${shade(fcol,-.45)}" stroke-width="${SW}" transform="translate(0 ${d})"`)).join('')}
-   ${T(`fill="${fcol}" stroke="${fcol}" stroke-width="${SW}"`)}
+  let RB='';
+  const mk=()=>`<g id="lb">${[18,14,10,6].map(d=>`<g transform="translate(0 ${d})">${RB.replace('FC',shade(fcol,-.45))}${T(`fill="${shade(fcol,-.45)}" stroke="${shade(fcol,-.45)}" stroke-width="${SW}"`)}</g>`).join('')}
+   ${RB.replace('FC',fcol)}${T(`fill="${fcol}" stroke="${fcol}" stroke-width="${SW}"`)}
    ${on?T(`fill="none" stroke="${lcol}" stroke-width="${SW*.62}" filter="url(#lg)" opacity=".95"`)+T(`fill="none" stroke="${shade(lcol,.55)}" stroke-width="${SW*.38}"`):T(`fill="none" stroke="${shade(fcol,lum(fcol)>.6?-.12:.12)}" stroke-width="${SW*.4}"`)}
    ${T(`fill="${on?shade(tcol,.08):tcol}" stroke="${shade(tcol,-.25)}" stroke-width="2"`)}</g>`;
-  svg.innerHTML=`<defs><filter id="lg" x="-30%" y="-60%" width="160%" height="220%"><feGaussianBlur stdDeviation="9"/></filter><filter id="lh" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="26"/></filter><linearGradient id="rf" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".45"/><stop offset=".6" stop-color="#fff" stop-opacity="0"/></linearGradient><mask id="rm"><rect x="-2000" y="0" width="4000" height="400" fill="url(#rf)"/></mask></defs><g id="halo"></g>${body}<g id="refl"></g>`;
-  const bb=$('lb').getBBox(); if(!bb.width)return;
+  const defs=`<defs><filter id="lg" x="-30%" y="-60%" width="160%" height="220%"><feGaussianBlur stdDeviation="9"/></filter><filter id="lh" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="26"/></filter><linearGradient id="rf" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".45"/><stop offset=".6" stop-color="#fff" stop-opacity="0"/></linearGradient><mask id="rm"><rect x="-2000" y="0" width="4000" height="400" fill="url(#rf)"/></mask></defs><g id="halo"></g>`;
+  svg.innerHTML=defs+mk()+'<g id="refl"></g>';
+  const tb=$('lb').getBBox(); if(!tb.width)return;
+  { const lb=$('lb').querySelector('text:last-child').getBBox(), x0=lb.x-SW*.35, x1=lb.x+lb.width+SW*.35, y0=-SW*.1, y1=lb.y+lb.height+SW/2;
+    RB=`<rect x="${x0}" y="${y0}" width="${x1-x0}" height="${y1-y0}" fill="FC"/>`; svg.innerHTML=defs+mk()+'<g id="refl"></g>'; }
+  const bb=$('lb').getBBox();
   const base=bb.y+bb.height, pad=Math.max(30,bb.width*.06)+SW/2, H=bb.height;
   if(on&&L.night)$('halo').innerHTML=`<ellipse cx="${bb.x+bb.width/2}" cy="${bb.y+H*.55}" rx="${bb.width*.55}" ry="${H*.75}" fill="${lcol}" opacity=".28" filter="url(#lh)"/><ellipse cx="${bb.x+bb.width/2}" cy="${base+6}" rx="${bb.width*.55}" ry="${H*.16}" fill="${lcol}" opacity=".45" filter="url(#lh)"/>`;
   else $('halo').innerHTML=`<ellipse cx="${bb.x+bb.width/2}" cy="${base+4}" rx="${bb.width*.52}" ry="${H*.07}" fill="#000" opacity="${L.night?.6:.18}" filter="url(#lg)"/>`;
@@ -862,27 +865,14 @@ const syncPow=()=>{$('lampPow').setAttribute('aria-pressed',L.on);$('lampPow').t
 $('lampPow').onclick=()=>{L.on=!L.on;syncPow();drawLamp()};
 $('lampScene').onclick=()=>{L.night=!L.night;$('lampScene').textContent=L.night?'Gündüz görünümü':'Gece görünümü';drawLamp()};
 $('lName').addEventListener('input',drawLamp);
-$('lOrder').addEventListener('click',()=>{pre={t:'Işıklı isim lambası',q:$('lQty').value,col:`harf ${lc(COLS[L.t][0])}, çerçeve ${lc(COLS[L.fr][0])}`,d:`Yazı: ${$('lName').value.trim()||'-'}\nYazı stili: ${lc(FONTS[L.f][0])}\nIşık rengi: ${lc(LIGHTS[L.li][0])}`,tz:{tip:'isim-lambasi',yazi:$('lName').value.trim()||'İsim',font:L.f,harf:L.t,cerceve:L.fr,isik:L.li,genislik:l3w}}});
+$('lOrder').addEventListener('click',()=>{pre={t:'Işıklı isim lambası',q:$('lQty').value,col:`harf ${lc(COLS[L.t][0])}, çerçeve ${lc(COLS[L.fr][0])}`,d:`Yazı: ${$('lName').value.trim()||'-'}\nYazı stili: ${lc(FONTS[L.f][0])}\nIşık rengi: ${lc(LIGHTS[L.li][0])}\nBoyut: ${l3w/10} cm genişlik`,tz:{tip:'isim-lambasi',yazi:$('lName').value.trim()||'İsim',font:L.f,harf:L.t,cerceve:L.fr,isik:L.li,genislik:l3w}}});
 if(document.fonts)document.fonts.ready.then(drawLamp);
 
-/* ---------- 3MF indirme ---------- */
+/* ---------- boyut + yardımcılar ---------- */
 let l3w=200;
 $('lW').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;l3w=+b.dataset.w;$('lW').querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b))});
 const loadJs=src=>new Promise((ok,no)=>{if(document.querySelector(`script[src="${src}"]`))return ok();const s=document.createElement('script');s.src=src;s.onload=ok;s.onerror=()=>no(new Error('Dosya yüklenemedi: '+src));document.head.appendChild(s)});
 const tr2a=t=>t.replace(/[çÇ]/g,'c').replace(/[ğĞ]/g,'g').replace(/[ıİ]/g,'i').replace(/[öÖ]/g,'o').replace(/[şŞ]/g,'s').replace(/[üÜ]/g,'u').replace(/[^a-zA-Z0-9]+/g,'-').replace(/^-|-$/g,'').toLowerCase()||'isim';
-$('l3mf').addEventListener('click',async()=>{
-  const st=$('l3s'), btn=$('l3mf'), name=$('lName').value.trim()||'İsim';
-  btn.disabled=true; st.textContent='Model hazırlanıyor…';
-  try{
-    for(const f of ['lib/opentype.min.js','lib/clipper.js','lib/lamp3mf.js'])await loadJs(f);
-    const r=await Lamp3MF.build({text:name,font:L.f,width:l3w,title:`${name} isim lambasi`,colors:{frame:COLS[L.fr][1],light:LIGHTS[L.li][1],text:COLS[L.t][1]}});
-    const fn=`isim-lambasi-${tr2a(name)}-${l3w/10}cm.3mf`, u=URL.createObjectURL(r.blob), a=document.createElement('a');
-    a.href=u;a.download=fn;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),4000);
-    st.textContent=`İndirildi: ${fn} · kutu ${r.size.w} × ${r.size.h} × ${r.size.d} mm`+(r.hole?'':' · kablo deliği için yer bulunamadı, kapağı elle delmelisin');
-  }catch(err){st.textContent='3MF oluşturulamadı: '+err.message+'. Bu özellik 3dkumluca.github.io adresinde çalışır.'}
-  btn.disabled=false;
-});
-
 /* ---------- anahtarlık tasarlayıcı ---------- */
 const KC=COLS.filter(c=>c[0]!=='Gri'&&c[0]!=='Açık mavi');
 const SH=[["oval","Oval"],["kalp","Kalp"],["yildiz","Yıldız"],["kose","Dikdörtgen"]];
@@ -1014,8 +1004,10 @@ function genSvg(id,S){
     o=`<path d="M200 0v52" stroke="#d9b45a" stroke-width="3"/>`+(S.shape==='top'?`<rect x="182" y="52" width="36" height="22" rx="4" fill="#c9a24a"/>`:`<circle cx="200" cy="56" r="7" fill="none" stroke="#d9b45a" stroke-width="4"/>`)+body(sh)+(S.shape==='top'?`<path d="M112 140c50 14 126 14 176 0M112 200c50 14 126 14 176 0" fill="none" stroke="#c9a24a" stroke-width="5"/>`:'')+fitT(a||'İsim',200,S.shape==='agac'?204:178,S.shape==='top'?40:34,S.shape==='top'?170:120,ff,fw,tc)+(b?fitT(b,200,S.shape==='agac'?236:214,20,90,'Sora,sans-serif',600,tc):'');
   }else if(id==='harf-lambasi'){
     const lc2=LIGHTS[S.light][1], t=(a||'A').slice(0,2), fs=t.length>1?150:190, SW=34;
-    const T=(x)=>`<text x="200" y="${t.length>1?205:225}" text-anchor="middle" font-family="${ff}" font-weight="${fw}" font-size="${fs}" stroke-linejoin="round" paint-order="stroke" ${x}>${esc(t)}</text>`;
-    o=`<defs><filter id="gglw" x="-40%" y="-40%" width="180%" height="180%"><feGaussianBlur stdDeviation="9"/></filter><filter id="ghalo" x="-60%" y="-60%" width="220%" height="220%"><feGaussianBlur stdDeviation="30"/></filter></defs>`+(S.on?`<ellipse cx="200" cy="160" rx="150" ry="110" fill="${lc2}" opacity=".25" filter="url(#ghalo)"/>`:'')+[12,8,4].map(d=>T(`fill="${shade(bc,-.45)}" stroke="${shade(bc,-.45)}" stroke-width="${SW}" transform="translate(0 ${d})"`)).join('')+T(`fill="${bc}" stroke="${bc}" stroke-width="${SW}"`)+(S.on?T(`fill="none" stroke="${lc2}" stroke-width="${SW*.6}" filter="url(#gglw)"`)+T(`fill="none" stroke="${shade(lc2,.55)}" stroke-width="${SW*.36}"`):'')+T(`fill="${tc}" stroke="${shade(tc,-.25)}" stroke-width="2"`)+(S.shape==='kalp'?`<path transform="translate(${t.length>1?300:292} 40) scale(1.6)" d="M14 26 3 15a7 7 0 0 1 11-9 7 7 0 0 1 11 9Z" fill="${S.on?lc2:tc}"/>`:'');
+    const by=t.length>1?205:225, tw=t.length*fs*.62;
+    const T=(x)=>`<text x="200" y="${by}" text-anchor="middle" font-family="${ff}" font-weight="${fw}" font-size="${fs}" stroke-linejoin="round" paint-order="stroke" ${x}>${esc(t)}</text>`;
+    const RB=(c,d=0)=>`<rect x="${200-tw/2-SW*.35}" y="${by-SW*.1+d}" width="${tw+SW*.7}" height="${SW*.6}" fill="${c}"/>`;
+    o=`<defs><filter id="gglw" x="-40%" y="-40%" width="180%" height="180%"><feGaussianBlur stdDeviation="9"/></filter><filter id="ghalo" x="-60%" y="-60%" width="220%" height="220%"><feGaussianBlur stdDeviation="30"/></filter></defs>`+(S.on?`<ellipse cx="200" cy="160" rx="150" ry="110" fill="${lc2}" opacity=".25" filter="url(#ghalo)"/>`:'')+[12,8,4].map(d=>RB(shade(bc,-.45),d)+T(`fill="${shade(bc,-.45)}" stroke="${shade(bc,-.45)}" stroke-width="${SW}" transform="translate(0 ${d})"`)).join('')+RB(bc)+T(`fill="${bc}" stroke="${bc}" stroke-width="${SW}"`)+(S.on?T(`fill="none" stroke="${lc2}" stroke-width="${SW*.6}" filter="url(#gglw)"`)+T(`fill="none" stroke="${shade(lc2,.55)}" stroke-width="${SW*.36}"`):'')+T(`fill="${tc}" stroke="${shade(tc,-.25)}" stroke-width="2"`)+(S.shape==='kalp'?`<path transform="translate(${t.length>1?300:292} 40) scale(1.6)" d="M14 26 3 15a7 7 0 0 1 11-9 7 7 0 0 1 11 9Z" fill="${S.on?lc2:tc}"/>`:'');
   }else if(id==='isimli-kalemlik'){
     const pens=`<rect x="150" y="38" width="12" height="90" rx="4" fill="#ff7a1a" transform="rotate(-10 156 100)"/><rect x="194" y="24" width="12" height="100" rx="4" fill="#f4f4f0"/><rect x="236" y="36" width="12" height="90" rx="4" fill="#2e9d5b" transform="rotate(9 242 100)"/>`;
     o=pens+(S.shape==='kare'?body(`<rect x="110" y="96" width="180" height="170" rx="16" fill="${bc}"/>`)+`<rect x="110" y="96" width="180" height="14" rx="7" fill="${shade(bc,.2)}"/>`:shadowOf(`<rect x="110" y="96" width="180" height="170" rx="20" fill="x"/>`)+`<rect x="110" y="104" width="180" height="156" fill="${bc}"/><ellipse cx="200" cy="260" rx="90" ry="16" fill="${bc}"/><rect x="110" y="104" width="180" height="156" fill="url(#gfl)"/><ellipse cx="200" cy="104" rx="90" ry="16" fill="${shade(bc,.2)}"/><ellipse cx="200" cy="104" rx="78" ry="11" fill="${dark}"/>`)+fitT(a||'İsim',200,196,40,150,ff,fw,tc);
