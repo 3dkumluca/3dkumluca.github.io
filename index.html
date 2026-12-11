@@ -1,0 +1,1014 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>3D Kumluca</title>
+<meta name="claude:search" content="Kumluca'daki bir 3D baskı atölyesinin çok sayfalı web sitesi. Ziyaretçi ışıklı isim lambası, kar küresi, Noel figürleri ve anahtarlık gibi ürünlerin gerçek fotoğraflarına bakar, isim lambasını, anahtarlığı ve fotoğraflı ay lambasını canlı önizlemeyle tasarlar ve siparişini WhatsApp mesajı olarak gönderir. Kobalt mavisi bantlar, turuncu ışıltı ve katman katman basılan ev çizimiyle tasarlanmış işletme sitesi.">
+<meta name="description" content="3D Kumluca: Kumluca'da ışıklı isim lambası, kişiye özel anahtarlık, figür ve dekoratif ürünler. Kendi tasarımını önizle, WhatsApp'tan sipariş ver.">
+<link rel="icon" href="img/logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@500;600;700&family=Manrope:wght@400;500;600;700;800&family=Fredoka:wght@600&family=Pacifico&family=Lilita+One&display=swap" rel="stylesheet">
+<style>
+/* VOICE  sıcak, el emeği bir mahalle atölyesi; teknik olarak iddialı
+   IDEA   site bir 3D yazıcı gibi davranır: her şey katman katman yükselir, ışıklı ürünler karanlıkta parlar
+   PICTURE atölyenin gerçek ürün fotoğrafları; canlı önizlemede yanan isim lambası; hero'da basılan ev
+   COLOUR logodaki kobalt mavisi, filament turuncusu ışık, beyaz baskı tablası, gece bantlarında koyu lacivert
+   TYPE   Unbounded başlıklar + Manrope gövde; LAYOUT her sayfa kendi bandıyla açılır, ürün ızgarası, tasarım araçlarında önizleme solda kontroller sağda */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#121010);--ink:light-dark(#1c1917,#f3efe9);--soft:light-dark(#6b645c,#a8a097);--dk:#15110e;--dk2:#1e1915;--night:#15110e;--or:#f0a54a;--glow:#ffc46b;--acc2:light-dark(#b0621a,#f0a54a);--line:light-dark(#ebe6df,#2a2420);--card:light-dark(#f6f3ef,#1c1815);--wa:light-dark(#dcf8c6,#1f4a33);--btn:light-dark(#1c1917,#f0a54a);--btnink:light-dark(#ffffff,#1f1306);--green:#25D366}
+.dark{background:var(--dk);color:#f3efe9;--btn:#f0a54a;--btnink:#1f1306;--card:#221c18;--line:#2f2823;--ink:#f3efe9;--soft:#b3aaa0}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:80px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.6 Manrope,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Sora,Manrope,sans-serif;line-height:1.08;text-wrap:balance;margin:0}
+h1{font-size:clamp(32px,5vw,60px);font-weight:700;letter-spacing:-.035em}
+h2{font-size:clamp(25px,3.4vw,40px);font-weight:600;letter-spacing:-.03em}
+h3{font-size:18px;font-weight:600;letter-spacing:-.01em}
+a{color:inherit}img,video{max-width:100%}
+.wrap{max-width:1240px;margin:0 auto}
+.band{padding:clamp(44px,6.5vw,96px) max(5vw,18px)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:50px;padding:0 24px;border-radius:999px;font:700 16px Manrope,sans-serif;text-decoration:none;border:0;cursor:pointer;color:inherit;background:none;text-align:center}
+.btn-or{background:var(--btn);color:var(--btnink);transition:transform .15s,filter .15s}
+.btn-or:hover,.btn-wa:hover{filter:brightness(1.08);transform:translateY(-1px)}
+.btn-wa{background:var(--green);color:#fff;transition:transform .15s,filter .15s}
+.btn-wa svg{flex:none}
+.btn-ghost{box-shadow:inset 0 0 0 2px currentColor}
+.btn-soft{background:var(--card);color:var(--ink);box-shadow:inset 0 0 0 1px var(--line)}
+:focus-visible{outline:3px solid var(--glow);outline-offset:3px}
+.lede{color:var(--soft);font-size:18px;max-width:62ch;margin:14px 0 0}
+.cta{display:flex;flex-wrap:wrap;gap:14px;margin-top:28px}
+.ph-hero{background:var(--card);border-bottom:1px solid var(--line)}
+.crumb{font-size:14px;color:var(--soft);margin-bottom:14px;display:flex;gap:8px;flex-wrap:wrap}
+.crumb a{text-decoration:none}.crumb a:hover{text-decoration:underline}
+.sec-hd{display:flex;justify-content:space-between;align-items:end;gap:20px;flex-wrap:wrap;margin-bottom:34px}
+.more{font-weight:700;color:var(--ink);text-decoration:underline;text-decoration-color:var(--or);text-decoration-thickness:2px;text-underline-offset:6px;min-height:44px;display:inline-flex;align-items:center}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+[data-page]{display:none}[data-page].on{display:block;animation:rise .35s ease-out}
+@keyframes rise{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.top{position:sticky;top:0;z-index:30;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:saturate(1.4) blur(14px);color:var(--ink);border-bottom:1px solid var(--line)}
+.top .wrap{display:flex;align-items:center;gap:16px;padding:10px max(5vw,18px)}
+.brand{display:flex;align-items:center;gap:12px;text-decoration:none;font:700 18px Sora,sans-serif;white-space:nowrap}
+.brand img{width:42px;height:42px;border-radius:50%}
+.nav{display:flex;gap:2px;margin-left:auto}
+.nav a{padding:10px 12px;border-radius:999px;text-decoration:none;font-weight:600;font-size:15px;color:var(--soft);white-space:nowrap}
+.nav a:hover,.nav a.act{background:var(--card);color:var(--ink)}
+.nav a.hl{color:var(--acc2)}
+.top .btn{min-height:44px;padding:0 18px;font-size:15px}
+.burger{display:none;width:46px;height:46px;border-radius:50%;border:0;background:var(--card);color:var(--ink);cursor:pointer;place-items:center}
+.drawer{display:none;position:fixed;inset:65px 0 0;z-index:29;background:var(--bg);color:var(--ink);padding:18px max(5vw,18px) 40px;overflow:auto}
+.drawer.open{display:block}
+.drawer a{display:flex;align-items:center;justify-content:space-between;min-height:56px;border-bottom:1px solid var(--line);font:600 19px Sora,sans-serif;text-decoration:none}
+.drawer a.act{color:var(--acc2)}
+@media(max-width:1080px){.nav{display:none}.burger{display:grid}.top .btn{margin-left:auto}}
+@media(max-width:420px){.brand span{display:none}.top .btn span{display:none}}
+</style>
+<header class="top"><div class="wrap">
+  <a class="brand" href="#anasayfa"><img src="img/logo.png" alt="3D Kumluca logosu" width="44" height="44"><span>3D Kumluca</span></a>
+  <nav class="nav" aria-label="Ana menü" id="nav"></nav>
+  <a class="btn btn-wa js-wa" href="#iletisim" data-msg="Merhaba 3D Kumluca, bir ürün hakkında bilgi almak istiyorum."><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M17.47 14.38c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.65.07-.3-.15-1.26-.46-2.4-1.48-.89-.79-1.49-1.77-1.66-2.07-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.03-.52-.07-.15-.67-1.62-.92-2.22-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.48s1.07 2.88 1.21 3.08c.15.2 2.1 3.2 5.08 4.49.71.31 1.26.49 1.7.63.71.23 1.36.2 1.87.12.57-.09 1.76-.72 2.01-1.41.25-.7.25-1.29.17-1.41-.07-.13-.27-.2-.57-.35ZM12.05 21.5h-.01a9.4 9.4 0 0 1-4.8-1.32l-.34-.2-3.56.93.95-3.47-.22-.36a9.4 9.4 0 0 1-1.44-5.02c0-5.2 4.23-9.43 9.44-9.43a9.37 9.37 0 0 1 9.43 9.44c0 5.2-4.24 9.43-9.45 9.43Zm8.03-17.46A11.27 11.27 0 0 0 12.05.7C5.8.7.7 5.8.7 12.06c0 2 .52 3.95 1.52 5.67L.6 23.4l5.8-1.52a11.33 11.33 0 0 0 5.65 1.44h.01c6.26 0 11.35-5.09 11.36-11.35 0-3.03-1.18-5.89-3.33-8.03Z"/></svg><span>WhatsApp</span></a>
+  <button class="burger" id="burger" aria-label="Menüyü aç" aria-expanded="false" aria-controls="drawer"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg></button>
+</div></header>
+<nav class="drawer" id="drawer" aria-label="Mobil menü"></nav>
+
+<main id="main">
+
+<!-- ============ ANA SAYFA ============ -->
+<section data-page="anasayfa">
+<style>
+.hero{position:relative;overflow:hidden}
+.hero::before{content:"";position:absolute;width:70vw;height:70vw;right:-20vw;top:-30vw;background:radial-gradient(circle,rgb(240 165 74/.22),transparent 62%);pointer-events:none}
+.hero .wrap{position:relative;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(28px,5vw,72px);align-items:center}
+.kick{display:flex;align-items:center;gap:10px;margin:0 0 18px;font-weight:600;color:var(--or);font-size:15px}
+.kick span{width:8px;height:8px;border-radius:50%;background:var(--or);box-shadow:0 0 12px var(--or)}
+.hero h1{font-size:clamp(36px,5.4vw,66px)}
+.hstats{display:flex;flex-wrap:wrap;gap:14px 36px;margin:40px 0 0;padding-top:24px;border-top:1px solid var(--line)}
+.hstats dt{font:600 22px Sora,sans-serif;color:#fff}.hstats dd{margin:2px 0 0;color:var(--soft);font-size:14px}
+.hmos{display:grid;grid-template-columns:1.25fr 1fr;grid-template-rows:1fr 1fr;gap:14px;aspect-ratio:1/1.05}
+.hmos a{border-radius:22px;overflow:hidden;display:block;background:#000}
+.hmos img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .5s}
+.hmos a:hover img{transform:scale(1.04)}
+.m1{grid-row:span 2}
+@media(max-width:480px){.hstats{gap:12px 22px}.hstats dt{font-size:17px}.hstats dd{font-size:13px}}
+.xmas{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));grid-auto-rows:200px;gap:14px}
+.xmas a{position:relative;border-radius:22px;overflow:hidden;text-decoration:none;color:#fff;background:#111}
+.xmas img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .4s}
+.xmas a:hover img{transform:scale(1.04)}
+.xmas span{position:absolute;left:12px;bottom:12px;right:12px;padding:10px 14px;border-radius:14px;background:rgb(21 17 14/.7);backdrop-filter:blur(8px);font-weight:700;font-size:15px}
+.x1{grid-row:span 2}.x2{grid-row:span 2}.x5{grid-column:span 2}
+.tiles{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:14px}
+.tile{display:flex;flex-direction:column;gap:10px;padding:12px;border-radius:20px;background:var(--card);border:1px solid var(--line);text-decoration:none;transition:transform .2s}
+.tile:hover{transform:translateY(-3px)}
+.tile .ic{width:100%;aspect-ratio:1;border-radius:14px;overflow:hidden;background:#111}
+.tile .ic img{width:100%;height:100%;display:block;object-fit:cover}
+.tile b{font:700 15px Sora,sans-serif;padding-inline:4px}
+.tile small{color:var(--soft);font-size:14px;margin-top:-6px;padding-inline:4px}
+.split{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,5vw,72px);align-items:center}
+.split>img{border-radius:26px;width:100%;aspect-ratio:4/3.3;object-fit:cover;display:block}
+.ticks{list-style:none;padding:0;margin:24px 0 0;display:grid;gap:12px}
+.ticks li{display:flex;gap:12px;align-items:flex-start}
+.ticks li::before{content:"";flex:none;width:22px;height:22px;margin-top:2px;border-radius:50%;background:var(--or) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M6 12.5l4 4 8-9' fill='none' stroke='%231a0d00' stroke-width='3' stroke-linecap='round'/%3E%3C/svg%3E") center/14px no-repeat}
+.mini-steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;list-style:none;padding:0;margin:0;counter-reset:s}
+.mini-steps li{counter-increment:s;padding:22px;border-radius:20px;background:var(--card);border:1px solid var(--line)}
+.mini-steps li::before{content:counter(s);display:grid;place-items:center;width:42px;height:42px;border-radius:50%;background:var(--or);color:#1a0d00;font:700 18px Sora,sans-serif;margin-bottom:14px}
+.mini-steps p{margin:6px 0 0;color:var(--soft);font-size:15px}
+.design-teaser{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(24px,4vw,56px);align-items:center;border-radius:32px;background:var(--card);padding:clamp(18px,3vw,36px)}
+.design-teaser img{border-radius:22px;width:100%;aspect-ratio:4/4.4;object-fit:cover;display:block}
+.trio{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}.trio .btn-soft{background:var(--bg);box-shadow:inset 0 0 0 2px var(--line)}
+.strip{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:12px}
+.strip a{display:block;border-radius:18px;overflow:hidden;aspect-ratio:1}
+.strip img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .3s}
+.strip a:hover img{transform:scale(1.05)}
+.bulk{border-radius:30px;background:var(--card);padding:clamp(26px,4vw,52px);display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:30px;align-items:center}
+.bulk .tags{display:flex;flex-wrap:wrap;gap:10px}
+.bulk .tags span{padding:10px 16px;border-radius:999px;background:var(--bg);font-weight:600;font-size:15px}
+@media(max-width:1000px){.tiles{grid-template-columns:repeat(3,minmax(0,1fr))}.mini-steps{grid-template-columns:repeat(2,minmax(0,1fr))}.xmas{grid-template-columns:repeat(2,minmax(0,1fr))}.x5{grid-column:span 2}}
+@media(max-width:820px){.hero .wrap,.split,.bulk,.design-teaser{grid-template-columns:1fr}.hmos{aspect-ratio:1/.9}.strip{grid-template-columns:repeat(3,minmax(0,1fr))}.strip a:nth-child(n+7){display:none}}
+@media(max-width:560px){.tiles{grid-template-columns:repeat(2,minmax(0,1fr))}.mini-steps{grid-template-columns:1fr}.xmas{grid-auto-rows:170px}}
+</style>
+<div class="hero band dark"><div class="wrap">
+  <div class="htx">
+    <p class="kick"><span></span>Kumluca'da 3D baskı atölyesi</p>
+    <h1>Hayalindeki tasarım, katman katman gerçek olur.</h1>
+    <p class="lede">Işıklı isim lambaları, kişiye özel anahtarlıklar, figürler ve dekoratif ürünler. Tasarımını önizle, beğen, tek mesajla sipariş ver.</p>
+    <div class="cta"><a class="btn btn-or" href="#tasarla">Kendin tasarla</a><a class="btn btn-ghost" href="#urunler">Ürünleri incele</a></div>
+    <dl class="hstats"><div><dt>17</dt><dd>ürün ve tasarım</dd></div><div><dt>4</dt><dd>canlı önizleme aracı</dd></div><div><dt>Çok renkli</dt><dd>tek parça baskı</dd></div></dl>
+  </div>
+  <div class="hmos" aria-label="Atölyeden ürün fotoğrafları">
+    <a class="m1" href="#urun-isim-lambasi"><img src="img/isim-aylin.jpg" alt="Sıcak sarı ışıkla yanan Aylin isim lambası" style="object-position:50% 42%"></a>
+    <a class="m2" href="#urun-kar-kuresi"><img src="img/kar-kuresi-1.jpg" alt="Işıklı kar küresi"></a>
+    <a class="m3" href="#urun-kozalak-ev"><img src="img/kozalak-ev.jpg" alt="Kozalak ev lambası"></a>
+  </div>
+</div></div>
+
+<div class="band"><div class="wrap">
+  <div class="design-teaser">
+    <img src="img/isim-zeynep.jpg" alt="Çocuk odasında komodin üzerinde ışıklı Zeynep isim lambası" loading="lazy">
+    <div>
+      <h2>İsmin ışıkla yazılsın</h2>
+      <p class="lede">Işıklı isim lambasını kendin tasarla: yazını gir, yazı stilini, harf ve çerçeve rengini, ışığın rengini seç. Nasıl görüneceğini anında gör.</p>
+      <div class="trio"><a class="btn btn-or" href="#tasarla-isim-lambasi">İsim lambanı tasarla</a><a class="btn btn-soft" href="#tasarla-anahtarlik">Anahtarlık tasarla</a><a class="btn btn-soft" href="#tasarla-plaka">Plaka anahtarlık</a><a class="btn btn-soft" href="#tasarla-ay-lambasi">Fotoğraflı ay lambası</a></div>
+    </div>
+  </div>
+</div></div>
+
+<div class="band dark nightband"><div class="wrap">
+  <div class="sec-hd"><div><h2>Yılbaşı koleksiyonu</h2><p class="lede">Kar küreleri, ışıklı evler ve Noel figürleri. Yeni yıl hediyelerini şimdiden ayırt.</p></div><a class="more" href="#urunler" data-cat="yilbasi">Tüm yılbaşı ürünleri</a></div>
+  <div class="xmas">
+    <a class="x1" href="#urun-kar-kuresi"><img src="img/kar-kuresi-1.jpg" alt="İçinde Noel Baba ve kar evi olan ışıklı kar küresi" loading="lazy"><span>Işıklı kar küresi</span></a>
+    <a class="x2" href="#urun-kozalak-ev"><img src="img/kozalak-ev.jpg" alt="Pencereleri yanan kozalak şeklinde ev lambası" loading="lazy"><span>Kozalak ev lambası</span></a>
+    <a class="x3" href="#urun-noel-baba-figuru"><img src="img/noel-baba-toplu.jpg" alt="Baskı tablasında sıra sıra Noel Baba figürleri" loading="lazy"><span>Noel Baba figürü</span></a>
+    <a class="x4" href="#urun-noel-kutusu"><img src="img/noel-kutusu.jpg" alt="Kırmızı, beyaz ve siyah kemerli Noel Baba kutusu" loading="lazy" style="object-position:50% 70%"><span>Noel Baba kutusu</span></a>
+    <a class="x5" href="#urun-noel-cizmesi"><img src="img/cizme-toplu.jpg" alt="Baskı tablasında dizili kırmızı beyaz mini Noel çizmeleri" loading="lazy" style="object-position:50% 60%"><span>Mini Noel çizmesi</span></a>
+  </div>
+</div></div>
+
+<div class="band"><div class="wrap">
+  <div class="sec-hd"><div><h2>Ne arıyorsun?</h2><p class="lede">Bir kategori seç, o türdeki tüm ürünleri gör.</p></div><a class="more" href="#urunler">Tüm ürünler</a></div>
+  <div class="tiles" id="homeCats"></div>
+</div></div>
+
+<div class="band" style="padding-top:0"><div class="wrap">
+  <div class="sec-hd"><div><h2>Atölyenin favorileri</h2><p class="lede">En çok ilgi gören işlerimizden birkaçı.</p></div><a class="more" href="#galeri">Galeriye git</a></div>
+  <div class="grid" id="homeFeat"></div>
+</div></div>
+
+<div class="band" style="padding-top:0"><div class="wrap split">
+  <img src="img/ay-lamba.jpg" alt="Işık yanınca üzerinde aile fotoğrafı beliren ay lambası" loading="lazy">
+  <div>
+    <h2>Fotoğrafın, ışıkta ortaya çıksın</h2>
+    <p class="lede">Bir fotoğrafı inceli kalınlı katmanlara çeviriyoruz. Lamba kapalıyken düz bir yüzey, ışık yandığında sevdiklerinin yüzü.</p>
+    <ul class="ticks"><li>Fotoğrafını yükle, ay lambasında nasıl duracağını gör</li><li>Telefonundaki herhangi bir fotoğraf yeterli</li><li>Tasarımı baskıdan önce onayına sunuyoruz</li></ul>
+    <div class="cta"><a class="btn btn-or" href="#tasarla-ay-lambasi">Fotoğrafınla dene</a><a class="btn btn-soft" href="#urun-ay-lambasi">Ürünü incele</a></div>
+  </div>
+</div></div>
+
+<div class="band dark"><div class="wrap">
+  <div class="sec-hd"><div><h2>Fikirden ele, dört adım</h2><p class="lede">Kısa bir mesajla başla, gerisini birlikte netleştirelim.</p></div><a class="more" href="#surec">Süreci detaylı gör</a></div>
+  <ol class="mini-steps"><li><h3>Tasarla ya da anlat</h3><p>Önizlemede tasarla ya da fikrini yaz.</p></li><li><h3>Tasarımı onayla</h3><p>Ölçü, renk, fiyat ve süre netleşir.</p></li><li><h3>Baskıya girer</h3><p>Katman katman basılır, temizlenir.</p></li><li><h3>Teslim al</h3><p>Hazır olunca haber veririz.</p></li></ol>
+</div></div>
+
+<div class="band"><div class="wrap">
+  <div class="bulk">
+    <div><h2>İşletmen ya da etkinliğin için toplu üretim</h2><p class="lede">Yüzlerce Noel figürünü aynı anda basabiliyoruz. Logolu anahtarlıklar, hediyelikler, okul etkinlikleri için hatıralar; adedi söyle, planı birlikte yapalım.</p><div class="cta"><a class="btn btn-or" href="#toplu-siparis">Toplu sipariş sayfası</a></div></div>
+    <div class="tags"><span>İşletmeler</span><span>Seracılık firmaları</span><span>Okullar</span><span>Düğün ve nişan</span><span>Sünnet ve doğum</span><span>Spor kulüpleri</span><span>Kafe ve restoranlar</span></div>
+  </div>
+</div></div>
+
+<div class="band" style="padding-top:0"><div class="wrap">
+  <div class="sec-hd"><div><h2>Atölyeden kareler</h2><p class="lede">Yeni işlerimizi Instagram'da da paylaşıyoruz.</p></div><a class="more" href="#galeri">Tüm galeri</a></div>
+  <div class="strip" id="homeStrip"></div>
+</div></div>
+</section>
+
+<!-- ============ ÜRÜNLER ============ -->
+<section data-page="urunler">
+<style>
+.tools{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin-bottom:30px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{min-height:44px;padding:0 16px;border-radius:999px;border:0;background:var(--card);color:var(--ink);font:600 15px Manrope,sans-serif;cursor:pointer}
+.chip.on{background:var(--ink);color:var(--bg)}
+.search{margin-left:auto;position:relative;flex:0 1 300px}
+.search input{width:100%;min-height:46px;border-radius:999px;border:2px solid var(--line);background:var(--bg);color:var(--ink);font:16px Manrope,sans-serif;padding:0 18px 0 44px}
+.search input:focus{outline:none;border-color:var(--ink)}
+.search svg{position:absolute;left:15px;top:50%;transform:translateY(-50%);color:var(--soft)}
+.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px}
+.pc{display:flex;flex-direction:column;text-decoration:none;border-radius:20px;background:var(--card);border:1px solid var(--line);overflow:hidden;transition:transform .2s,box-shadow .2s}
+.pc:hover{transform:translateY(-4px);box-shadow:0 14px 30px -14px rgb(28 25 23/.25)}
+.pc .im{aspect-ratio:1/1;position:relative;overflow:hidden;background:#1c1917}
+.pc .im img,.pc .im svg{width:100%;height:100%;object-fit:cover;display:block}
+.badge{position:absolute;top:12px;left:12px;padding:5px 11px;border-radius:999px;font-size:12.5px;font-weight:700;background:rgb(255 255 255/.92);color:#1c1917}
+.badge.real{background:var(--or);color:#1f1306}
+.badge.r2{left:auto;right:12px;background:rgb(21 17 14/.82);color:#fff}
+.pc .tx{padding:16px 18px 20px;display:grid;gap:4px}
+.pc b{font:700 16px/1.25 Sora,sans-serif}
+.pc small{color:var(--soft);font-size:14px}
+.empty{grid-column:1/-1;text-align:center;padding:50px 20px;border-radius:22px;background:var(--card)}
+.legend{display:flex;flex-wrap:wrap;gap:18px;margin-top:22px;font-size:14px;color:var(--soft)}
+.legend span{display:flex;align-items:center;gap:8px}
+@media(max-width:1000px){.grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:700px){.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.search{flex:1 1 100%;margin:0}.pc .tx{padding:12px 14px 16px}.pc b{font-size:14px}.badge{font-size:11.5px;padding:4px 9px;top:8px;left:8px}.badge.r2{right:8px}}
+</style>
+<div class="ph-hero band"><div class="wrap">
+  <div class="crumb"><a href="#anasayfa">Ana sayfa</a>/<span>Ürünler</span></div>
+  <h1>Ürünler</h1>
+  <p class="lede">Atölyeden çıkan işler ve sipariş edebileceğin tasarımlar. Hepsi isim, renk ve ölçüyle sana göre uyarlanabilir.</p>
+</div></div>
+<div class="band"><div class="wrap">
+  <div class="tools"><div class="chips" id="fchips" role="group" aria-label="Kategori filtresi"></div>
+    <label class="search"><span class="sr">Ürün ara</span><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2.4"/><path d="m20 20-4-4" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg><input id="q" type="search" placeholder="Ürün ara, örn. lamba"></label></div>
+  <div class="grid" id="plist"></div>
+  <div class="legend"><span><i class="badge real" style="position:static">Atölyeden</i> Ürünün gerçek fotoğrafı</span><span><i class="badge" style="position:static;box-shadow:inset 0 0 0 1px var(--line)">Tasarım fikri</i> Çizimle gösterilen, sipariş üzerine basılan ürün</span><span><i class="badge r2" style="position:static">Tasarla</i> Canlı önizlemeyle tasarlanabilir</span></div>
+</div></div>
+</section>
+
+<!-- ============ ÜRÜN DETAY ============ -->
+<section data-page="urun">
+<style>
+.pd{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,5vw,64px);align-items:start}
+.media{position:sticky;top:90px}
+.media .main{border-radius:28px;overflow:hidden;aspect-ratio:4/5;position:relative;background:#1c1917}
+.media .main img,.media .main svg,.media .main video{width:100%;height:100%;object-fit:cover;display:block}
+.thumbs{display:flex;gap:10px;margin-top:12px;overflow-x:auto;padding-bottom:4px;scroll-snap-type:x mandatory}
+.thumbs button{flex:none;width:76px;height:76px;border-radius:14px;overflow:hidden;border:3px solid transparent;padding:0;cursor:pointer;background:#111;position:relative;scroll-snap-align:start}
+.thumbs button[aria-pressed=true]{border-color:var(--or)}
+.thumbs img{width:100%;height:100%;object-fit:cover;display:block}
+.thumbs .pl{position:absolute;inset:0;display:grid;place-items:center;color:#fff;font-size:22px;background:rgb(0 0 0/.3)}
+.pd .cat{display:inline-block;padding:6px 13px;border-radius:999px;background:var(--card);font-weight:700;font-size:13.5px;margin-bottom:14px;text-decoration:none}
+.pd h1{font-size:clamp(30px,4vw,48px)}
+.opts{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px;margin-top:26px}
+.opt{padding:16px;border-radius:16px;background:var(--card)}
+.opt small{display:block;color:var(--soft);font-size:13.5px}.opt b{font-size:15.5px}
+.pd-ideas{margin-top:26px}
+.nav2{display:flex;justify-content:space-between;gap:12px;margin-top:40px;flex-wrap:wrap}
+@media(max-width:820px){.pd{grid-template-columns:1fr}.media{position:relative;top:0}}
+@media(max-width:420px){.opts{grid-template-columns:1fr}}
+</style>
+<div class="ph-hero band" style="padding-block:28px"><div class="wrap"><div class="crumb" style="margin:0" id="pdCrumb"></div></div></div>
+<div class="band"><div class="wrap">
+  <div class="pd" id="pd"></div>
+  <div style="margin-top:clamp(50px,7vw,90px)"><div class="sec-hd"><h2>Bunlar da ilgini çekebilir</h2><a class="more" href="#urunler">Tüm ürünler</a></div><div class="grid" id="related"></div></div>
+</div></div>
+</section>
+
+<!-- ============ TASARLA (MERKEZ) ============ -->
+<section data-page="tasarla">
+<style>
+.dhub{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+.dc{display:flex;flex-direction:column;border-radius:26px;overflow:hidden;background:var(--card);text-decoration:none;transition:transform .2s}
+.dc:hover{transform:translateY(-4px)}
+.dc .im{aspect-ratio:16/9;background:#111;overflow:hidden}
+.dc .im img,.dc .im svg{width:100%;height:100%;object-fit:cover;display:block}
+.dc .tx{padding:22px;display:grid;gap:8px;flex:1}
+.dc p{margin:0;color:var(--soft);font-size:15.5px}
+.dc .btn{margin-top:auto;justify-self:start}
+.other{margin-top:22px;border-radius:26px;padding:clamp(22px,3vw,34px);display:flex;flex-wrap:wrap;gap:20px;align-items:center;justify-content:space-between}
+.other p{margin:6px 0 0;color:rgb(255 255 255/.8)}
+.dh3{grid-template-columns:repeat(3,minmax(0,1fr))}
+@media(max-width:900px){.dhub{grid-template-columns:1fr}.dc{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1fr)}.dc .im{aspect-ratio:auto;min-height:100%}}
+@media(max-width:520px){.dc{display:flex}.dc .im{aspect-ratio:4/3}}
+</style>
+<div class="ph-hero band"><div class="wrap">
+  <div class="crumb"><a href="#anasayfa">Ana sayfa</a>/<span>Tasarla</span></div>
+  <h1>Kendin tasarla, nasıl görüneceğini hemen gör</h1>
+  <p class="lede">Kişiye özel ürünlerimizi canlı önizlemeyle tasarlayabilirsin. Beğendiğinde seçimlerin sipariş mesajına kendiliğinden yazılır.</p>
+</div></div>
+<div class="band"><div class="wrap">
+  <div class="dhub">
+    <a class="dc" href="#tasarla-isim-lambasi"><div class="im"><img src="img/isim-aylin.jpg" alt="Sıcak sarı ışıkla yanan Aylin isim lambası" loading="lazy" style="object-position:50% 40%"></div><div class="tx"><h3>Işıklı isim lambası</h3><p>Yazını gir; yazı stilini, harf, çerçeve ve ışık rengini seç. Işığı açıp kapatarak gece ve gündüz halini gör.</p><span class="btn btn-or">Tasarlamaya başla</span></div></a>
+    <a class="dc" href="#tasarla-anahtarlik"><div class="im" id="hubKey"></div><div class="tx"><h3>İsim anahtarlık</h3><p>İsmini yaz, rengini, şeklini ve süsünü seç. Çantana takacağın tek parça.</p><span class="btn btn-or">Tasarlamaya başla</span></div></a>
+    <a class="dc" href="#tasarla-plaka"><div class="im" id="hubPlate"></div><div class="tx"><h3>Plaka anahtarlık</h3><p>Aracının plakasını yaz, zemin rengini ve şeridi seç. Arka yüzüne isim ya da not ekle.</p><span class="btn btn-or">Tasarlamaya başla</span></div></a>
+    <a class="dc" href="#tasarla-ay-lambasi"><div class="im"><img src="img/ay-lamba.jpg" alt="Işık yanınca fotoğraf beliren ay lambası" loading="lazy"></div><div class="tx"><h3>Fotoğraflı ay lambası</h3><p>Fotoğrafını yükle, ay lambasında ışık yanınca nasıl görüneceğini dene.</p><span class="btn btn-or">Fotoğrafınla dene</span></div></a>
+  </div>
+  <div class="other dark"><div><h3>Aklındaki ürün burada yok mu?</h3><p>Figür, maskot, logo ya da tamamen yeni bir fikir; anlat, birlikte tasarlayalım.</p></div><a class="btn btn-or" href="#siparis" data-pre="Başka bir şey">Fikrimi anlatmak istiyorum</a></div>
+</div></div>
+</section>
+
+<style>
+.maker{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:clamp(22px,4vw,56px);align-items:start}
+.pv{position:sticky;top:90px}
+.ctl{display:grid;gap:22px}
+.lbl{display:block;font-weight:700;margin-bottom:8px}
+.lbl span{font-weight:500;color:var(--soft)}
+.field{width:100%;font:16px Manrope,sans-serif;color:var(--ink);background:var(--card);border:2px solid transparent;border-radius:14px;padding:13px 15px;min-height:50px}
+.field:focus{border-color:var(--ink);outline:none}
+textarea.field{min-height:120px;resize:vertical}
+.sw{display:flex;flex-wrap:wrap;gap:10px}
+.sw button{width:42px;height:42px;border-radius:50%;border:3px solid var(--bg);box-shadow:0 0 0 2px var(--line);cursor:pointer;padding:0}
+.sw button[aria-pressed=true]{box-shadow:0 0 0 3px var(--ink)}
+.seg{display:flex;flex-wrap:wrap;gap:8px}
+.seg .chip[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.note{margin:0;font-size:13.5px;color:var(--soft)}
+.pvbar{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px;justify-content:center}
+.real-ref{display:flex;gap:10px;margin-top:14px;overflow-x:auto}
+.real-ref a{flex:none;width:74px;height:74px;border-radius:12px;overflow:hidden}
+.real-ref img{width:100%;height:100%;object-fit:cover;display:block}
+.qty{display:flex;align-items:center;gap:8px}
+.qty button{width:46px;height:46px;border-radius:50%;border:0;background:var(--card);color:var(--ink);font:700 20px Manrope;cursor:pointer}
+.qty input{width:80px;text-align:center}
+@media(max-width:860px){.maker{grid-template-columns:1fr}.pv{position:relative;top:0}}
+</style>
+
+<!-- ============ TASARLA: İSİM LAMBASI ============ -->
+<section data-page="tasarla-isim-lambasi">
+<style>
+.lampbox{border-radius:28px;aspect-ratio:5/3.6;display:grid;place-items:center;padding:clamp(14px,3vw,30px);overflow:hidden;transition:background .4s}
+.lampbox.night{background:radial-gradient(120% 90% at 50% 70%,#2a1c3a 0%,#120c1e 55%,#07050d 100%)}
+.lampbox.room{background:linear-gradient(180deg,#efe6da 0 68%,#d8c8b4 68% 69%,#f4ede4 69%)}
+.lampbox svg{width:100%;height:100%;overflow:visible}
+</style>
+<div class="ph-hero band" style="padding-bottom:clamp(30px,4vw,48px)"><div class="wrap">
+  <div class="crumb"><a href="#anasayfa">Ana sayfa</a>/<a href="#tasarla">Tasarla</a>/<span>Işıklı isim lambası</span></div>
+  <h1>Işıklı isim lambanı tasarla</h1>
+</div></div>
+<div class="band"><div class="wrap maker">
+  <div class="pv">
+    <div class="lampbox night" id="lampBox" aria-live="polite"><svg id="lamp" role="img" aria-label="Işıklı isim lambası önizlemesi"></svg></div>
+    <div class="pvbar"><button class="chip" type="button" id="lampPow" aria-pressed="true">Işık açık</button><button class="chip" type="button" id="lampScene">Gündüz görünümü</button></div>
+    <p class="note" style="text-align:center;margin-top:10px">Önizleme fikir vermek içindir. Son tasarımı baskıdan önce onayına sunarız.</p>
+    <div class="real-ref" aria-label="Atölyeden gerçek isim lambaları">
+      <a href="#urun-isim-lambasi"><img src="img/isim-aylin.jpg" alt="Aylin isim lambası" loading="lazy"></a><a href="#urun-isim-lambasi"><img src="img/isim-merve.jpg" alt="Merve isim lambası" loading="lazy"></a><a href="#urun-isim-lambasi"><img src="img/isim-elif.jpg" alt="Elif isim lambası" loading="lazy"></a><a href="#urun-isim-lambasi"><img src="img/isim-hatice.jpg" alt="Hatice isim lambası" loading="lazy"></a><a href="#urun-el-yazisi-isimlik"><img src="img/stil-7.jpg" alt="Eylül el yazısı isimlik" loading="lazy"></a><a href="#urun-el-yazisi-isimlik"><img src="img/stil-6.jpg" alt="Kevser ışıklı el yazısı isimlik" loading="lazy"></a>
+    </div>
+  </div>
+  <div class="ctl">
+    <div><label class="lbl" for="lName">Yazı <span>(en fazla 14 harf)</span></label><input class="field" id="lName" maxlength="14" value="Aylin" autocomplete="off"></div>
+    <div><span class="lbl" id="lfL">Yazı stili</span><div class="seg" id="lFont" role="group" aria-labelledby="lfL"></div></div>
+    <div><span class="lbl" id="ltL">Harf rengi: <span id="ltN"></span></span><div class="sw" id="lText" role="group" aria-labelledby="ltL"></div></div>
+    <div><span class="lbl" id="lcL">Çerçeve rengi: <span id="lcN"></span></span><div class="sw" id="lFrame" role="group" aria-labelledby="lcL"></div></div>
+    <div><span class="lbl" id="llL">Işık rengi: <span id="llN"></span></span><div class="sw" id="lLight" role="group" aria-labelledby="llL"></div></div>
+    <div><label class="lbl" for="lQty">Adet</label><div class="qty"><button type="button" data-q="-1" data-for="lQty" aria-label="Azalt">−</button><input class="field" id="lQty" type="number" min="1" value="1" inputmode="numeric"><button type="button" data-q="1" data-for="lQty" aria-label="Artır">+</button></div></div>
+    <a class="btn btn-or" id="lOrder" href="#siparis">Bu tasarımı sipariş et</a>
+    <a class="btn btn-soft js-wa" href="#iletisim" data-msg="Merhaba 3D Kumluca, ışıklı isim lambası hakkında bilgi almak istiyorum.">Önce soru sormak istiyorum</a>
+  </div>
+</div></div>
+</section>
+
+<!-- ============ TASARLA: ANAHTARLIK ============ -->
+<section data-page="tasarla-anahtarlik">
+<style>
+.preview{border-radius:28px;background:radial-gradient(circle at 50% 40%,#3a312b,#15110e);padding:clamp(20px,4vw,40px);display:grid;place-items:center;aspect-ratio:4/3}
+.preview svg{width:100%;height:100%;overflow:visible}
+</style>
+<div class="ph-hero band" style="padding-bottom:clamp(30px,4vw,48px)"><div class="wrap">
+  <div class="crumb"><a href="#anasayfa">Ana sayfa</a>/<a href="#tasarla">Tasarla</a>/<span>İsim anahtarlık</span></div>
+  <h1>İsim anahtarlığını tasarla</h1>
+</div></div>
+<div class="band"><div class="wrap maker">
+  <div class="pv"><div class="preview" aria-live="polite"><svg id="kc" viewBox="30 10 340 270" role="img" aria-label="İsim anahtarlığı önizlemesi"></svg></div><p class="note" style="text-align:center;margin-top:12px">Önizleme fikir vermek içindir; son tasarımı, yazı tipi ve ölçüleriyle birlikte baskıdan önce onayına sunarız.</p></div>
+  <div class="ctl">
+    <div><label class="lbl" for="kName">Yazı</label><input class="field" id="kName" maxlength="14" value="Elif" autocomplete="off"></div>
+    <div><span class="lbl" id="kcl">Renk: <span id="kColName"></span></span><div class="sw" id="kCol" role="group" aria-labelledby="kcl"></div></div>
+    <div><span class="lbl" id="ksl">Şekil</span><div class="seg" id="kShape" role="group" aria-labelledby="ksl"></div></div>
+    <div><span class="lbl" id="kil">Süs</span><div class="seg" id="kIcon" role="group" aria-labelledby="kil"></div></div>
+    <div><label class="lbl" for="kQty">Adet</label><div class="qty"><button type="button" data-q="-1" data-for="kQty" aria-label="Azalt">−</button><input class="field" id="kQty" type="number" min="1" value="1" inputmode="numeric"><button type="button" data-q="1" data-for="kQty" aria-label="Artır">+</button></div></div>
+    <a class="btn btn-or" id="kOrder" href="#siparis">Bu tasarımı sipariş et</a>
+  </div>
+</div></div>
+</section>
+
+<!-- ============ TASARLA: PLAKA ============ -->
+<section data-page="tasarla-plaka">
+<div class="ph-hero band" style="padding-bottom:clamp(30px,4vw,48px)"><div class="wrap">
+  <div class="crumb"><a href="#anasayfa">Ana sayfa</a>/<a href="#tasarla">Tasarla</a>/<span>Plaka anahtarlık</span></div>
+  <h1>Plaka anahtarlığını tasarla</h1>
+</div></div>
+<div class="band"><div class="wrap maker">
+  <div class="pv"><div class="preview" aria-live="polite"><svg id="pl" viewBox="0 0 540 240" role="img" aria-label="Plaka anahtarlık önizlemesi"></svg></div>
+    <div class="pvbar"><button class="chip" type="button" id="pSide" aria-pressed="false">Arka yüzü göster</button></div>
+    <p class="note" style="text-align:center;margin-top:10px">Önizleme fikir vermek içindir; son tasarımı baskıdan önce onayına sunarız.</p></div>
+  <div class="ctl">
+    <div><label class="lbl" for="pTxt">Plaka <span>(örn. 07 KML 07)</span></label><input class="field" id="pTxt" maxlength="11" value="07 KML 07" autocomplete="off" style="text-transform:uppercase;letter-spacing:.06em;font-weight:700"></div>
+    <div><span class="lbl" id="pzL">Zemin</span><div class="seg" id="pBg" role="group" aria-labelledby="pzL"></div></div>
+    <div><span class="lbl" id="ptL">Sol şerit</span><div class="seg" id="pStrip" role="group" aria-labelledby="ptL"></div></div>
+    <div><label class="lbl" for="pBack">Arka yüz yazısı <span>(isteğe bağlı)</span></label><input class="field" id="pBack" maxlength="18" placeholder="Örn. Mehmet ya da İyi yolculuklar" autocomplete="off"></div>
+    <div><label class="lbl" for="pQty">Adet</label><div class="qty"><button type="button" data-q="-1" data-for="pQty" aria-label="Azalt">−</button><input class="field" id="pQty" type="number" min="1" value="1" inputmode="numeric"><button type="button" data-q="1" data-for="pQty" aria-label="Artır">+</button></div></div>
+    <a class="btn btn-or" id="pOrder" href="#siparis">Bu tasarımı sipariş et</a>
+    <p class="note">Galeri, oto yıkama ya da servisler için toplu plaka anahtarlık da yapıyoruz; adedi yazman yeterli.</p>
+  </div>
+</div></div>
+</section>
+
+<!-- ============ TASARLA: AY LAMBASI ============ -->
+<section data-page="tasarla-ay-lambasi">
+<style>
+.moonbox{border-radius:28px;background:radial-gradient(circle at 50% 45%,#1c1430,#07050d 70%);aspect-ratio:1/1;display:grid;place-items:center;position:relative;overflow:hidden}
+.moonbox canvas{width:84%;height:auto;aspect-ratio:1;display:block}
+.drop{display:grid;place-items:center;gap:6px;text-align:center;padding:26px;border-radius:20px;border:2px dashed var(--line);background:var(--card);cursor:pointer;font-weight:700}
+.drop small{font-weight:500;color:var(--soft)}
+.drop.over{border-color:var(--ink)}
+.range{width:100%;accent-color:var(--or);min-height:44px}
+</style>
+<div class="ph-hero band" style="padding-bottom:clamp(30px,4vw,48px)"><div class="wrap">
+  <div class="crumb"><a href="#anasayfa">Ana sayfa</a>/<a href="#tasarla">Tasarla</a>/<span>Fotoğraflı ay lambası</span></div>
+  <h1>Fotoğrafınla ay lambasını dene</h1>
+</div></div>
+<div class="band"><div class="wrap maker">
+  <div class="pv">
+    <div class="moonbox"><canvas id="moon" width="560" height="560" role="img" aria-label="Fotoğraflı ay lambası önizlemesi"></canvas></div>
+    <div class="pvbar"><button class="chip" type="button" id="mPow" aria-pressed="true">Işık açık</button></div>
+    <p class="note" style="text-align:center;margin-top:10px">Fotoğrafın yalnızca bu cihazda işlenir, hiçbir yere yüklenmez. Siparişte asıl fotoğrafı WhatsApp'tan gönderirsin.</p>
+  </div>
+  <div class="ctl">
+    <label class="drop" id="mDrop" for="mFile"><svg width="36" height="36" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 16v3h16v-3M12 4v11M7 9l5-5 5 5" fill="none" stroke="var(--or)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg><span id="mDropT">Fotoğraf seç</span><small>ya da buraya sürükle</small></label>
+    <input id="mFile" type="file" accept="image/*" class="sr">
+    <div><label class="lbl" for="mZoom">Yakınlaştır</label><input class="range" id="mZoom" type="range" min="1" max="2.5" step=".05" value="1.2"></div>
+    <div><label class="lbl" for="mY">Yukarı / aşağı</label><input class="range" id="mY" type="range" min="-0.5" max="0.5" step=".01" value="0"></div>
+    <div><label class="lbl" for="mX">Sağa / sola</label><input class="range" id="mX" type="range" min="-0.5" max="0.5" step=".01" value="0"></div>
+    <div><span class="lbl" id="mlL">Işık rengi</span><div class="seg" id="mLight" role="group" aria-labelledby="mlL"></div></div>
+    <a class="btn btn-or" id="mOrder" href="#siparis">Bu tasarımı sipariş et</a>
+    <p class="note">İpucu: Yüzlerin net ve önden göründüğü, iyi ışık almış fotoğraflar en iyi sonucu verir.</p>
+  </div>
+</div></div>
+</section>
+
+<!-- ============ SÜREÇ ============ -->
+<section data-page="surec">
+<style>
+.tl{list-style:none;padding:0;margin:0;display:grid;counter-reset:s}
+.tl li{display:grid;grid-template-columns:70px minmax(0,1fr);gap:20px;padding:28px 0;border-bottom:1px solid var(--line);counter-increment:s}
+.tl li::before{content:counter(s);display:grid;place-items:center;width:58px;height:58px;border-radius:50%;background:var(--or);color:#1a0d00;font:700 22px Sora,sans-serif}
+.tl p{margin:8px 0 0;color:var(--soft);max-width:66ch}
+.layerfig{border-radius:28px;overflow:hidden}
+.layerfig img{width:100%;display:block;aspect-ratio:4/3.6;object-fit:cover}
+.layerfig div{padding:clamp(20px,3vw,30px)}
+.pal{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px;margin-top:26px}
+.pal div{border-radius:16px;overflow:hidden;background:var(--card);font-size:14px;font-weight:600}
+.pal i{display:block;height:64px;background:repeating-linear-gradient(0deg,rgb(0 0 0/.08) 0 2px,transparent 2px 7px),var(--c)}
+.pal span{display:block;padding:10px 12px}
+.care{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:30px}
+.card{padding:24px;border-radius:22px;background:var(--card)}
+.card p{margin:8px 0 0;color:var(--soft);font-size:15.5px}
+@media(max-width:860px){.care{grid-template-columns:1fr}.pal{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:480px){.tl li{grid-template-columns:1fr;gap:12px}.pal{grid-template-columns:repeat(2,minmax(0,1fr))}}
+</style>
+<div class="ph-hero band"><div class="wrap">
+  <div class="crumb"><a href="#anasayfa">Ana sayfa</a>/<span>Nasıl çalışır</span></div>
+  <h1>Siparişten teslime, adım adım</h1>
+  <p class="lede">Ne istediğini tam bilmesen de olur. Süreç boyunca her kararı seninle birlikte veriyoruz.</p>
+</div></div>
+<div class="band"><div class="wrap split" style="align-items:start">
+  <ol class="tl">
+    <li><div><h3>Tasarla ya da fikrini gönder</h3><p>Tasarla sayfasında ürününü önizle ya da WhatsApp'tan fotoğraf, çizim veya birkaç cümleyle fikrini anlat. Sipariş formu mesajını senin yerine hazırlar.</p></div></li>
+    <li><div><h3>Tasarımı birlikte netleştir</h3><p>Ölçü, renk, yazı ve detayları konuşuruz. Gerekirse modeli sıfırdan çizeriz. Fiyatı ve hazır olma süresini bu aşamada söyleriz.</p></div></li>
+    <li><div><h3>Onay ver</h3><p>Tasarımın son halini sana gösteririz. Sen onaylamadan baskıya başlamayız.</p></div></li>
+    <li><div><h3>Baskı ve son işlemler</h3><p>Ürün çok renkli baskı yapabilen yazıcımızda katman katman basılır. Destekleri temizlenir, gerekiyorsa parçaları birleştirilir, ışıklı ürünlerin aydınlatması takılır.</p></div></li>
+    <li><div><h3>Teslim al</h3><p>Hazır olduğunda haber veririz. Teslimat şeklini bulunduğun yere göre birlikte belirleriz.</p></div></li>
+  </ol>
+  <div class="layerfig dark">
+    <img src="img/isim-merve.jpg" alt="Atölyedeki çok renkli 3D yazıcı ve üzerinde yanan Merve isim lambası" loading="lazy" style="object-position:50% 20%">
+    <div><h3>Atölyemiz</h3><p style="color:var(--soft);margin:8px 0 0">Kapalı kasalı yazıcımız, dört makaralı renk ünitesiyle tek seferde birden çok renkte baskı yapabiliyor. Isık lambalarındaki çerçeve, harf ve ışık katmanları bu sayede tek parça halinde basılıyor.</p></div>
+  </div>
+</div></div>
+<div class="band" style="padding-top:0"><div class="wrap">
+  <h2>Renk seçenekleri</h2>
+  <p class="lede">Sık kullandığımız filament renklerinden bazıları. Elimizdeki renkler zamanla değişebilir; güncel durumu sipariş sırasında söyleriz.</p>
+  <div class="pal" id="pal"></div>
+  <h2 style="margin-top:clamp(50px,6vw,80px)">Ürününü uzun süre kullanmak için</h2>
+  <div class="care">
+    <div class="card"><h3>Sıcak arabada bırakma</h3><p>3D baskı ürünler yüksek sıcaklıkta yumuşayıp şekil değiştirebilir. Antalya yazında güneş altındaki araç içi buna yeter.</p></div>
+    <div class="card"><h3>Nemli bezle sil</h3><p>Tozunu yumuşak ve hafif nemli bir bezle al. Aseton ya da sert kimyasal kullanma.</p></div>
+    <div class="card"><h3>Lambaları doğru kullan</h3><p>Işıklı ürünlerde gönderdiğimiz aydınlatmayı kullan; daha güçlü ve ısınan ampuller takma.</p></div>
+  </div>
+</div></div>
+</section>
+
+<!-- ============ GALERİ ============ -->
+<section data-page="galeri">
+<style>
+.gchips{margin-bottom:26px}
+.mas{columns:4 220px;column-gap:14px}
+.mas>*{break-inside:avoid;margin:0 0 14px;display:block;width:100%;position:relative;border:0;padding:0;border-radius:20px;overflow:hidden;background:#111;cursor:zoom-in;color:#fff;font:inherit;text-align:left}
+.mas img,.mas video{width:100%;display:block}
+.mas span{position:absolute;left:10px;bottom:10px;right:10px;padding:8px 12px;border-radius:12px;background:rgb(21 17 14/.7);backdrop-filter:blur(8px);font-weight:700;font-size:14px}
+.mas .vt{position:absolute;top:10px;right:10px;padding:4px 10px;border-radius:999px;background:var(--or);color:#1a0d00;font-size:12.5px;font-weight:800}
+.lb{position:fixed;inset:0;z-index:50;background:rgb(14 11 9/.95);display:none;place-items:center;padding:20px}
+.lb.open{display:grid}
+.lb figure{margin:0;max-width:min(92vw,900px);display:grid;gap:14px;color:#fff}
+.lb img,.lb video{max-height:78vh;width:auto;max-width:100%;border-radius:18px;justify-self:center}
+.lb .x{position:absolute;top:16px;right:16px;width:48px;height:48px;border-radius:50%;border:0;background:rgb(255 255 255/.14);color:#fff;font-size:26px;cursor:pointer;z-index:2}
+.lb .ar{position:absolute;top:50%;width:52px;height:52px;border-radius:50%;border:0;background:rgb(255 255 255/.14);color:#fff;font-size:26px;cursor:pointer;transform:translateY(-50%);z-index:2}
+</style>
+<div class="ph-hero band"><div class="wrap">
+  <div class="crumb"><a href="#anasayfa">Ana sayfa</a>/<span>Galeri</span></div>
+  <h1>Atölyeden kareler</h1>
+  <p class="lede">Bastığımız işlerin gerçek fotoğrafları ve videoları. Büyütmek için bir kareye dokun.</p>
+</div></div>
+<div class="band"><div class="wrap">
+  <div class="chips gchips" id="gchips" role="group" aria-label="Galeri filtresi"></div>
+  <div class="mas" id="gal"></div>
+  <div class="bulk" style="margin-top:40px"><div><h2>Daha fazlası Instagram'da</h2><p class="lede">Baskı anlarını, ışıklı ürünlerin yanışını ve yeni tasarımları kısa videolarla paylaşıyoruz.</p></div><div><a class="btn btn-or" href="https://www.instagram.com/3dkumluca/" rel="noopener">Instagram'da takip et</a></div></div>
+</div></div>
+</section>
+
+<!-- ============ TOPLU SİPARİŞ ============ -->
+<section data-page="toplu-siparis">
+<div class="ph-hero band"><div class="wrap">
+  <div class="crumb"><a href="#anasayfa">Ana sayfa</a>/<span>Toplu sipariş</span></div>
+  <h1>İşletmeler ve etkinlikler için toplu üretim</h1>
+  <p class="lede">Aynı tasarımdan onlarca, isimleri tek tek değişen yüzlerce parça. Adet ve tarihi söyle, üretimi buna göre planlayalım.</p>
+  <div class="cta"><a class="btn btn-or" href="#siparis" data-pre="Toplu sipariş">Toplu sipariş talebi oluştur</a></div>
+</div></div>
+<div class="band"><div class="wrap">
+  <div class="dhub dh3" id="bulkCards"></div>
+  <div class="split" style="margin-top:clamp(50px,6vw,80px)">
+    <img src="img/noel-baba-toplu.jpg" alt="Tek baskıda basılmış onlarca Noel Baba figürü" loading="lazy">
+    <div><h2>Tek baskıda onlarca parça</h2>
+      <ul class="ticks"><li>Önce tek bir örnek tasarlayıp onayına sunuyoruz</li><li>Onaydan sonra adede göre üretim süresini netleştiriyoruz</li><li>İsimli ürünlerde listeyi tek seferde mesajla gönderebilirsin</li><li>Fiyatı adede ve tasarımın detayına göre birlikte belirliyoruz</li></ul>
+      <div class="cta"><a class="btn btn-or" href="#siparis" data-pre="Toplu sipariş">Talep oluştur</a><a class="btn btn-soft" href="#urun-logo-anahtarlik">Logolu anahtarlığı gör</a></div>
+    </div>
+  </div>
+</div></div>
+</section>
+
+<!-- ============ SİPARİŞ ============ -->
+<section data-page="siparis">
+<style>
+.order{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,5vw,72px);align-items:start}
+.order form{display:grid;gap:22px}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px}
+select.field{appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='m6 9 6 6 6-6' fill='none' stroke='%23ff7a1a' stroke-width='3'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 14px center;background-size:18px;padding-right:44px}
+.chat{position:sticky;top:96px;background:var(--card);border-radius:26px;padding:22px}
+.chat .hd{display:flex;align-items:center;gap:12px;padding-bottom:14px;border-bottom:1px solid var(--line);margin-bottom:16px}
+.chat .hd img{width:40px;height:40px;border-radius:50%}
+.chat .hd small{display:block;color:var(--soft);font-size:13px}
+.bub{background:var(--wa);color:var(--ink);padding:14px 16px;border-radius:18px 18px 4px 18px;margin-left:10%;white-space:pre-wrap;font-size:15px;line-height:1.5;overflow-wrap:anywhere}
+.send{width:100%;margin-top:20px}
+.reset{width:100%;margin-top:10px;min-height:44px;font-size:15px}
+@media(max-width:860px){.order{grid-template-columns:1fr}.chat{position:static}}
+@media(max-width:420px){.two{grid-template-columns:1fr}}
+</style>
+<div class="ph-hero band"><div class="wrap">
+  <div class="crumb"><a href="#anasayfa">Ana sayfa</a>/<span>Sipariş</span></div>
+  <h1>Siparişini hazırla</h1>
+  <p class="lede">Birkaç seçim yap, mesajın kendiliğinden hazırlansın. Tek dokunuşla WhatsApp'tan bize gönder.</p>
+</div></div>
+<div class="band"><div class="wrap order">
+  <form id="f" novalidate>
+    <div><label class="lbl" for="oType">Ne yaptırmak istiyorsun?</label><select class="field" id="oType"></select></div>
+    <div class="two">
+      <div><label class="lbl" for="oQty">Adet</label><input class="field" id="oQty" type="number" min="1" value="1" inputmode="numeric"></div>
+      <div><label class="lbl" for="oCol">Renk tercihi</label><input class="field" id="oCol" type="text" placeholder="Örn. beyaz, kırmızı-sarı"></div>
+    </div>
+    <div><label class="lbl" for="oDet">Detaylar</label><textarea class="field" id="oDet" placeholder="Örn. Üzerinde 'Elif' yazsın, kalp şeklinde olsun. Fotoğrafı mesajla göndereceğim."></textarea></div>
+    <div><label class="lbl" for="oDate">Ne zamana lazım? <span>(isteğe bağlı)</span></label><input class="field" id="oDate" type="text" placeholder="Örn. yılbaşından önce"></div>
+    <div><label class="lbl" for="oName">Adın</label><input class="field" id="oName" type="text" autocomplete="name" placeholder="Adın soyadın"></div>
+  </form>
+  <aside class="chat" aria-label="Gönderilecek mesajın önizlemesi">
+    <div class="hd"><img src="img/logo.png" alt=""><div><b>3D Kumluca</b><small>WhatsApp mesajın</small></div></div>
+    <div class="bub" id="prev"></div>
+    <a class="btn btn-wa send" id="send" href="#" rel="noopener"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M17.47 14.38c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.65.07-.3-.15-1.26-.46-2.4-1.48-.89-.79-1.49-1.77-1.66-2.07-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.03-.52-.07-.15-.67-1.62-.92-2.22-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.48s1.07 2.88 1.21 3.08c.15.2 2.1 3.2 5.08 4.49.71.31 1.26.49 1.7.63.71.23 1.36.2 1.87.12.57-.09 1.76-.72 2.01-1.41.25-.7.25-1.29.17-1.41-.07-.13-.27-.2-.57-.35ZM12.05 21.5h-.01a9.4 9.4 0 0 1-4.8-1.32l-.34-.2-3.56.93.95-3.47-.22-.36a9.4 9.4 0 0 1-1.44-5.02c0-5.2 4.23-9.43 9.44-9.43a9.37 9.37 0 0 1 9.43 9.44c0 5.2-4.24 9.43-9.45 9.43Zm8.03-17.46A11.27 11.27 0 0 0 12.05.7C5.8.7.7 5.8.7 12.06c0 2 .52 3.95 1.52 5.67L.6 23.4l5.8-1.52a11.33 11.33 0 0 0 5.65 1.44h.01c6.26 0 11.35-5.09 11.36-11.35 0-3.03-1.18-5.89-3.33-8.03Z"/></svg>WhatsApp'tan gönder</a>
+    <button class="btn btn-soft reset" id="reset" type="button">Formu temizle</button>
+  </aside>
+</div></div>
+</section>
+
+<!-- ============ SSS ============ -->
+<section data-page="sss">
+<style>
+.faq{display:grid;grid-template-columns:minmax(0,.7fr) minmax(0,1.3fr);gap:clamp(24px,5vw,72px)}
+details{border-bottom:1px solid var(--line)}
+summary{list-style:none;cursor:pointer;padding:20px 40px 20px 0;font-weight:700;font-size:17px;position:relative}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"";position:absolute;right:6px;top:50%;width:12px;height:12px;border-right:2.5px solid var(--or);border-bottom:2.5px solid var(--or);transform:translateY(-70%) rotate(45deg);transition:transform .2s}
+details[open] summary::after{transform:translateY(-30%) rotate(225deg)}
+details p{margin:0 0 20px;color:var(--soft);max-width:62ch}
+.faq h3.g{margin:34px 0 6px;color:var(--acc2)}
+.faq h3.g:first-child{margin-top:0}
+@media(max-width:860px){.faq{grid-template-columns:1fr}}
+</style>
+<div class="ph-hero band"><div class="wrap">
+  <div class="crumb"><a href="#anasayfa">Ana sayfa</a>/<span>Sık sorulanlar</span></div>
+  <h1>Sık sorulan sorular</h1>
+  <p class="lede">Aradığın cevap burada yoksa bize yazman yeterli.</p>
+</div></div>
+<div class="band"><div class="wrap faq">
+  <div><div class="card"><h3>Sorun mu var?</h3><p>Merak ettiğin her şeyi WhatsApp'tan sorabilirsin.</p><div class="cta" style="margin-top:18px"><a class="btn btn-wa js-wa" href="#iletisim" data-msg="Merhaba 3D Kumluca, bir sorum var:"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M17.47 14.38c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.65.07-.3-.15-1.26-.46-2.4-1.48-.89-.79-1.49-1.77-1.66-2.07-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.03-.52-.07-.15-.67-1.62-.92-2.22-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.48s1.07 2.88 1.21 3.08c.15.2 2.1 3.2 5.08 4.49.71.31 1.26.49 1.7.63.71.23 1.36.2 1.87.12.57-.09 1.76-.72 2.01-1.41.25-.7.25-1.29.17-1.41-.07-.13-.27-.2-.57-.35ZM12.05 21.5h-.01a9.4 9.4 0 0 1-4.8-1.32l-.34-.2-3.56.93.95-3.47-.22-.36a9.4 9.4 0 0 1-1.44-5.02c0-5.2 4.23-9.43 9.44-9.43a9.37 9.37 0 0 1 9.43 9.44c0 5.2-4.24 9.43-9.45 9.43Zm8.03-17.46A11.27 11.27 0 0 0 12.05.7C5.8.7.7 5.8.7 12.06c0 2 .52 3.95 1.52 5.67L.6 23.4l5.8-1.52a11.33 11.33 0 0 0 5.65 1.44h.01c6.26 0 11.35-5.09 11.36-11.35 0-3.03-1.18-5.89-3.33-8.03Z"/></svg>Soru sor</a></div></div></div>
+  <div id="faq"></div>
+</div></div>
+</section>
+
+<!-- ============ İLETİŞİM ============ -->
+<section data-page="iletisim">
+<style>
+.ct{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.ct a,.ct div{display:flex;flex-direction:column;gap:6px;padding:28px;border-radius:24px;background:var(--card);text-decoration:none}
+.ct svg{width:40px;height:40px;color:var(--acc2);margin-bottom:8px}.ct .js-wa svg{color:var(--green)}
+.ct b{font:700 19px Sora,sans-serif}
+.ct span{color:var(--soft);overflow-wrap:anywhere}
+.ct a:hover{box-shadow:inset 0 0 0 2px var(--ink)}
+@media(max-width:860px){.ct{grid-template-columns:1fr}}
+</style>
+<div class="ph-hero band"><div class="wrap">
+  <div class="crumb"><a href="#anasayfa">Ana sayfa</a>/<span>İletişim</span></div>
+  <h1>Bize ulaş</h1>
+  <p class="lede">Sipariş, fiyat ya da sadece bir fikir; en hızlı WhatsApp'tan dönüyoruz.</p>
+</div></div>
+<div class="band"><div class="wrap">
+  <div class="ct">
+    <a class="js-wa" href="#" data-msg="Merhaba 3D Kumluca, bir ürün hakkında bilgi almak istiyorum." rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M17.47 14.38c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.65.07-.3-.15-1.26-.46-2.4-1.48-.89-.79-1.49-1.77-1.66-2.07-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.03-.52-.07-.15-.67-1.62-.92-2.22-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.48s1.07 2.88 1.21 3.08c.15.2 2.1 3.2 5.08 4.49.71.31 1.26.49 1.7.63.71.23 1.36.2 1.87.12.57-.09 1.76-.72 2.01-1.41.25-.7.25-1.29.17-1.41-.07-.13-.27-.2-.57-.35ZM12.05 21.5h-.01a9.4 9.4 0 0 1-4.8-1.32l-.34-.2-3.56.93.95-3.47-.22-.36a9.4 9.4 0 0 1-1.44-5.02c0-5.2 4.23-9.43 9.44-9.43a9.37 9.37 0 0 1 9.43 9.44c0 5.2-4.24 9.43-9.45 9.43Zm8.03-17.46A11.27 11.27 0 0 0 12.05.7C5.8.7.7 5.8.7 12.06c0 2 .52 3.95 1.52 5.67L.6 23.4l5.8-1.52a11.33 11.33 0 0 0 5.65 1.44h.01c6.26 0 11.35-5.09 11.36-11.35 0-3.03-1.18-5.89-3.33-8.03Z"/></svg><b>WhatsApp</b><span id="waTxt"></span></a>
+    <a href="https://www.instagram.com/3dkumluca/" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="17.3" cy="6.7" r="1.2" fill="currentColor"/></svg><b>Instagram</b><span>@3dkumluca</span></a>
+    <div><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 22s7-6.2 7-12a7 7 0 0 0-14 0c0 5.8 7 12 7 12Z" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="10" r="2.5" fill="currentColor"/></svg><b>Konum</b><span>Kumluca, Antalya</span></div>
+  </div>
+  <div class="split" style="margin-top:clamp(50px,6vw,80px)">
+    <img src="img/isim-elif.jpg" alt="Atölyedeki 3D yazıcı ve üzerinde yanan Elif isim lambası" loading="lazy" style="object-position:50% 25%">
+    <div><h2>3D Kumluca hakkında</h2><p class="lede">Kumluca'da kurulu bir 3D baskı atölyesiyiz. Hayal edilen tasarımları yazıcımızda katman katman basıp ışıklı isim lambalarına, figürlere ve dekoratif ürünlere dönüştürüyoruz.</p><p class="lede">Her siparişi tek tek ele alıyor, baskıdan önce tasarımı mutlaka onayına sunuyoruz.</p><div class="cta"><a class="btn btn-or" href="#tasarla">Kendin tasarla</a><a class="btn btn-soft" href="#galeri">İşlerimize bak</a></div></div>
+  </div>
+</div></div>
+</section>
+
+</main>
+
+<style>
+.foot{background:var(--dk);color:#f3efe9}
+.foot .wrap{position:relative;display:grid;grid-template-columns:minmax(0,1.3fr) repeat(2,minmax(0,.7fr));gap:40px}
+.foot h2{font-size:clamp(28px,4vw,46px);font-weight:600}
+.foot ul{list-style:none;margin:0;padding:0;display:grid;gap:2px}
+.foot li a{text-decoration:none;font-weight:500;display:inline-flex;align-items:center;min-height:40px;color:#c9c0b6}
+.foot li a:hover{color:#fff;text-decoration:underline}
+.foot h3{font-size:14px;margin-bottom:10px;color:var(--or);font-weight:600}
+.copy{max-width:1240px;margin:48px auto 0;padding-top:22px;border-top:1px solid #2f2823;display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px;font-size:14px;color:rgb(255 255 255/.7)}
+@media(max-width:760px){.foot .wrap{grid-template-columns:1fr 1fr}.foot .wrap>div:first-child{grid-column:1/-1}}
+</style>
+<footer class="foot band dark">
+  <div class="wrap">
+    <div><h2>Aklındakini anlat, biz basalım.</h2><div class="cta"><a class="btn btn-or" href="#tasarla">Kendin tasarla</a><a class="btn btn-ghost" href="#siparis">Sipariş ver</a></div></div>
+    <div><h3>Sayfalar</h3><ul id="fnav"></ul></div>
+    <div><h3>Bize ulaş</h3><ul><li><a class="js-wa" href="#iletisim" data-msg="Merhaba 3D Kumluca, bir ürün hakkında bilgi almak istiyorum." rel="noopener">WhatsApp</a></li><li><a href="https://www.instagram.com/3dkumluca/" rel="noopener">Instagram</a></li><li><a href="#iletisim">Kumluca, Antalya</a></li></ul></div>
+  </div>
+  <div class="copy"><span>© 2026 3D Kumluca</span><span>Kişiye özel 3D baskı ürünleri</span></div>
+</footer>
+
+<div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="Fotoğraf görüntüleyici"><button class="x" id="lbX" aria-label="Kapat">×</button><button class="ar" id="lbP" style="left:16px" aria-label="Önceki">‹</button><button class="ar" id="lbN" style="right:16px" aria-label="Sonraki">›</button><figure><div id="lbM" style="display:grid"></div><figcaption id="lbC" style="text-align:center;font-weight:700"></figcaption></figure></div>
+
+<script>
+{
+const WA = "905059797641";
+const WA_SHOW = "0505 979 76 41";
+const WAG = `<svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M17.47 14.38c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.65.07-.3-.15-1.26-.46-2.4-1.48-.89-.79-1.49-1.77-1.66-2.07-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.03-.52-.07-.15-.67-1.62-.92-2.22-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.48s1.07 2.88 1.21 3.08c.15.2 2.1 3.2 5.08 4.49.71.31 1.26.49 1.7.63.71.23 1.36.2 1.87.12.57-.09 1.76-.72 2.01-1.41.25-.7.25-1.29.17-1.41-.07-.13-.27-.2-.57-.35ZM12.05 21.5h-.01a9.4 9.4 0 0 1-4.8-1.32l-.34-.2-3.56.93.95-3.47-.22-.36a9.4 9.4 0 0 1-1.44-5.02c0-5.2 4.23-9.43 9.44-9.43a9.37 9.37 0 0 1 9.43 9.44c0 5.2-4.24 9.43-9.45 9.43Zm8.03-17.46A11.27 11.27 0 0 0 12.05.7C5.8.7.7 5.8.7 12.06c0 2 .52 3.95 1.52 5.67L.6 23.4l5.8-1.52a11.33 11.33 0 0 0 5.65 1.44h.01c6.26 0 11.35-5.09 11.36-11.35 0-3.03-1.18-5.89-3.33-8.03Z"/></svg>`;
+const waUrl = m => `https://wa.me/${WA}?text=${encodeURIComponent(m)}`;
+const $ = id => document.getElementById(id);
+const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+
+const PAGES = [["anasayfa","Ana sayfa"],["urunler","Ürünler"],["tasarla","Tasarla"],["galeri","Galeri"],["toplu-siparis","Toplu sipariş"],["surec","Nasıl çalışır"],["sss","SSS"],["iletisim","İletişim"]];
+
+/* ---------- çizimler (fotoğrafı olmayan fikirler) ---------- */
+const FIL=(id,c1,c2)=>`<pattern id="${id}" width="8" height="8" patternUnits="userSpaceOnUse"><rect width="8" height="8" fill="${c1}"/><rect y="5.5" width="8" height="2.5" fill="${c2}"/><rect width="8" height="1" fill="#fff" opacity=".35"/></pattern>`;
+let uid=0;
+function art(kind){
+  const u='a'+(uid++);
+  const bgs={blue:['#3a312b','#15110e'],night:['#2b2622','#121010'],warm:['#f3b45e','#c9761f']};
+  const S={
+    name:['blue',`${FIL(u+'f','#ff7a1a','#d95f08')}<rect x="80" y="150" width="240" height="100" rx="50" fill="#0a1440" opacity=".35" transform="translate(8 12)"/><rect x="80" y="150" width="240" height="100" rx="50" fill="url(#${u}f)"/><circle cx="125" cy="200" r="16" fill="#15110e"/><circle cx="83" cy="144" r="30" fill="none" stroke="#e5e8f2" stroke-width="7"/><text x="215" y="214" text-anchor="middle" font-family="Sora,sans-serif" font-weight="800" font-size="40" fill="#fff">Elif</text>`],
+    plate:['night',`${FIL(u+'f','#f5f6fa','#d3d7e4')}<rect x="60" y="160" width="280" height="80" rx="12" fill="url(#${u}f)"/><rect x="60" y="160" width="40" height="80" rx="10" fill="#1b3fd6"/><text x="80" y="208" text-anchor="middle" font-family="Manrope" font-weight="800" font-size="16" fill="#fff">TR</text><text x="222" y="215" text-anchor="middle" font-family="Manrope,sans-serif" font-weight="800" font-size="40" fill="#1c1917">07 KML 07</text><circle cx="45" cy="200" r="22" fill="none" stroke="#e5e8f2" stroke-width="6"/>`],
+    logo:['warm',`${FIL(u+'f','#ffffff','#e3e3e3')}<circle cx="200" cy="215" r="92" fill="#0a1440" opacity=".25" transform="translate(6 10)"/><circle cx="200" cy="215" r="92" fill="url(#${u}f)"/><path d="M200 160l42 30v52h-84v-52Z" fill="#1c1917"/><path d="M180 242v-28h40v28" fill="#ff7a1a"/><circle cx="200" cy="112" r="20" fill="none" stroke="#e5e8f2" stroke-width="7"/><text x="200" y="285" text-anchor="middle" font-family="Sora,sans-serif" font-weight="700" font-size="16" fill="#1c1917">LOGO</text>`]
+  };
+  const [bg,body]=S[kind]; const [a,b]=bgs[bg];
+  return `<svg viewBox="0 0 400 400" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><defs><radialGradient id="${u}g" cx="50%" cy="35%" r="75%"><stop offset="0" stop-color="${a}"/><stop offset="1" stop-color="${b}"/></radialGradient></defs><rect width="400" height="400" fill="url(#${u}g)"/>${body}</svg>`;
+}
+
+/* ---------- veriler ---------- */
+const CATS=[["isim","İsim lambası"],["yilbasi","Yılbaşı"],["lamba","Işıklı dekor"],["figur","Figür"],["anahtarlik","Anahtarlık"],["hediye","Hediye ve eğitim"]];
+const I=f=>({i:f}), V=(v,p)=>({v,p});
+const P=[
+ {id:"isim-lambasi",n:"Işıklı isim lambası",c:"isim",real:1,tz:"tasarla-isim-lambasi",m:[I("isim-zeynep.jpg"),I("isim-aylin.jpg"),I("isim-merve.jpg"),I("isim-aylin-mor.jpg"),I("isim-elif.jpg"),I("isim-hatice.jpg"),I("isim-elif-oda.jpg")],s:"İsmin, içinden ışık süzülen kalın harflerle.",d:"Çerçevesi, harfleri ve ışık katmanı ayrı renklerde basılan isim lambası. Işık yandığında harflerin çevresi parlıyor; çocuk odasında gece lambası, rafta dekor ya da doğum günü hediyesi olarak çok seviliyor. Tasarla sayfasında kendi ismini, renklerini ve ışık rengini deneyebilirsin.",o:[["Yazı","İsim ya da kısa kelime"],["Renkler","Harf, çerçeve ve ışık ayrı ayrı"],["Işık","Sıcak sarı, beyaz, mor, mavi ve daha fazlası"],["Kullanım","Çocuk odası, raf, masa"]],x:["Doğum hediyesi","Çocuk odası","Doğum günü ve yıl dönümü"]},
+ {id:"el-yazisi-isimlik",n:"El yazısı isimlik",c:"isim",real:1,tz:"tasarla-isim-lambasi",m:[1,2,3,4,5,6,7,8,9,10,11,12].map(k=>I(`stil-${k}.jpg`)),s:"Akışkan el yazısıyla ışıklı ya da ışıksız isimlik.",d:"El yazısı stilinde, altı kuyruklu ya da kalpli isimlikler. İstersen ışıklı, istersen sade dekor olarak yapıyoruz. İki isimli ya da iki kelimelik yazılar da olur.",o:[["Yazı stili","El yazısı, kalp ve kuyruk süsü"],["Renkler","İki renkli gövde"],["Işık","İsteğe bağlı"],["Uzunluk","Tek ya da iki kelime"]],x:["Kitaplık dekoru","Bebek odası","Kardeşlere ikili isimlik"]},
+ {id:"kar-kuresi",n:"Işıklı kar küresi",c:"yilbasi",real:1,m:[I("kar-kuresi-1.jpg"),I("kar-kuresi-2.jpg")],s:"İçinde köy evi ve ağaçlar olan, ışık saçan kar küresi.",d:"Kubbenin içinde karlı bir köy sahnesi: evler, çam ağaçları, kuyu ve fenerli Noel Baba. Işık yandığında sahne içten aydınlanıyor, kaidedeki desenler parlıyor.",o:[["Sahne","Noel Baba ya da köy kuyusu"],["Işık","Sıcak sarı"],["Kaide","Desenli, ışık geçiren"],["Kullanım","Yılbaşı masası, raf"]],x:["Yılbaşı hediyesi","Öğretmene hediye","Ev dekoru"]},
+ {id:"kozalak-ev",n:"Kozalak ev lambası",c:"lamba",real:1,m:[I("kozalak-ev.jpg")],s:"Çam kozalağı şeklinde, pencereleri yanan masal evi.",d:"Pul pul kozalak dokusuyla basılmış minik bir ev. İçine yerleştirilen ışıkla pencerelerden ve kapıdan sıcak bir ışık süzülüyor.",o:[["Doku","Kozalak pulları"],["Işık","Sıcak sarı"],["Renk","Kahve ya da isteğe göre"],["Kullanım","Gece lambası, raf"]],x:["Masal sever çocuklar","Kış dekoru","Yeni ev hediyesi"]},
+ {id:"ev-lambasi",n:"Işıklı ev lambası",c:"lamba",real:1,m:[I("ev-lambasi-2.jpg"),I("lamba-ev.jpg")],s:"Pencerelerinden sıcak ışık süzülen kış evi.",d:"Kapısında çelenk, çatısında kar olan küçük bir kış evi. İçi yandığında yuvarlak ve kemerli pencerelerden sıcak bir ışık süzülüyor.",o:[["Kişiselleştirme","Kapıya isim ya da tarih"],["Işık","Sıcak sarı"],["Renk","Beyaz ya da isteğe göre"],["Kullanım","Raf, masa, gece lambası"]],x:["Yeni ev hediyesi","Yılbaşı dekoru","Çocuk odası"]},
+ {id:"noel-baba-figuru",n:"Noel Baba figürü",c:"yilbasi",real:1,m:[I("noel-baba-toplu.jpg"),I("noel-seti.jpg")],s:"Çok renkli basılan sevimli Noel Baba.",d:"Kırmızı, beyaz ve siyah renkleri tek baskıda basılan, boya gerektirmeyen Noel Baba figürü. Toplu siparişlerde tek seferde onlarca adet basabiliyoruz.",o:[["Renk","Çok renkli tek baskı"],["Boyut","Masaüstü mini figür"],["Toplu","Okul ve işletmeler için"],["Set","Çizme ve hediye kutusuyla"]],x:["Yılbaşı hediyeliği","Sınıfa hediye","Kafe ve mağaza dekoru"]},
+ {id:"noel-cizmesi",n:"Mini Noel çizmesi",c:"yilbasi",real:1,m:[I("cizme-toplu.jpg"),I("noel-seti.jpg")],s:"Altın tokalı, içi boş mini Noel çizmesi.",d:"İçine şeker, küçük not ya da hediye konabilen mini çizme. Yılbaşı masasında ikram kabı ya da ağaç altı süsü olarak kullanılabilir.",o:[["Renk","Kırmızı, beyaz, altın toka"],["İç","Boş, şeker konabilir"],["Toplu","Onlarca adet tek baskıda"],["Kullanım","Masa süsü, hediyelik"]],x:["Yılbaşı ikramı","Misafir hediyeliği","Okul etkinliği"]},
+ {id:"noel-kutusu",n:"Noel Baba kutusu",c:"yilbasi",real:1,m:[I("noel-kutusu.jpg")],s:"Kemerli, düğmeli Noel Baba kutusu.",d:"Noel Baba'nın kıyafetinden esinlenen; beyaz kürk, altın düğme ve kemer tokalı kutu. Hediye paketi, şekerlik ya da saksı olarak kullanılabilir.",o:[["Renk","Kırmızı, beyaz, siyah, altın"],["Kullanım","Hediye kutusu, şekerlik"],["Boyut","Avuç içi büyüklüğünde"],["Kişiselleştirme","İsteğe göre"]],x:["Hediye paketi","Yılbaşı masası","Şeker ikramı"]},
+ {id:"noel-seti",n:"Yılbaşı mini seti",c:"yilbasi",real:1,m:[V("noel-seti.mp4","noel-seti-kapak.jpg"),I("noel-seti.jpg")],s:"Noel Baba, çizme ve hediye kutusu bir arada.",d:"Noel Baba figürü, mini çizme ve kurdeleli hediye kutusundan oluşan küçük set. Yılbaşı masasını ya da çalışma masasını süslemek için.",o:[["İçerik","Figür, çizme, hediye kutusu"],["Renk","Çok renkli"],["Boyut","Masaüstü"],["Toplu","Hediyelik olarak çoklu"]],x:["Yılbaşı hediyesi","Ofis masası","Öğretmene hediye"]},
+ {id:"gundem-figuru",n:"Gündem figürü ve anahtarlığı",c:"figur",real:1,m:[I("gundem-figur.jpg"),I("anahtarlik.jpg")],s:"İnternetin konuştuğu sahneyi figüre çevirdik.",d:"Sosyal medyada herkesin konuştuğu sahneyi yazılı kaideli figüre ve anahtarlığa dönüştürdük. Aklında başka bir gündem, replik ya da karakter varsa söyle, onu da basalım.",o:[["Biçim","Kaideli figür ya da anahtarlık"],["Kaide","İstediğin yazıyla"],["Renk","Modele göre"],["Adet","Arkadaş grubuna çoklu"]],x:["Esprili hediye","Arkadaş grubu","Ofis masası"]},
+ {id:"lale-buketi",n:"Lale buketi ve vazo",c:"hediye",real:1,m:[V("lale.mp4","lale-kapak.jpg")],s:"Solmayan renkli laleler ve burgulu vazo.",d:"Pembe, kırmızı, turuncu ve beyaz lalelerden oluşan buket ile renk geçişli burgulu vazo. Hiç solmayan bir çiçek hediyesi.",o:[["Çiçek","Lale, renkleri seçilebilir"],["Vazo","Burgulu, renk geçişli"],["Adet","Çiçek sayısı isteğe göre"],["Kullanım","Masa, raf"]],x:["Anneler günü","Öğretmenler günü","Sevgiliye hediye"]},
+ {id:"carpim-carki",n:"Çarpım tablosu çarkı",c:"hediye",real:1,m:[V("carpim-carki.mp4","carpim-carki-kapak.jpg")],s:"Döndürerek çarpım tablosu çalıştıran renkli çarklar.",d:"Her sayı için ayrı renkte, döndürülerek oynanan çarklar. Çocukların çarpım tablosunu oyun gibi tekrar etmesine yardım ediyor; sınıf setleri olarak da hazırlanabilir.",o:[["Set","Farklı sayılar, farklı renkler"],["Kullanım","Evde ve sınıfta"],["Toplu","Sınıf seti"],["Yaş","İlkokul öğrencileri"]],x:["Öğretmenler","İlkokul öğrencileri","Eğitici hediye"]},
+ {id:"ay-lambasi",n:"Fotoğraflı ay lambası",c:"hediye",real:1,tz:"tasarla-ay-lambasi",m:[I("ay-lamba.jpg")],s:"Işık yanınca fotoğrafın ortaya çıkar.",d:"Gönderdiğin fotoğrafı ay yüzeyinin üzerine işliyoruz. Lamba kapalıyken düz bir ay, ışık yandığında sevdiklerinin yüzü beliriyor. Tasarla sayfasında kendi fotoğrafınla deneyebilirsin.",o:[["Kişiselleştirme","Senin fotoğrafın"],["Işık","Turuncu ya da beyaz ışık"],["İçerik","Ay lambası ve standı"],["Onay","Tasarım baskıdan önce gösterilir"]],x:["Anneler ve babalar günü","Yıl dönümü","Doğum hediyesi"]},
+ {id:"kahve-figur",n:"Kahve çekirdeği figürü",c:"figur",real:1,m:[I("kahve.jpg")],s:"Masana neşe katan oturan figürler.",d:"Bacaklarını sarkıtıp oturan sevimli kahve çekirdekleri. Kafe tezgahında, ofis masasında ya da kitaplıkta kenara oturtabilirsin.",o:[["Boyut","Masaüstü figür"],["Renk","Kahve tonları"],["Toplu","Kafeler için çoklu adet"],["Kullanım","Raf, tezgah, masa"]],x:["Kafe dekorasyonu","Kahve sever arkadaş","Ofis masası"]},
+ {id:"isim-anahtarlik",n:"İsim anahtarlık",c:"anahtarlik",art:"name",tz:"tasarla-anahtarlik",s:"İsmin, istediğin renkte ve şekilde.",d:"İsmin ya da kısa bir kelime, seçtiğin renkte ve şekilde basılıyor. Tasarla sayfasında nasıl görüneceğini hemen deneyebilirsin.",o:[["Yazı","14 karaktere kadar"],["Şekil","Oval, kalp, yıldız, dikdörtgen"],["Renk","Tek ya da çift renk"],["Halka","Metal halka dahil"]],x:["Okul çantası","Sevgiliye hediye","Ekip ya da sınıf hediyesi"]},
+ {id:"plaka-anahtarlik",n:"Plaka anahtarlık",c:"anahtarlik",art:"plate",tz:"tasarla-plaka",s:"Aracının plakası, cebinde.",d:"Aracının plakasını minik bir anahtarlığa dönüştürüyoruz. Tasarla sayfasında kendi plakanla deneyebilirsin. Yeni araç alan biri için güzel bir hediye; galeriler için toplu yapılabilir.",o:[["Kişiselleştirme","Plaka yazısı"],["Renk","Beyaz zemin, siyah yazı"],["Halka","Metal halka dahil"],["Toplu","Galeriler için"]],x:["Yeni araç hediyesi","Galeri ve servisler","Babalar günü"]},
+ {id:"logo-anahtarlik",n:"Logolu anahtarlık",c:"anahtarlik",art:"logo",s:"İşletmen için tanıtım hediyesi.",d:"İşletmenin logosunu kabartma olarak basıyoruz. Müşterilere hediye, personel anahtarlığı ya da etkinlik dağıtımı için. Toplu siparişte adet ve tarihe göre planlıyoruz.",o:[["Kişiselleştirme","Logo ve yazı"],["Renk","Kurumsal renklerine göre"],["Adet","Toplu üretime uygun"],["Onay","Önce tek örnek"]],x:["Seracılık ve tarım firmaları","Kafe ve restoranlar","Emlak ve galeriler"]}
+];
+const PM=Object.fromEntries(P.map(p=>[p.id,p]));
+const cover=p=>p.m?(p.m[0].i||p.m[0].p):null;
+const pic=p=>p.m?`<img src="img/${cover(p)}" alt="${esc(p.n)}" loading="lazy">`:art(p.art);
+const card=p=>`<a class="pc" href="#urun-${p.id}"><div class="im">${pic(p)}<span class="badge${p.real?' real':''}">${p.real?'Atölyeden':'Tasarım fikri'}</span>${p.tz?'<span class="badge r2">Tasarla</span>':p.m&&p.m.some(x=>x.v)?'<span class="badge r2">Video</span>':''}</div><div class="tx"><b>${esc(p.n)}</b><small>${esc(p.s)}</small></div></a>`;
+
+/* ---------- menüler ---------- */
+$('nav').innerHTML=PAGES.slice(1).map(([h,t])=>`<a href="#${h}" data-h="${h}"${h==='tasarla'?' class="hl"':''}>${t}</a>`).join('');
+$('drawer').innerHTML=PAGES.map(([h,t])=>`<a href="#${h}" data-h="${h}">${t}<span aria-hidden="true">›</span></a>`).join('')+`<a href="#siparis" data-h="siparis">Sipariş<span aria-hidden="true">›</span></a>`;
+$('fnav').innerHTML=PAGES.map(([h,t])=>`<li><a href="#${h}">${t}</a></li>`).join('')+`<li><a href="#siparis">Sipariş</a></li>`;
+const burger=$('burger');
+burger.addEventListener('click',()=>{const o=$('drawer').classList.toggle('open');burger.setAttribute('aria-expanded',o);burger.setAttribute('aria-label',o?'Menüyü kapat':'Menüyü aç')});
+
+/* ---------- ana sayfa ---------- */
+const catCover={isim:"isim-aylin.jpg",yilbasi:"kar-kuresi-1.jpg",lamba:"kozalak-ev.jpg",figur:"gundem-figur.jpg",anahtarlik:"anahtarlik.jpg",hediye:"lale-kapak.jpg"};
+let catFilter='all';
+$('homeCats').innerHTML=CATS.map(([k,t])=>`<a class="tile" href="#urunler" data-cat="${k}"><div class="ic"><img src="img/${catCover[k]}" alt="" loading="lazy"${k==='anahtarlik'?' style="object-position:50% 85%"':''}></div><b>${t}</b><small>${P.filter(p=>p.c===k).length} ürün</small></a>`).join('');
+$('homeFeat').innerHTML=["isim-lambasi","kar-kuresi","gundem-figuru","ay-lambasi"].map(id=>card(PM[id])).join('');
+
+/* ---------- galeri verisi ---------- */
+const G=[];
+P.filter(p=>p.m).forEach(p=>p.m.forEach(x=>{if(!G.some(g=>(g.i||g.v)===(x.i||x.v)))G.push({...x,t:p.n,id:p.id,c:p.c})}));
+$('homeStrip').innerHTML=["isim-merve.jpg","kar-kuresi-2.jpg","noel-baba-toplu.jpg","stil-6.jpg","kozalak-ev.jpg","gundem-figur.jpg"].map(f=>{const k=G.findIndex(g=>g.i===f);return `<a href="#galeri" data-lb="${k}"><img src="img/${f}" alt="${esc(G[k].t)}" loading="lazy"></a>`}).join('');
+
+/* ---------- ürün listesi ---------- */
+$('fchips').innerHTML=[["all","Tümü"],...CATS].map(([k,t])=>`<button class="chip" data-f="${k}" type="button">${t}</button>`).join('');
+function renderList(){
+  const q=$('q').value.trim().toLocaleLowerCase('tr');
+  const L=P.filter(p=>(catFilter==='all'||p.c===catFilter)&&(!q||(p.n+' '+p.s+' '+p.d).toLocaleLowerCase('tr').includes(q)));
+  $('plist').innerHTML=L.length?L.map(card).join(''):`<div class="empty"><h3>Aradığın ürünü bulamadık</h3><p style="color:var(--soft)">Katalogda olmayan şeyleri de basabiliriz. Fikrini anlat, birlikte tasarlayalım.</p><a class="btn btn-or" href="#siparis" data-pre="Başka bir şey">Fikrimi anlatmak istiyorum</a></div>`;
+  document.querySelectorAll('#fchips .chip').forEach(b=>b.classList.toggle('on',b.dataset.f===catFilter));
+}
+$('fchips').addEventListener('click',e=>{const b=e.target.closest('.chip');if(b){catFilter=b.dataset.f;renderList()}});
+$('q').addEventListener('input',renderList);
+
+/* ---------- ürün detay ---------- */
+let curP=null;
+function showMedia(k){
+  const x=curP.m[k];
+  $('pdMain').innerHTML=x.v?`<video src="vid/${x.v}" poster="img/${x.p}" autoplay muted loop playsinline controls></video>`:`<img src="img/${x.i}" alt="${esc(curP.n)}">`;
+  document.querySelectorAll('#pdThumbs button').forEach((b,i)=>b.setAttribute('aria-pressed',i===k));
+}
+function renderProduct(id){
+  const p=PM[id]; if(!p) return false; curP=p;
+  const ct=CATS.find(c=>c[0]===p.c)[1];
+  const i=P.indexOf(p), prev=P[(i-1+P.length)%P.length], next=P[(i+1)%P.length];
+  $('pdCrumb').innerHTML=`<a href="#anasayfa">Ana sayfa</a>/<a href="#urunler">Ürünler</a>/<span>${esc(p.n)}</span>`;
+  const media=p.m?`<div class="main" id="pdMain"></div>${p.m.length>1?`<div class="thumbs" id="pdThumbs">${p.m.map((x,k)=>`<button type="button" data-k="${k}" aria-label="Görsel ${k+1}"><img src="img/${x.i||x.p}" alt="" loading="lazy">${x.v?'<span class="pl">▶</span>':''}</button>`).join('')}</div>`:''}`:`<div class="main">${art(p.art)}</div>`;
+  $('pd').innerHTML=`<div class="media">${media}</div>
+  <div><a class="cat" href="#urunler" data-cat="${p.c}">${ct}</a><h1>${esc(p.n)}</h1><p class="lede">${esc(p.d)}</p>
+  ${p.real?'':'<p class="note" style="margin-top:12px">Görsel, ürünü anlatan bir çizimdir; senin siparişine göre tasarlanıp basılır.</p>'}
+  <div class="opts">${p.o.map(([a,b])=>`<div class="opt"><small>${a}</small><b>${b}</b></div>`).join('')}</div>
+  <div class="pd-ideas"><h3>Kimler için güzel bir hediye?</h3><ul class="ticks" style="margin-top:12px">${p.x.map(x=>`<li>${x}</li>`).join('')}</ul></div>
+  <div class="cta">${p.tz?`<a class="btn btn-or" href="#${p.tz}">Kendin tasarla</a><a class="btn btn-soft" href="#siparis" data-pre="${esc(p.n)}">Doğrudan sipariş ver</a>`:`<a class="btn btn-or" href="#siparis" data-pre="${esc(p.n)}">Bu ürünü sipariş et</a>`}<a class="btn btn-wa" href="${waUrl(`Merhaba 3D Kumluca, "${p.n}" hakkında bilgi almak istiyorum.`)}" rel="noopener">${WAG}WhatsApp'tan sor</a></div>
+  <div class="nav2"><a class="more" href="#urun-${prev.id}">‹ ${esc(prev.n)}</a><a class="more" href="#urun-${next.id}">${esc(next.n)} ›</a></div></div>`;
+  if(p.m){showMedia(0); $('pdThumbs')?.addEventListener('click',e=>{const b=e.target.closest('button');if(b)showMedia(+b.dataset.k)})}
+  $('related').innerHTML=[...P.filter(x=>x.c===p.c&&x!==p),...P.filter(x=>x.c!==p.c&&x!==p&&x.real)].slice(0,4).map(card).join('');
+  return true;
+}
+
+/* ---------- ortak: renkler, sayaçlar ---------- */
+const COLS=[["Turuncu","#ff7a1a"],["Kırmızı","#d7262e"],["Sarı","#ffcc1f"],["Yeşil","#2e9d5b"],["Turkuaz","#14a6a0"],["Mavi","#1b3fd6"],["Açık mavi","#7fb2ff"],["Mor","#7a3fd1"],["Pembe","#e8338a"],["Beyaz","#f4f4f0"],["Gri","#9aa0aa"],["Siyah","#22252b"],["Altın","#c9a24a"]];
+const swatches=(el,list,sel)=>{el.innerHTML=list.map(([n,c],i)=>`<button type="button" style="background:${c}" aria-label="${n}" title="${n}" aria-pressed="${i===sel}" data-i="${i}"></button>`).join('')};
+const pick=(el,fn)=>el.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;el.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));fn(b)});
+document.addEventListener('click',e=>{const b=e.target.closest('[data-q]');if(!b)return;const inp=$(b.dataset.for);inp.value=Math.max(1,(parseInt(inp.value)||1)+ +b.dataset.q);inp.dispatchEvent(new Event('input',{bubbles:true}))});
+const lum=h=>{const n=parseInt(h.slice(1),16);return(.299*(n>>16)+.587*(n>>8&255)+.114*(n&255))/255};
+const shade=(h,f)=>{const n=parseInt(h.slice(1),16);const c=[n>>16,n>>8&255,n&255].map(v=>Math.round(f<0?v*(1+f):v+(255-v)*f));return'#'+c.map(v=>v.toString(16).padStart(2,'0')).join('')};
+const lc=s=>s.toLocaleLowerCase('tr');
+
+/* ---------- isim lambası tasarlayıcı ---------- */
+const FONTS=[["Yuvarlak","Fredoka, Manrope, sans-serif",600],["El yazısı","Pacifico, cursive",400],["Kalın","'Lilita One', Manrope, sans-serif",400]];
+const LIGHTS=[["Sıcak sarı","#ffb52e"],["Gün ışığı","#fff1c9"],["Mor","#c04dff"],["Mavi","#36b6ff"],["Yeşil","#35e07a"],["Pembe","#ff4fa3"],["Kırmızı","#ff3b30"]];
+const L={f:0,t:1,fr:9,li:0,on:true,night:true};
+$('lFont').innerHTML=FONTS.map(([n,f,w],i)=>`<button type="button" class="chip" style="font-family:${f};font-weight:${w}" aria-pressed="${i===0}" data-i="${i}">${n}</button>`).join('');
+swatches($('lText'),COLS,L.t);swatches($('lFrame'),COLS,L.fr);swatches($('lLight'),LIGHTS,L.li);
+function drawLamp(){
+  const svg=$('lamp'); if(!svg.closest('[data-page]').classList.contains('on'))return;
+  const name=$('lName').value.trim()||'İsim', [,ff,fw]=FONTS[L.f], tcol=COLS[L.t][1], fcol=COLS[L.fr][1], lcol=LIGHTS[L.li][1];
+  const SW=L.f===1?46:40, fs=130, on=L.on;
+  const T=(attrs)=>`<text x="0" y="0" text-anchor="middle" font-family="${ff}" font-weight="${fw}" font-size="${fs}" stroke-linejoin="round" stroke-linecap="round" paint-order="stroke" ${attrs}>${esc(name)}</text>`;
+  const body=`<g id="lb">${[18,14,10,6].map(d=>T(`fill="${shade(fcol,-.45)}" stroke="${shade(fcol,-.45)}" stroke-width="${SW}" transform="translate(0 ${d})"`)).join('')}
+   ${T(`fill="${fcol}" stroke="${fcol}" stroke-width="${SW}"`)}
+   ${on?T(`fill="none" stroke="${lcol}" stroke-width="${SW*.62}" filter="url(#lg)" opacity=".95"`)+T(`fill="none" stroke="${shade(lcol,.55)}" stroke-width="${SW*.38}"`):T(`fill="none" stroke="${shade(fcol,lum(fcol)>.6?-.12:.12)}" stroke-width="${SW*.4}"`)}
+   ${T(`fill="${on?shade(tcol,.08):tcol}" stroke="${shade(tcol,-.25)}" stroke-width="2"`)}</g>`;
+  svg.innerHTML=`<defs><filter id="lg" x="-30%" y="-60%" width="160%" height="220%"><feGaussianBlur stdDeviation="9"/></filter><filter id="lh" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="26"/></filter><linearGradient id="rf" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".45"/><stop offset=".6" stop-color="#fff" stop-opacity="0"/></linearGradient><mask id="rm"><rect x="-2000" y="0" width="4000" height="400" fill="url(#rf)"/></mask></defs><g id="halo"></g>${body}<g id="refl"></g>`;
+  const bb=$('lb').getBBox(); if(!bb.width)return;
+  const base=bb.y+bb.height, pad=Math.max(40,bb.width*.08), H=bb.height;
+  if(on&&L.night)$('halo').innerHTML=`<ellipse cx="${bb.x+bb.width/2}" cy="${bb.y+H*.55}" rx="${bb.width*.55}" ry="${H*.75}" fill="${lcol}" opacity=".28" filter="url(#lh)"/><ellipse cx="${bb.x+bb.width/2}" cy="${base+6}" rx="${bb.width*.55}" ry="${H*.16}" fill="${lcol}" opacity=".45" filter="url(#lh)"/>`;
+  else $('halo').innerHTML=`<ellipse cx="${bb.x+bb.width/2}" cy="${base+4}" rx="${bb.width*.52}" ry="${H*.07}" fill="#000" opacity="${L.night?.6:.18}" filter="url(#lg)"/>`;
+  if(L.night)$('refl').innerHTML=`<g mask="url(#rm)" transform="translate(0 ${base*2+4}) scale(1 -1)" opacity="${on?.5:.25}"><use href="#lb"/></g>`;
+  const top=bb.y-pad*(on?1.1:.7), h=H+pad*2+(L.night?H*.45:pad*.3);
+  svg.setAttribute('viewBox',`${bb.x-pad} ${top} ${bb.width+pad*2} ${h}`);
+  $('ltN').textContent=COLS[L.t][0];$('lcN').textContent=COLS[L.fr][0];$('llN').textContent=LIGHTS[L.li][0];
+  $('lampBox').className='lampbox '+(L.night?'night':'room');
+}
+pick($('lFont'),b=>{L.f=+b.dataset.i;drawLamp()});pick($('lText'),b=>{L.t=+b.dataset.i;drawLamp()});pick($('lFrame'),b=>{L.fr=+b.dataset.i;drawLamp()});pick($('lLight'),b=>{L.li=+b.dataset.i;if(!L.on){L.on=true;syncPow()}drawLamp()});
+const syncPow=()=>{$('lampPow').setAttribute('aria-pressed',L.on);$('lampPow').textContent=L.on?'Işık açık':'Işık kapalı'};
+$('lampPow').onclick=()=>{L.on=!L.on;syncPow();drawLamp()};
+$('lampScene').onclick=()=>{L.night=!L.night;$('lampScene').textContent=L.night?'Gündüz görünümü':'Gece görünümü';drawLamp()};
+$('lName').addEventListener('input',drawLamp);
+$('lOrder').addEventListener('click',()=>{pre={t:'Işıklı isim lambası',q:$('lQty').value,col:`harf ${lc(COLS[L.t][0])}, çerçeve ${lc(COLS[L.fr][0])}`,d:`Yazı: ${$('lName').value.trim()||'-'}\nYazı stili: ${lc(FONTS[L.f][0])}\nIşık rengi: ${lc(LIGHTS[L.li][0])}`}});
+if(document.fonts)document.fonts.ready.then(drawLamp);
+
+/* ---------- anahtarlık tasarlayıcı ---------- */
+const KC=COLS.filter(c=>c[0]!=='Gri'&&c[0]!=='Açık mavi');
+const SH=[["oval","Oval"],["kalp","Kalp"],["yildiz","Yıldız"],["kose","Dikdörtgen"]];
+const IC=[["yok","Yok"],["kalp","Kalp"],["yildiz","Yıldız"],["top","Futbol topu"]];
+const K={col:0,sh:'oval',ic:'yok'};
+swatches($('kCol'),KC,0);
+$('kShape').innerHTML=SH.map(([k,t])=>`<button type="button" class="chip" aria-pressed="${k==='oval'}" data-k="${k}">${t}</button>`).join('');
+$('kIcon').innerHTML=IC.map(([k,t])=>`<button type="button" class="chip" aria-pressed="${k==='yok'}" data-k="${k}">${t}</button>`).join('');
+function icon(k,x,y,c){return k==='kalp'?`<path transform="translate(${x-14} ${y-13})" d="M14 26 3 15a7 7 0 0 1 11-9 7 7 0 0 1 11 9Z" fill="${c}"/>`:k==='yildiz'?`<path transform="translate(${x-15} ${y-15})" d="m15 1 4 9 10 1-7 7 2 10-9-5-9 5 2-10-7-7 10-1Z" fill="${c}"/>`:k==='top'?`<g transform="translate(${x} ${y})"><circle r="14" fill="#fff" stroke="${c}" stroke-width="2.5"/><path d="m0-6 6 4-2 7h-8l-2-7Z" fill="${c}"/></g>`:''}
+function keySvg(name,ci,sh,ic){
+  const [,c]=KC[ci], tc=lum(c)>.6?'#1c1917':'#fff';
+  const fs=name.length>9?30:38, tw=Math.max(110,name.length*fs*.72), hasI=ic!=='yok', w=Math.min(330,tw+(hasI?50:0)+70), h=96, x=200-w/2, y=110;
+  let shape;
+  if(sh==='kalp') shape=`<path d="M200 262 92 150a58 58 0 0 1 108-46 58 58 0 0 1 108 46Z" fill="${c}"/>`;
+  else if(sh==='yildiz') shape=`<path d="m200 40 40 82 90 12-66 62 17 90-81-44-81 44 17-90-66-62 90-12Z" fill="${c}"/>`;
+  else shape=`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${sh==='oval'?48:12}" fill="${c}"/>`;
+  const big=sh==='kalp'||sh==='yildiz', tx=big?200:200+(hasI?20:0), ty=big?175:y+h/2+fs*.35, f=big?Math.min(fs,26):fs, ring=big?[200,46]:[x+8,y+8];
+  return `<defs><pattern id="kp" width="8" height="6" patternUnits="userSpaceOnUse"><rect y="4.5" width="8" height="1.5" fill="#000" opacity=".12"/></pattern></defs>
+   <g transform="translate(8 12)" opacity=".3">${shape.replace(/fill="[^"]+"/,'fill="#000"')}</g>${shape}${shape.replace(/fill="[^"]+"/,'fill="url(#kp)"')}
+   <circle cx="${ring[0]}" cy="${ring[1]+(big?14:20)}" r="9" fill="#15110e"/><circle cx="${ring[0]}" cy="${ring[1]-16}" r="26" fill="none" stroke="#e5e8f2" stroke-width="6"/>
+   ${hasI&&!big?icon(ic,x+46,y+h/2,tc):''}${hasI&&big?icon(ic,200,215,tc):''}
+   <text x="${tx}" y="${ty}" text-anchor="middle" font-family="Sora,Manrope,sans-serif" font-weight="800" font-size="${f}" fill="${tc}">${esc(name)}</text>`;
+}
+function drawKey(){$('kc').innerHTML=keySvg($('kName').value.trim()||'İsim',K.col,K.sh,K.ic);$('kColName').textContent=KC[K.col][0]}
+$('hubKey').innerHTML=`<svg viewBox="30 10 340 270" preserveAspectRatio="xMidYMid meet" style="background:radial-gradient(circle at 50% 40%,#3a312b,#15110e);padding:18px" aria-hidden="true">${keySvg('Elif',0,'oval','kalp')}</svg>`;
+pick($('kCol'),b=>{K.col=+b.dataset.i;drawKey()});
+pick($('kShape'),b=>{K.sh=b.dataset.k;drawKey()});pick($('kIcon'),b=>{K.ic=b.dataset.k;drawKey()});
+$('kName').addEventListener('input',drawKey);
+$('kOrder').addEventListener('click',()=>{pre={t:'İsim anahtarlık',q:$('kQty').value,col:KC[K.col][0],d:`Yazı: ${$('kName').value.trim()||'-'}\nŞekil: ${lc(SH.find(s=>s[0]===K.sh)[1])}\nSüs: ${lc(IC.find(s=>s[0]===K.ic)[1])}`}});
+drawKey();
+
+/* ---------- plaka tasarlayıcı ---------- */
+const PBG=[["Beyaz","#f7f7f4","#111"],["Siyah","#1a1a1a","#f4f4f0"],["Sarı","#ffd21f","#111"]];
+const PST=[["TR şeritli","tr"],["Şeritsiz","yok"]];
+const PL={bg:0,st:'tr',back:false};
+$('pBg').innerHTML=PBG.map(([n],i)=>`<button type="button" class="chip" aria-pressed="${i===0}" data-i="${i}">${n}</button>`).join('');
+$('pStrip').innerHTML=PST.map(([n,k])=>`<button type="button" class="chip" aria-pressed="${k==='tr'}" data-k="${k}">${n}</button>`).join('');
+const plateTxt=()=>($('pTxt').value.toLocaleUpperCase('tr').replace(/[^A-ZÇĞİÖŞÜ0-9 ]/g,'').replace(/\s+/g,' ').trim())||'07 KML 07';
+function plateSvg(txt,bg,st,backTxt,showBack){
+  const [,bc,tc]=PBG[bg], tr=st==='tr'&&!showBack, x0=tr?122:84;
+  const stars=[...Array(12)].map((_,i)=>{const a=i/12*Math.PI*2;return`<circle cx="${103+Math.cos(a)*11}" cy="${100+Math.sin(a)*11}" r="1.6" fill="#ffd21f"/>`}).join('');
+  const main=showBack?(backTxt?`<text x="${(84+504)/2}" y="${132}" text-anchor="middle" font-family="Sora,Manrope,sans-serif" font-weight="600" font-size="${backTxt.length>12?30:38}" fill="${tc}">${esc(backTxt)}</text>`:`<text x="294" y="128" text-anchor="middle" font-family="Manrope,sans-serif" font-weight="600" font-size="22" fill="${tc}" opacity=".45">Arka yüz boş</text>`)
+   :`<text x="${(x0+496)/2}" y="140" text-anchor="middle" textLength="${Math.min(496-x0-16,txt.length*36)}" lengthAdjust="spacingAndGlyphs" font-family="'Arial Narrow','Roboto Condensed',Manrope,sans-serif" font-weight="800" font-size="70" fill="${tc}">${esc(txt)}</text>`;
+  return `<g transform="translate(6 10)" opacity=".35"><rect x="40" y="56" width="470" height="128" rx="16" fill="#000"/></g>
+  <path d="M40 72a16 16 0 0 1 16-16h438a16 16 0 0 1 16 16v96a16 16 0 0 1-16 16H56a16 16 0 0 1-16-16Z" fill="${bc}"/>
+  <rect x="49" y="65" width="452" height="110" rx="10" fill="none" stroke="${tc}" stroke-width="3" opacity=".85"/>
+  <circle cx="62" cy="120" r="9" fill="#15110e"/><circle cx="34" cy="120" r="28" fill="none" stroke="#d9d4cd" stroke-width="7"/>
+  ${tr?`<path d="M80 68h36v104H80Z" fill="#1b3fd6"/>${stars}<text x="98" y="160" text-anchor="middle" font-family="Manrope,sans-serif" font-weight="800" font-size="17" fill="#fff">TR</text>`:''}
+  ${main}<rect x="40" y="56" width="470" height="128" rx="16" fill="url(#plp)"/>`;
+}
+const plDefs='<defs><pattern id="plp" width="8" height="5" patternUnits="userSpaceOnUse"><rect y="4" width="8" height="1" fill="#000" opacity=".07"/></pattern></defs>';
+function drawPlate(){$('pl').innerHTML=plDefs+plateSvg(plateTxt(),PL.bg,PL.st,$('pBack').value.trim(),PL.back)}
+$('hubPlate').innerHTML=`<svg viewBox="0 0 540 240" preserveAspectRatio="xMidYMid meet" style="background:radial-gradient(circle at 50% 40%,#3a312b,#15110e);padding:10px" aria-hidden="true">${plDefs.replace(/plp/g,'plh')}${plateSvg('07 KML 07',0,'tr','',false).replace(/plp/g,'plh')}</svg>`;
+pick($('pBg'),b=>{PL.bg=+b.dataset.i;drawPlate()});pick($('pStrip'),b=>{PL.st=b.dataset.k;drawPlate()});
+$('pSide').onclick=()=>{PL.back=!PL.back;$('pSide').setAttribute('aria-pressed',PL.back);$('pSide').textContent=PL.back?'Ön yüzü göster':'Arka yüzü göster';drawPlate()};
+$('pTxt').addEventListener('input',()=>{if(PL.back){PL.back=false;$('pSide').setAttribute('aria-pressed',false);$('pSide').textContent='Arka yüzü göster'}drawPlate()});
+$('pBack').addEventListener('input',()=>{if(!PL.back){PL.back=true;$('pSide').setAttribute('aria-pressed',true);$('pSide').textContent='Ön yüzü göster'}drawPlate()});
+$('pOrder').addEventListener('click',()=>{const b=$('pBack').value.trim();pre={t:'Plaka anahtarlık',q:$('pQty').value,col:lc(PBG[PL.bg][0])+' zemin',d:`Plaka: ${plateTxt()}\nŞerit: ${PST.find(x=>x[1]===PL.st)[0]}${b?`\nArka yüz: ${b}`:''}`}});
+drawPlate();
+
+/* ---------- ay lambası tasarlayıcı ---------- */
+const MLIGHT=[["Turuncu",[[40,12,0],[255,122,26],[255,232,170]]],["Sıcak beyaz",[[48,34,18],[240,200,140],[255,248,232]]]];
+const M={img:null,on:true,li:0};
+$('mLight').innerHTML=MLIGHT.map(([n],i)=>`<button type="button" class="chip" aria-pressed="${i===0}" data-i="${i}">${n}</button>`).join('');
+const cv=$('moon'), cx=cv.getContext('2d',{willReadFrequently:true}), S=cv.width, R=S/2-4;
+const craters=[...Array(26)].map((_,i)=>{const a=Math.sin(i*12.9898)*43758.5453;const r=a-Math.floor(a);const b=Math.sin(i*78.233)*12345.678;const q=b-Math.floor(b);return[S/2+(r-.5)*S*.8,S/2+(q-.5)*S*.8,8+((r*q*97)%1)*30]});
+function drawMoon(){
+  cx.clearRect(0,0,S,S);
+  const g=cx.createRadialGradient(S*.45,S*.4,10,S/2,S/2,R);g.addColorStop(0,'#fff');g.addColorStop(1,'#bdbdbd');
+  cx.save();cx.beginPath();cx.arc(S/2,S/2,R,0,7);cx.clip();cx.fillStyle=g;cx.fillRect(0,0,S,S);
+  craters.forEach(([x,y,r])=>{cx.beginPath();cx.arc(x,y,r,0,7);cx.fillStyle='rgba(0,0,0,.07)';cx.fill();cx.beginPath();cx.arc(x+r*.15,y+r*.15,r*.8,0,7);cx.fillStyle='rgba(255,255,255,.08)';cx.fill()});
+  let photoMask=null;
+  if(M.img){
+    const im=M.img, z=+$('mZoom').value, sc=Math.max(S/im.width,S/im.height)*z, w=im.width*sc, h=im.height*sc;
+    const ox=(S-w)/2+(+$('mX').value)*S, oy=(S-h)/2+(+$('mY').value)*S;
+    const off=document.createElement('canvas');off.width=off.height=S;const o=off.getContext('2d');o.drawImage(im,ox,oy,w,h);photoMask=o.getImageData(0,0,S,S).data;
+  }
+  const d=cx.getImageData(0,0,S,S), p=d.data, pal=MLIGHT[M.li][1];
+  for(let k=0;k<p.length;k+=4){
+    const i=k/4, x=i%S, y=(i/S)|0, dx=x-S/2, dy=y-S/2; if(dx*dx+dy*dy>R*R)continue;
+    let t=(p[k]+p[k+1]+p[k+2])/765;
+    if(photoMask){const pl=(photoMask[k]*.3+photoMask[k+1]*.59+photoMask[k+2]*.11)/255; t=M.on?.12+pl*.88*(.85+t*.15):t*.9+pl*.06}
+    const edge=Math.sqrt(dx*dx+dy*dy)/R;
+    if(M.on){t*=1-edge*edge*.35;const a=t<.5?pal[0]:pal[1], b=t<.5?pal[1]:pal[2], f=t<.5?t*2:(t-.5)*2;p[k]=a[0]+(b[0]-a[0])*f;p[k+1]=a[1]+(b[1]-a[1])*f;p[k+2]=a[2]+(b[2]-a[2])*f}
+    else{const v=200*t*(1-edge*.25)+30;p[k]=v;p[k+1]=v*.98;p[k+2]=v*.95}
+  }
+  cx.putImageData(d,0,0);cx.restore();
+  if(!M.img){cx.fillStyle=M.on?'rgba(60,20,0,.55)':'rgba(0,0,0,.45)';cx.font='600 24px Manrope,sans-serif';cx.textAlign='center';cx.fillText('Fotoğrafını seç,',S/2,S/2-6);cx.fillText('burada görünsün',S/2,S/2+26)}
+  $('moon').parentElement.style.boxShadow=M.on?`inset 0 0 120px rgb(${MLIGHT[M.li][1][1].join(' ')}/.35)`:'none';
+}
+function loadFile(f){if(!f||!f.type.startsWith('image/'))return;const u=URL.createObjectURL(f);const im=new Image();im.onload=()=>{M.img=im;$('mDropT').textContent='Fotoğrafı değiştir';drawMoon()};im.src=u}
+$('mFile').addEventListener('change',e=>loadFile(e.target.files[0]));
+const dz=$('mDrop');['dragenter','dragover'].forEach(t=>dz.addEventListener(t,e=>{e.preventDefault();dz.classList.add('over')}));['dragleave','drop'].forEach(t=>dz.addEventListener(t,e=>{e.preventDefault();dz.classList.remove('over')}));dz.addEventListener('drop',e=>loadFile(e.dataTransfer.files[0]));
+['mZoom','mX','mY'].forEach(id=>$(id).addEventListener('input',drawMoon));
+pick($('mLight'),b=>{M.li=+b.dataset.i;drawMoon()});
+$('mPow').onclick=()=>{M.on=!M.on;$('mPow').setAttribute('aria-pressed',M.on);$('mPow').textContent=M.on?'Işık açık':'Işık kapalı';drawMoon()};
+$('mOrder').addEventListener('click',()=>{pre={t:'Fotoğraflı ay lambası',q:1,col:'',d:`Işık rengi: ${lc(MLIGHT[M.li][0])}\nFotoğrafı bu mesajın ardından göndereceğim.`}});
+drawMoon();
+
+/* ---------- süreç ---------- */
+$('pal').innerHTML=COLS.slice(0,10).map(([n,c])=>`<div style="--c:${c}"><i></i><span>${n}</span></div>`).join('');
+
+/* ---------- galeri ---------- */
+let gFilter='all';
+$('gchips').innerHTML=[["all","Tümü"],...CATS.filter(([k])=>G.some(g=>g.c===k))].map(([k,t])=>`<button class="chip" data-f="${k}" type="button">${t}</button>`).join('');
+function renderGal(){
+  $('gal').innerHTML=G.map((g,k)=>gFilter!=='all'&&g.c!==gFilter?'':`<button type="button" data-lb="${k}">${g.v?`<video src="vid/${g.v}" poster="img/${g.p}" muted loop playsinline autoplay preload="metadata"></video><i class="vt">Video</i>`:`<img src="img/${g.i}" alt="${esc(g.t)}" loading="lazy">`}<span>${esc(g.t)}</span></button>`).join('');
+  document.querySelectorAll('#gchips .chip').forEach(b=>b.classList.toggle('on',b.dataset.f===gFilter));
+}
+$('gchips').addEventListener('click',e=>{const b=e.target.closest('.chip');if(b){gFilter=b.dataset.f;renderGal()}});
+let lbi=0;
+function lbShow(i){lbi=(i+G.length)%G.length;const g=G[lbi];$('lbM').innerHTML=g.v?`<video src="vid/${g.v}" poster="img/${g.p}" autoplay muted loop playsinline controls></video>`:`<img src="img/${g.i}" alt="${esc(g.t)}">`;$('lbC').innerHTML=`${esc(g.t)} · <a href="#urun-${g.id}" style="color:var(--glow)">Ürünü incele</a>`;$('lb').classList.add('open');$('lbX').focus()}
+const lbClose=()=>{$('lb').classList.remove('open');$('lbM').innerHTML=''};
+$('gal').addEventListener('click',e=>{const b=e.target.closest('[data-lb]');if(b)lbShow(+b.dataset.lb)});
+$('lbX').onclick=lbClose;$('lbP').onclick=()=>lbShow(lbi-1);$('lbN').onclick=()=>lbShow(lbi+1);
+$('lb').addEventListener('click',e=>{if(e.target===$('lb'))lbClose()});
+$('lbC').addEventListener('click',e=>{if(e.target.closest('a'))lbClose()});
+document.addEventListener('keydown',e=>{if(!$('lb').classList.contains('open'))return;if(e.key==='Escape')lbClose();if(e.key==='ArrowLeft')lbShow(lbi-1);if(e.key==='ArrowRight')lbShow(lbi+1)});
+
+/* ---------- toplu ---------- */
+$('bulkCards').innerHTML=[["İşletmeler","Logolu anahtarlık ve masa figürleriyle müşterilerine akılda kalan bir tanıtım hediyesi.","logo-anahtarlik"],["Seracılık ve tarım firmaları","Kumluca'nın sera firmaları için logolu anahtarlıklar; fuar ve bayi ziyaretlerinde dağıtmak için.","logo-anahtarlik"],["Okullar","Karne, mezuniyet ve yılbaşı için Noel figürleri, çarpım çarkları ve isimli anahtarlıklar.","carpim-carki"],["Düğün, nişan ve sünnet","Misafirlere isim ve tarihli hediyelikler; çiftin isimleriyle ışıklı isimlikler.","el-yazisi-isimlik"],["Yılbaşı etkinlikleri","Onlarca Noel Baba figürü ve mini çizme tek seferde; şirket ve okul kutlamaları için.","noel-baba-figuru"],["Kafe ve restoranlar","Kahve çekirdeği figürleri, logolu masa objeleri ve tezgah dekoru.","kahve-figur"]].map(([t,d,id])=>`<a class="dc" href="#urun-${id}"><div class="im">${pic(PM[id])}</div><div class="tx"><h3>${t}</h3><p>${d}</p></div></a>`).join('');
+
+/* ---------- SSS ---------- */
+const FAQ=[["Sipariş",[["Nasıl sipariş verebilirim?","Tasarla sayfasında ürününü tasarlayıp ya da sipariş formunu doldurup mesajını hazırlarsın; tek dokunuşla WhatsApp'tan bize ulaşır. İstersen doğrudan WhatsApp ya da Instagram'dan da yazabilirsin."],["Önizleme ile gelen ürün birebir aynı mı olur?","Önizleme fikir vermek içindir. Yazı tipi, ölçü ve renkler baskıya uygun hale getirilir; son tasarımı baskıdan önce sana gösterir, onayını alırız."],["Katalogda olmayan bir şey yaptırabilir miyim?","Evet. Basılabilecek hemen her şeyi konuşabiliriz; fikrini anlatman yeterli."]]],["Fiyat ve süre",[["Fiyatlar nasıl belirleniyor?","Fiyat ürünün boyutuna, detayına ve adedine göre değişir. Tasarımını gönder, sana özel fiyatı mesajla iletelim."],["Siparişim ne kadar sürede hazır olur?","Tasarımın büyüklüğüne ve o anki yoğunluğa göre değişir. Net süreyi tasarım onayı sırasında söyleriz. Yılbaşı gibi belirli bir tarihe yetişmesi gerekiyorsa formda belirt."],["Toplu siparişte nasıl ilerliyorsunuz?","Önce tek bir örnek tasarlayıp onayına sunuyoruz, sonra adede göre üretim süresini netleştiriyoruz."]]],["Ürünler",[["Işıklı isim lambası nasıl çalışıyor?","Çerçeve, harf ve ışık katmanları birlikte basılıyor; içine yerleştirilen aydınlatma harflerin çevresini parlatıyor. Işık rengini tasarlarken seçebilirsin."],["Fotoğrafımla ürün yaptırabilir miyim?","Evet. Ay lambası gibi ürünlerde fotoğrafın ışık yandığında görünür. Tasarla sayfasında fotoğrafınla deneyebilir, siparişte asıl fotoğrafı WhatsApp'tan gönderebilirsin."],["Ürünler dayanıklı mı?","Günlük kullanıma uygun basıyoruz. Yine de 3D baskı ürünler yüksek sıcaklıkta yumuşayabilir; güneş altındaki araçta bırakmamanı öneririz."]]],["Teslimat",[["Kumluca dışından sipariş verebilir miyim?","Bize yaz, bulunduğun yere göre teslimat seçeneklerini birlikte konuşalım."]]]];
+$('faq').innerHTML=FAQ.map(([g,qs])=>`<h3 class="g">${g}</h3>`+qs.map(([q,a])=>`<details><summary>${q}</summary><p>${a}</p></details>`).join('')).join('');
+
+/* ---------- sipariş ---------- */
+let pre=null;
+$('oType').innerHTML=[...P.map(p=>p.n),"Toplu sipariş","Başka bir şey"].map(n=>`<option>${esc(n)}</option>`).join('');
+const F=['oType','oQty','oCol','oDet','oDate','oName'];
+const store={get(k){try{return localStorage.getItem('3dk-'+k)}catch(e){return null}},set(k,v){try{localStorage.setItem('3dk-'+k,v)}catch(e){}}};
+F.forEach(k=>{const v=store.get(k);if(v!==null)$(k).value=v});
+if(!$('oType').value)$('oType').selectedIndex=0;
+function msg(){
+  const t=$('oType').value,q=Math.max(1,parseInt($('oQty').value)||1);
+  const Ls=["Merhaba 3D Kumluca,",t==='Toplu sipariş'?`Toplu sipariş vermek istiyorum (yaklaşık ${q} adet).`:t==='Başka bir şey'?`Aklımdaki bir tasarımı yaptırmak istiyorum (${q} adet).`:`${q} adet "${t}" yaptırmak istiyorum.`];
+  if($('oCol').value.trim())Ls.push(`Renk: ${$('oCol').value.trim()}`);
+  if($('oDet').value.trim())Ls.push($('oDet').value.trim());
+  if($('oDate').value.trim())Ls.push(`Ne zamana: ${$('oDate').value.trim()}`);
+  if($('oName').value.trim())Ls.push(`\n${$('oName').value.trim()}`);
+  return Ls.join('\n');
+}
+function renderMsg(){const m=msg();$('prev').textContent=m;$('send').href=waUrl(m)}
+const saveAll=()=>F.forEach(k=>store.set(k,$(k).value));
+$('f').addEventListener('input',()=>{saveAll();renderMsg()});
+$('f').addEventListener('change',()=>{saveAll();renderMsg()});
+$('f').addEventListener('submit',e=>e.preventDefault());
+$('reset').addEventListener('click',()=>{$('f').reset();$('oQty').value=1;saveAll();renderMsg()});
+function applyPre(){
+  if(!pre)return;
+  if(pre.t&&[...$('oType').options].some(o=>o.value===pre.t))$('oType').value=pre.t;
+  if(pre.q)$('oQty').value=pre.q; if('col' in pre)$('oCol').value=pre.col; if('d' in pre)$('oDet').value=pre.d;
+  pre=null; saveAll(); renderMsg();
+}
+renderMsg();
+
+/* ---------- WhatsApp bağlantıları ---------- */
+document.querySelectorAll('.js-wa').forEach(a=>{a.href=waUrl(a.dataset.msg);a.rel='noopener'});
+$('waTxt').textContent=WA_SHOW;
+
+/* ---------- tıklama ön ayarları ---------- */
+document.addEventListener('click',e=>{
+  const a=e.target.closest('a');if(!a)return;
+  if(a.dataset.pre) pre={t:a.dataset.pre};
+  if(a.dataset.cat) catFilter=a.dataset.cat;
+  else if(a.getAttribute('href')==='#urunler') catFilter='all';
+  if(a.dataset.lb!==undefined&&a.closest('#homeStrip')) setTimeout(()=>lbShow(+a.dataset.lb),80);
+  if(a.getAttribute('href')===location.hash) setTimeout(route,0);
+  $('drawer').classList.remove('open');burger.setAttribute('aria-expanded','false');
+});
+
+/* ---------- yönlendirici ---------- */
+const TITLES={...Object.fromEntries(PAGES),siparis:'Sipariş','tasarla-isim-lambasi':'Işıklı isim lambası tasarla','tasarla-anahtarlik':'İsim anahtarlık tasarla','tasarla-ay-lambasi':'Fotoğraflı ay lambası tasarla','tasarla-plaka':'Plaka anahtarlık tasarla'};
+function route(){
+  let h=(location.hash||'#anasayfa').slice(1);
+  if(h==='kisiye-ozel')h='tasarla';
+  let page=h;
+  if(h.startsWith('urun-'))page=renderProduct(h.slice(5))?'urun':'urunler';
+  if(!document.querySelector(`[data-page="${page}"]`))page=h='anasayfa';
+  document.querySelectorAll('[data-page]').forEach(s=>s.classList.toggle('on',s.dataset.page===page));
+  document.querySelectorAll('[data-h]').forEach(a=>a.classList.toggle('act',a.dataset.h===page||(page==='urun'&&a.dataset.h==='urunler')||(page.startsWith('tasarla')&&a.dataset.h==='tasarla')));
+  document.querySelectorAll('[data-page]:not(.on) video').forEach(v=>v.pause());
+  if(page==='urunler')renderList();
+  if(page==='galeri')renderGal();
+  if(page==='siparis')applyPre();
+  if(page==='tasarla-isim-lambasi')requestAnimationFrame(drawLamp);
+  document.title=page==='anasayfa'?'3D Kumluca':(page==='urun'?PM[h.slice(5)].n:TITLES[page])+' | 3D Kumluca';
+  lbClose();
+  window.scrollTo({top:0,behavior:'instant'});
+}
+window.addEventListener('hashchange',route);
+route();
+}
+</script>
+</body>
+</html>
