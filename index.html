@@ -8,7 +8,7 @@
 <meta name="description" content="3D Kumluca: Kumluca'da ışıklı isim lambası, kişiye özel anahtarlık, figür ve dekoratif ürünler. Kendi tasarımını önizle, WhatsApp'tan sipariş ver.">
 <link rel="icon" href="img/logo.png">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Sora:wght@500;600;700&family=Manrope:wght@400;500;600;700;800&family=Fredoka:wght@600&family=Pacifico&family=Lilita+One&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@500;600;700&family=Manrope:wght@400;500;600;700;800&family=Fredoka:wght@600&family=Pacifico&family=Lilita+One&family=Baloo+2:wght@800&family=Dancing+Script:wght@700&family=Lobster&family=Bebas+Neue&family=Righteous&family=Bangers&family=Kaushan+Script&display=swap" rel="stylesheet">
 <style>
 /* VOICE  sıcak, el emeği bir mahalle atölyesi; teknik olarak iddialı
    IDEA   site bir 3D yazıcı gibi davranır: her şey katman katman yükselir, ışıklı ürünler karanlıkta parlar
@@ -786,15 +786,15 @@ const shade=(h,f)=>{const n=parseInt(h.slice(1),16);const c=[n>>16,n>>8&255,n&25
 const lc=s=>s.toLocaleLowerCase('tr');
 
 /* ---------- isim lambası tasarlayıcı ---------- */
-const FONTS=[["Yuvarlak","Fredoka, Manrope, sans-serif",600],["El yazısı","Pacifico, cursive",400],["Kalın","'Lilita One', Manrope, sans-serif",400]];
+const FONTS=[["Yuvarlak","Fredoka, Manrope, sans-serif",600,40],["El yazısı","Pacifico, cursive",400,46],["Kalın","'Lilita One', Manrope, sans-serif",400,40],["Balon","'Baloo 2', Manrope, sans-serif",800,40],["Zarif","'Dancing Script', cursive",700,48],["Retro","Lobster, cursive",400,44],["Uzun","'Bebas Neue', sans-serif",400,36],["Modern","Righteous, sans-serif",400,40],["Çizgi roman","Bangers, sans-serif",400,38],["Fırça","'Kaushan Script', cursive",400,46]];
 const LIGHTS=[["Sıcak sarı","#ffb52e"],["Gün ışığı","#fff1c9"],["Mor","#c04dff"],["Mavi","#36b6ff"],["Yeşil","#35e07a"],["Pembe","#ff4fa3"],["Kırmızı","#ff3b30"]];
 const L={f:0,t:1,fr:9,li:0,on:true,night:true};
-$('lFont').innerHTML=FONTS.map(([n,f,w],i)=>`<button type="button" class="chip" style="font-family:${f};font-weight:${w}" aria-pressed="${i===0}" data-i="${i}">${n}</button>`).join('');
+$('lFont').innerHTML=FONTS.map(([n,f,w],i)=>`<button type="button" class="chip" style="font-family:${f};font-weight:${w};font-size:16px" aria-pressed="${i===0}" data-i="${i}">${n}</button>`).join('');
 swatches($('lText'),COLS,L.t);swatches($('lFrame'),COLS,L.fr);swatches($('lLight'),LIGHTS,L.li);
 function drawLamp(){
   const svg=$('lamp'); if(!svg.closest('[data-page]').classList.contains('on'))return;
-  const name=$('lName').value.trim()||'İsim', [,ff,fw]=FONTS[L.f], tcol=COLS[L.t][1], fcol=COLS[L.fr][1], lcol=LIGHTS[L.li][1];
-  const SW=L.f===1?46:40, fs=130, on=L.on;
+  const name=$('lName').value.trim()||'İsim', [,ff,fw,fsw]=FONTS[L.f], tcol=COLS[L.t][1], fcol=COLS[L.fr][1], lcol=LIGHTS[L.li][1];
+  const SW=fsw, fs=130, on=L.on;
   const T=(attrs)=>`<text x="0" y="0" text-anchor="middle" font-family="${ff}" font-weight="${fw}" font-size="${fs}" stroke-linejoin="round" stroke-linecap="round" paint-order="stroke" ${attrs}>${esc(name)}</text>`;
   const body=`<g id="lb">${[18,14,10,6].map(d=>T(`fill="${shade(fcol,-.45)}" stroke="${shade(fcol,-.45)}" stroke-width="${SW}" transform="translate(0 ${d})"`)).join('')}
    ${T(`fill="${fcol}" stroke="${fcol}" stroke-width="${SW}"`)}
