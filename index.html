@@ -832,7 +832,7 @@ const lc=s=>s.toLocaleLowerCase('tr');
 /* ---------- isim lambası tasarlayıcı ---------- */
 const FONTS=[["Yuvarlak","Fredoka, Manrope, sans-serif",600,40],["El yazısı","Pacifico, cursive",400,46],["Kalın","'Lilita One', Manrope, sans-serif",400,40],["Balon","'Baloo 2', Manrope, sans-serif",800,40],["Zarif","'Dancing Script', cursive",700,48],["Retro","Lobster, cursive",400,44],["Uzun","'Bebas Neue', sans-serif",400,36],["Modern","Righteous, sans-serif",400,40],["Çizgi roman","Bangers, sans-serif",400,38],["Fırça","'Kaushan Script', cursive",400,46]];
 const LIGHTS=[["Sıcak sarı","#ffb52e"],["Gün ışığı","#fff1c9"],["Mor","#c04dff"],["Mavi","#36b6ff"],["Yeşil","#35e07a"],["Pembe","#ff4fa3"],["Kırmızı","#ff3b30"]];
-const L={f:0,t:1,fr:9,li:0,on:true,night:true};
+const L={f:0,t:1,fr:11,li:0,on:true,night:true};
 $('lFont').innerHTML=FONTS.map(([n,f,w],i)=>`<button type="button" class="chip" style="font-family:${f};font-weight:${w};font-size:16px" aria-pressed="${i===0}" data-i="${i}">${n}</button>`).join('');
 swatches($('lText'),COLS,L.t);swatches($('lFrame'),COLS,L.fr);swatches($('lLight'),LIGHTS,L.li);
 function drawLamp(){
