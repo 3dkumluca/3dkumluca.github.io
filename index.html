@@ -66,7 +66,10 @@ a{color:inherit}img,video{max-width:100%}
 .drawer.open{display:block}
 .drawer a{display:flex;align-items:center;justify-content:space-between;min-height:56px;border-bottom:1px solid var(--line);font:600 19px Sora,sans-serif;text-decoration:none}
 .drawer a.act{color:var(--acc2)}
-@media(max-width:1080px){.nav{display:none}.burger{display:grid}.top .btn{margin-left:auto}}
+@media(min-width:1081px){.nav a[data-h=anasayfa],.nav a[data-h=siparis]{display:none}}
+@media(max-width:1080px){.top .wrap{flex-wrap:wrap;row-gap:6px;padding-bottom:0}.top .btn{margin-left:auto}.burger{display:none}
+.nav{order:3;flex:0 0 calc(100% + 2*max(5vw,18px));margin:0 calc(-1*max(5vw,18px));padding:2px max(5vw,18px) 10px;overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch;scroll-snap-type:x proximity}
+.nav::-webkit-scrollbar{display:none}.nav a{flex:none;scroll-snap-align:start;background:var(--card);padding:9px 14px;font-size:14.5px}.nav a.act{background:var(--ink);color:var(--bg)}}
 @media(max-width:420px){.brand span{display:none}.top .btn span{display:none}}
 </style>
 <header class="top"><div class="wrap">
@@ -338,10 +341,10 @@ textarea.field{min-height:120px;resize:vertical}
 <!-- ============ TASARLA: İSİM LAMBASI ============ -->
 <section data-page="tasarla-isim-lambasi">
 <style>
-.lampbox{border-radius:28px;aspect-ratio:5/3.6;display:grid;place-items:center;padding:clamp(14px,3vw,30px);overflow:hidden;transition:background .4s}
+.lampbox{position:relative;border-radius:28px;aspect-ratio:5/3.6;overflow:hidden;transition:background .4s}
 .lampbox.night{background:radial-gradient(120% 90% at 50% 70%,#2a1c3a 0%,#120c1e 55%,#07050d 100%)}
 .lampbox.room{background:linear-gradient(180deg,#efe6da 0 68%,#d8c8b4 68% 69%,#f4ede4 69%)}
-.lampbox svg{width:100%;height:100%;overflow:visible}
+.lampbox svg{position:absolute;left:6%;top:7%;width:88%;height:86%;overflow:visible}
 </style>
 <div class="ph-hero band" style="padding-bottom:clamp(30px,4vw,48px)"><div class="wrap">
   <div class="crumb"><a href="#anasayfa">Ana sayfa</a>/<a href="#tasarla">Tasarla</a>/<span>Işıklı isim lambası</span></div>
@@ -720,7 +723,7 @@ const pic=p=>p.m?`<img src="img/${cover(p)}" alt="${esc(p.n)}" loading="lazy">`:
 const card=p=>`<a class="pc" href="#urun-${p.id}"><div class="im">${pic(p)}<span class="badge${p.real?' real':''}">${p.real?'Atölyeden':'Tasarım fikri'}</span>${p.tz?'<span class="badge r2">Tasarla</span>':p.m&&p.m.some(x=>x.v)?'<span class="badge r2">Video</span>':''}</div><div class="tx"><b>${esc(p.n)}</b><small>${esc(p.s)}</small></div></a>`;
 
 /* ---------- menüler ---------- */
-$('nav').innerHTML=PAGES.slice(1).map(([h,t])=>`<a href="#${h}" data-h="${h}"${h==='tasarla'?' class="hl"':''}>${t}</a>`).join('');
+$('nav').innerHTML=[...PAGES,["siparis","Sipariş"]].map(([h,t])=>`<a href="#${h}" data-h="${h}"${h==='tasarla'?' class="hl"':''}>${t}</a>`).join('');
 $('drawer').innerHTML=PAGES.map(([h,t])=>`<a href="#${h}" data-h="${h}">${t}<span aria-hidden="true">›</span></a>`).join('')+`<a href="#siparis" data-h="siparis">Sipariş<span aria-hidden="true">›</span></a>`;
 $('fnav').innerHTML=PAGES.map(([h,t])=>`<li><a href="#${h}">${t}</a></li>`).join('')+`<li><a href="#siparis">Sipariş</a></li>`;
 const burger=$('burger');
@@ -799,12 +802,12 @@ function drawLamp(){
    ${T(`fill="${on?shade(tcol,.08):tcol}" stroke="${shade(tcol,-.25)}" stroke-width="2"`)}</g>`;
   svg.innerHTML=`<defs><filter id="lg" x="-30%" y="-60%" width="160%" height="220%"><feGaussianBlur stdDeviation="9"/></filter><filter id="lh" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="26"/></filter><linearGradient id="rf" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".45"/><stop offset=".6" stop-color="#fff" stop-opacity="0"/></linearGradient><mask id="rm"><rect x="-2000" y="0" width="4000" height="400" fill="url(#rf)"/></mask></defs><g id="halo"></g>${body}<g id="refl"></g>`;
   const bb=$('lb').getBBox(); if(!bb.width)return;
-  const base=bb.y+bb.height, pad=Math.max(40,bb.width*.08), H=bb.height;
+  const base=bb.y+bb.height, pad=Math.max(30,bb.width*.06)+SW/2, H=bb.height;
   if(on&&L.night)$('halo').innerHTML=`<ellipse cx="${bb.x+bb.width/2}" cy="${bb.y+H*.55}" rx="${bb.width*.55}" ry="${H*.75}" fill="${lcol}" opacity=".28" filter="url(#lh)"/><ellipse cx="${bb.x+bb.width/2}" cy="${base+6}" rx="${bb.width*.55}" ry="${H*.16}" fill="${lcol}" opacity=".45" filter="url(#lh)"/>`;
   else $('halo').innerHTML=`<ellipse cx="${bb.x+bb.width/2}" cy="${base+4}" rx="${bb.width*.52}" ry="${H*.07}" fill="#000" opacity="${L.night?.6:.18}" filter="url(#lg)"/>`;
   if(L.night)$('refl').innerHTML=`<g mask="url(#rm)" transform="translate(0 ${base*2+4}) scale(1 -1)" opacity="${on?.5:.25}"><use href="#lb"/></g>`;
-  const top=bb.y-pad*(on?1.1:.7), h=H+pad*2+(L.night?H*.45:pad*.3);
-  svg.setAttribute('viewBox',`${bb.x-pad} ${top} ${bb.width+pad*2} ${h}`);
+  const top=bb.y-pad, bottom=base+SW/2+22+(L.night?H*.42:pad*.4), h=bottom-top;
+  svg.setAttribute('viewBox',`${bb.x-pad} ${top} ${bb.width+pad*2} ${h}`);svg.setAttribute('preserveAspectRatio','xMidYMid meet');
   $('ltN').textContent=COLS[L.t][0];$('lcN').textContent=COLS[L.fr][0];$('llN').textContent=LIGHTS[L.li][0];
   $('lampBox').className='lampbox '+(L.night?'night':'room');
 }
@@ -1004,6 +1007,7 @@ function route(){
   if(page==='tasarla-isim-lambasi')requestAnimationFrame(drawLamp);
   document.title=page==='anasayfa'?'3D Kumluca':(page==='urun'?PM[h.slice(5)].n:TITLES[page])+' | 3D Kumluca';
   lbClose();
+  const na=document.querySelector('#nav a.act'), nv=$('nav'); if(na&&nv.scrollWidth>nv.clientWidth) nv.scrollTo({left:na.offsetLeft-nv.clientWidth/2+na.offsetWidth/2,behavior:'smooth'});
   window.scrollTo({top:0,behavior:'instant'});
 }
 window.addEventListener('hashchange',route);
