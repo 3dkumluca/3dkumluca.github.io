@@ -141,7 +141,7 @@ a{color:inherit}img,video{max-width:100%}
     <h1>Hayalindeki tasarım, katman katman gerçek olur.</h1>
     <p class="lede">Işıklı isim lambaları, kişiye özel anahtarlıklar, figürler ve dekoratif ürünler. Tasarımını önizle, beğen, tek mesajla sipariş ver.</p>
     <div class="cta"><a class="btn btn-or" href="#tasarla">Kendin tasarla</a><a class="btn btn-ghost" href="#urunler">Ürünleri incele</a></div>
-    <dl class="hstats"><div><dt>17</dt><dd>ürün ve tasarım</dd></div><div><dt>4</dt><dd>canlı önizleme aracı</dd></div><div><dt>Çok renkli</dt><dd>tek parça baskı</dd></div></dl>
+    <dl class="hstats"><div><dt id="stP">17</dt><dd>ürün ve tasarım</dd></div><div><dt id="stT">4</dt><dd>canlı önizleme aracı</dd></div><div><dt>Çok renkli</dt><dd>tek parça baskı</dd></div></dl>
   </div>
   <div class="hmos" aria-label="Atölyeden ürün fotoğrafları">
     <a class="m1" href="#urun-isim-lambasi"><img src="img/isim-aylin.jpg" alt="Sıcak sarı ışıkla yanan Aylin isim lambası" style="object-position:50% 42%"></a>
@@ -300,10 +300,11 @@ a{color:inherit}img,video{max-width:100%}
 <div class="ph-hero band"><div class="wrap">
   <div class="crumb"><a href="#anasayfa">Ana sayfa</a>/<span>Tasarla</span></div>
   <h1>Kendin tasarla, nasıl görüneceğini hemen gör</h1>
+  <div class="chips" id="hubJump" style="margin-top:22px"></div><style>#hubJump .chip{background:var(--bg);box-shadow:inset 0 0 0 1px var(--line)}</style>
   <p class="lede">Kişiye özel ürünlerimizi canlı önizlemeyle tasarlayabilirsin. Beğendiğinde seçimlerin sipariş mesajına kendiliğinden yazılır.</p>
 </div></div>
 <div class="band"><div class="wrap">
-  <div class="dhub">
+  <div class="dhub" id="dhub">
     <a class="dc" href="#tasarla-isim-lambasi"><div class="im"><img src="img/isim-aylin.jpg" alt="Sıcak sarı ışıkla yanan Aylin isim lambası" loading="lazy" style="object-position:50% 40%"></div><div class="tx"><h3>Işıklı isim lambası</h3><p>Yazını gir; yazı stilini, harf, çerçeve ve ışık rengini seç. Işığı açıp kapatarak gece ve gündüz halini gör.</p><span class="btn btn-or">Tasarlamaya başla</span></div></a>
     <a class="dc" href="#tasarla-anahtarlik"><div class="im" id="hubKey"></div><div class="tx"><h3>İsim anahtarlık</h3><p>İsmini yaz, rengini, şeklini ve süsünü seç. Çantana takacağın tek parça.</p><span class="btn btn-or">Tasarlamaya başla</span></div></a>
     <a class="dc" href="#tasarla-plaka"><div class="im" id="hubPlate"></div><div class="tx"><h3>Plaka anahtarlık</h3><p>Aracının plakasını yaz, zemin rengini ve şeridi seç. Arka yüzüne isim ya da not ekle.</p><span class="btn btn-or">Tasarlamaya başla</span></div></a>
@@ -696,7 +697,7 @@ function art(kind){
 }
 
 /* ---------- veriler ---------- */
-const CATS=[["isim","İsim lambası"],["yilbasi","Yılbaşı"],["lamba","Işıklı dekor"],["figur","Figür"],["anahtarlik","Anahtarlık"],["hediye","Hediye ve eğitim"]];
+const CATS=[["isim","İsimlik ve lamba"],["yilbasi","Yılbaşı"],["lamba","Işıklı dekor"],["figur","Figür"],["anahtarlik","Anahtarlık"],["hediye","Hediye ve eğitim"]];
 const I=f=>({i:f}), V=(v,p)=>({v,p});
 const P=[
  {id:"isim-lambasi",n:"Işıklı isim lambası",c:"isim",real:1,tz:"tasarla-isim-lambasi",m:[I("isim-zeynep.jpg"),I("isim-aylin.jpg"),I("isim-merve.jpg"),I("isim-aylin-mor.jpg"),I("isim-elif.jpg"),I("isim-hatice.jpg"),I("isim-elif-oda.jpg")],s:"İsmin, içinden ışık süzülen kalın harflerle.",d:"Çerçevesi, harfleri ve ışık katmanı ayrı renklerde basılan isim lambası. Işık yandığında harflerin çevresi parlıyor; çocuk odasında gece lambası, rafta dekor ya da doğum günü hediyesi olarak çok seviliyor. Tasarla sayfasında kendi ismini, renklerini ve ışık rengini deneyebilirsin.",o:[["Yazı","İsim ya da kısa kelime"],["Renkler","Harf, çerçeve ve ışık ayrı ayrı"],["Işık","Sıcak sarı, beyaz, mor, mavi ve daha fazlası"],["Kullanım","Çocuk odası, raf, masa"]],x:["Doğum hediyesi","Çocuk odası","Doğum günü ve yıl dönümü"]},
@@ -717,9 +718,20 @@ const P=[
  {id:"plaka-anahtarlik",n:"Plaka anahtarlık",c:"anahtarlik",art:"plate",tz:"tasarla-plaka",s:"Aracının plakası, cebinde.",d:"Aracının plakasını minik bir anahtarlığa dönüştürüyoruz. Tasarla sayfasında kendi plakanla deneyebilirsin. Yeni araç alan biri için güzel bir hediye; galeriler için toplu yapılabilir.",o:[["Kişiselleştirme","Plaka yazısı"],["Renk","Beyaz zemin, siyah yazı"],["Halka","Metal halka dahil"],["Toplu","Galeriler için"]],x:["Yeni araç hediyesi","Galeri ve servisler","Babalar günü"]},
  {id:"logo-anahtarlik",n:"Logolu anahtarlık",c:"anahtarlik",art:"logo",s:"İşletmen için tanıtım hediyesi.",d:"İşletmenin logosunu kabartma olarak basıyoruz. Müşterilere hediye, personel anahtarlığı ya da etkinlik dağıtımı için. Toplu siparişte adet ve tarihe göre planlıyoruz.",o:[["Kişiselleştirme","Logo ve yazı"],["Renk","Kurumsal renklerine göre"],["Adet","Toplu üretime uygun"],["Onay","Önce tek örnek"]],x:["Seracılık ve tarım firmaları","Kafe ve restoranlar","Emlak ve galeriler"]}
 ];
+const GEN=[
+ {id:"kapi-isimligi",n:"Kapı isimliği",c:"isim",s:"Çocuk odası ya da ofis kapısı için isimlik.",d:"Kapıya asılan, ipli ya da yapışkanlı isimlik. Çocuk odası, ofis ya da dükkan kapısı için; alt satıra kısa bir not da eklenebilir.",f:[["a","İsim",14,"Elif"],["b","Alt yazı",22,"'in odası"]],sh:[["bulut","Bulut"],["dik","Dikdörtgen"],["kalp","Kalp"]],font:1,body:9,text:8,o:[["Yazı","İsim ve alt satır"],["Şekil","Bulut, dikdörtgen, kalp"],["Asma","İpli ya da yapışkanlı"],["Renk","Zemin ve yazı ayrı"]],x:["Bebek ve çocuk odası","Ofis kapısı","Doğum hediyesi"]},
+ {id:"masa-isimligi",n:"Masa isimliği",c:"isim",s:"İsim ve unvanlı masa üstü isimlik.",d:"Ofis, okul ya da muayenehane masası için iki satırlı isimlik. Öğretmenler günü ve yeni iş hediyesi olarak da tercih ediliyor.",f:[["a","İsim soyisim",20,"Ayşe Yılmaz"],["b","Unvan",26,"Sınıf Öğretmeni"]],sh:[["ucgen","Eğik"],["duz","Düz plaket"]],font:7,body:11,text:12,o:[["Yazı","İsim ve unvan"],["Biçim","Eğik ya da düz"],["Renk","Zemin ve yazı ayrı"],["Toplu","Ofis ve okullar için"]],x:["Öğretmenler günü","Yeni iş","Ofis ve klinik"]},
+ {id:"evcil-kunye",n:"Evcil hayvan künyesi",c:"anahtarlik",s:"Kedin ya da köpeğin için isimli künye.",d:"Tasmaya takılan hafif künye. Ön yüzde evcil hayvanının adı, altında telefon numaran olur; kaybolursa bulan kişi sana ulaşır.",f:[["a","Hayvanın adı",10,"Pamuk"],["b","Telefon",16,"0555 000 00 00"]],sh:[["kemik","Kemik"],["yuvarlak","Yuvarlak"],["kalp","Kalp"]],font:3,body:4,text:9,o:[["Yazı","İsim ve telefon"],["Şekil","Kemik, yuvarlak, kalp"],["Halka","Tasma halkası"],["Renk","İki renkli"]],x:["Kedi ve köpek sahipleri","Veteriner klinikleri","Sahiplendirme hediyesi"]},
+ {id:"bavul-etiketi",n:"Bavul etiketi",c:"anahtarlik",s:"İsim ve telefonlu çanta, bavul etiketi.",d:"Bavul, okul çantası ya da spor çantası için isimli etiket. Kayışla takılır, kalabalıkta çantanı kolayca bulursun.",f:[["a","İsim",14,"Deniz Kaya"],["b","Telefon ya da şehir",18,"Kumluca / Antalya"]],sh:[["etiket","Etiket"],["ucak","Uçak"]],font:7,body:1,text:9,o:[["Yazı","İsim ve iletişim"],["Şekil","Etiket ya da uçak"],["Kayış","Takma kayışı"],["Renk","İki renkli"]],x:["Seyahat","Okul çantası","Spor kulübü"]},
+ {id:"bardak-altligi",n:"İsimli bardak altlığı",c:"hediye",s:"İsim ya da baş harfli bardak altlığı seti.",d:"Masaya renk katan, isim ya da baş harf yazılı bardak altlıkları. Aile ya da kafe için set halinde hazırlanabilir.",f:[["a","Yazı",8,"Ahmet"]],sh:[["yuvarlak","Yuvarlak"],["kare","Kare"],["altigen","Altıgen"]],font:0,body:3,text:9,o:[["Yazı","İsim ya da baş harf"],["Şekil","Yuvarlak, kare, altıgen"],["Set","Adede göre"],["Renk","Zemin ve yazı ayrı"]],x:["Yeni ev hediyesi","Kafe ve restoranlar","Aile seti"]},
+ {id:"isimli-susu",n:"İsimli yılbaşı süsü",c:"yilbasi",s:"Ağaca asılan, isim ve yıllı süs.",d:"Ağaca asılan; üzerinde isim ve yeni yılın yazdığı süs. Aile bireylerinin her biri için ayrı isimle set olarak hazırlanabilir.",f:[["a","İsim",10,"Zeynep"],["b","Yıl",4,"2027"]],sh:[["top","Top"],["yildiz","Yıldız"],["agac","Çam ağacı"]],font:1,body:1,text:9,o:[["Yazı","İsim ve yıl"],["Şekil","Top, yıldız, çam ağacı"],["Asma","İp ya da kanca"],["Set","Aile için çoklu"]],x:["Yılbaşı hediyesi","Aile seti","İş yeri hediyesi"]},
+ {id:"harf-lambasi",n:"Işıklı harf lambası",c:"lamba",s:"Baş harfin ya da iki harf, ışıklı.",d:"Tek harf ya da iki baş harften oluşan ışıklı lamba. Çocuk odasında gece lambası, çiftler için baş harfli hediye.",f:[["a","Harf",2,"E"]],sh:[["tek","Sade"],["kalp","Kalpli"]],font:2,body:9,text:1,glow:1,o:[["Yazı","1 ya da 2 harf"],["Işık","Renk seçilebilir"],["Renk","Çerçeve ve harf ayrı"],["Kullanım","Gece lambası, raf"]],x:["Çocuk odası","Sevgililer günü","Doğum günü"]},
+ {id:"isimli-kalemlik",n:"İsimli kalemlik",c:"hediye",s:"Masa için isimli kalem kutusu.",d:"Masanı toparlayan, ön yüzünde isim ya da logo olan kalemlik. Öğrenciler, öğretmenler ve ofisler için.",f:[["a","İsim",10,"Kerem"]],sh:[["silindir","Silindir"],["kare","Kare"]],font:3,body:2,text:11,o:[["Yazı","İsim ya da logo"],["Şekil","Silindir ya da kare"],["Renk","Gövde ve yazı ayrı"],["Toplu","Okul ve ofisler için"]],x:["Öğretmenler günü","Karne hediyesi","Ofis masası"]}
+];
+GEN.forEach(g=>P.push({id:g.id,n:g.n,c:g.c,gen:1,tz:'tasarla-'+g.id,s:g.s,d:g.d+' Tasarla sayfasında kendi yazınla önizleyebilirsin.',o:g.o,x:g.x}));
 const PM=Object.fromEntries(P.map(p=>[p.id,p]));
 const cover=p=>p.m?(p.m[0].i||p.m[0].p):null;
-const pic=p=>p.m?`<img src="img/${cover(p)}" alt="${esc(p.n)}" loading="lazy">`:art(p.art);
+const pic=p=>p.m?`<img src="img/${cover(p)}" alt="${esc(p.n)}" loading="lazy">`:p.gen?genThumb(p.id):art(p.art);
 const card=p=>`<a class="pc" href="#urun-${p.id}"><div class="im">${pic(p)}<span class="badge${p.real?' real':''}">${p.real?'Atölyeden':'Tasarım fikri'}</span>${p.tz?'<span class="badge r2">Tasarla</span>':p.m&&p.m.some(x=>x.v)?'<span class="badge r2">Video</span>':''}</div><div class="tx"><b>${esc(p.n)}</b><small>${esc(p.s)}</small></div></a>`;
 
 /* ---------- menüler ---------- */
@@ -763,10 +775,10 @@ function renderProduct(id){
   const ct=CATS.find(c=>c[0]===p.c)[1];
   const i=P.indexOf(p), prev=P[(i-1+P.length)%P.length], next=P[(i+1)%P.length];
   $('pdCrumb').innerHTML=`<a href="#anasayfa">Ana sayfa</a>/<a href="#urunler">Ürünler</a>/<span>${esc(p.n)}</span>`;
-  const media=p.m?`<div class="main" id="pdMain"></div>${p.m.length>1?`<div class="thumbs" id="pdThumbs">${p.m.map((x,k)=>`<button type="button" data-k="${k}" aria-label="Görsel ${k+1}"><img src="img/${x.i||x.p}" alt="" loading="lazy">${x.v?'<span class="pl">▶</span>':''}</button>`).join('')}</div>`:''}`:`<div class="main">${art(p.art)}</div>`;
+  const media=p.m?`<div class="main" id="pdMain"></div>${p.m.length>1?`<div class="thumbs" id="pdThumbs">${p.m.map((x,k)=>`<button type="button" data-k="${k}" aria-label="Görsel ${k+1}"><img src="img/${x.i||x.p}" alt="" loading="lazy">${x.v?'<span class="pl">▶</span>':''}</button>`).join('')}</div>`:''}`:`<div class="main">${p.gen?genThumb(p.id):art(p.art)}</div>`;
   $('pd').innerHTML=`<div class="media">${media}</div>
   <div><a class="cat" href="#urunler" data-cat="${p.c}">${ct}</a><h1>${esc(p.n)}</h1><p class="lede">${esc(p.d)}</p>
-  ${p.real?'':'<p class="note" style="margin-top:12px">Görsel, ürünü anlatan bir çizimdir; senin siparişine göre tasarlanıp basılır.</p>'}
+  ${p.real?'':'<p class="note" style="margin-top:12px">Görsel, ürünü anlatan bir önizleme çizimidir; senin siparişine göre tasarlanıp basılır.</p>'}
   <div class="opts">${p.o.map(([a,b])=>`<div class="opt"><small>${a}</small><b>${b}</b></div>`).join('')}</div>
   <div class="pd-ideas"><h3>Kimler için güzel bir hediye?</h3><ul class="ticks" style="margin-top:12px">${p.x.map(x=>`<li>${x}</li>`).join('')}</ul></div>
   <div class="cta">${p.tz?`<a class="btn btn-or" href="#${p.tz}">Kendin tasarla</a><a class="btn btn-soft" href="#siparis" data-pre="${esc(p.n)}">Doğrudan sipariş ver</a>`:`<a class="btn btn-or" href="#siparis" data-pre="${esc(p.n)}">Bu ürünü sipariş et</a>`}<a class="btn btn-wa" href="${waUrl(`Merhaba 3D Kumluca, "${p.n}" hakkında bilgi almak istiyorum.`)}" rel="noopener">${WAG}WhatsApp'tan sor</a></div>
@@ -918,6 +930,82 @@ $('mPow').onclick=()=>{M.on=!M.on;$('mPow').setAttribute('aria-pressed',M.on);$(
 $('mOrder').addEventListener('click',()=>{pre={t:'Fotoğraflı ay lambası',q:1,col:'',d:`Işık rengi: ${lc(MLIGHT[M.li][0])}\nFotoğrafı bu mesajın ardından göndereceğim.`}});
 drawMoon();
 
+/* ---------- genel tasarım motoru ---------- */
+const genBg='radial-gradient(circle at 50% 40%,#3a312b,#15110e)';
+const fitT=(t,x,y,fs,maxW,ff,fw,fill,extra='')=>{const est=t.length*fs*.56;return `<text x="${x}" y="${y}" text-anchor="middle" font-family="${ff}" font-weight="${fw}" font-size="${fs}" fill="${fill}" ${est>maxW?`textLength="${maxW}" lengthAdjust="spacingAndGlyphs"`:''} ${extra}>${esc(t)}</text>`};
+const shadowOf=sh=>`<g transform="translate(6 10)" opacity=".32">${sh.replace(/fill="[^"]*"/g,'fill="#000"').replace(/stroke="[^"]*"/g,'stroke="none"')}</g>`;
+const filLines=`<pattern id="gfl" width="8" height="6" patternUnits="userSpaceOnUse"><rect y="4.6" width="8" height="1.4" fill="#000" opacity=".1"/></pattern>`;
+const ring=(x,y)=>`<circle cx="${x}" cy="${y}" r="8" fill="#15110e"/><circle cx="${x}" cy="${y-22}" r="24" fill="none" stroke="#d9d4cd" stroke-width="6"/>`;
+function genSvg(id,S){
+  const g=GEN.find(x=>x.id===id), [,ff,fw]=FONTS[S.font], bc=COLS[S.body][1], tc=COLS[S.text][1], a=S.v.a||'', b=(S.v.b||'').trim();
+  const body=(sh)=>shadowOf(sh)+sh+sh.replace(/fill="[^"]*"/,'fill="url(#gfl)"');
+  const dark=shade(bc,-.3); let o='';
+  if(id==='kapi-isimligi'){
+    const sh=S.shape==='bulut'?`<path d="M78 236c-34 0-44-46-14-58-8-36 34-58 60-38 14-34 64-40 86-10 26-26 74-12 76 26 40 0 52 54 18 80Z" fill="${bc}"/>`:S.shape==='kalp'?`<path d="M200 262 70 150c-40-40-6-104 52-96 34 4 58 30 78 52 20-22 44-48 78-52 58-8 92 56 52 96Z" fill="${bc}"/>`:`<rect x="40" y="78" width="320" height="170" rx="26" fill="${bc}"/>`;
+    o=`<path d="M110 ${S.shape==='dik'?96:108}L200 26L290 ${S.shape==='dik'?96:108}" fill="none" stroke="#d9d4cd" stroke-width="2.5"/>`+body(sh)+`<circle cx="110" cy="${S.shape==='dik'?96:108}" r="6" fill="#15110e"/><circle cx="290" cy="${S.shape==='dik'?96:108}" r="6" fill="#15110e"/>`+fitT(a||'İsim',200,S.shape==='kalp'?168:178,58,220,ff,fw,tc)+(b?fitT(b,200,S.shape==='kalp'?206:220,20,200,'Manrope,sans-serif',600,tc,'opacity=".85"'):'');
+  }else if(id==='masa-isimligi'){
+    o=S.shape==='ucgen'?shadowOf(`<path d="M20 244H380L360 116H40Z" fill="x"/>`)+`<path d="M40 116H360L344 88H56Z" fill="${shade(bc,.18)}"/><path d="M20 244H380L360 116H40Z" fill="${bc}"/><path d="M20 244H380L360 116H40Z" fill="url(#gfl)"/>`+fitT(a||'İsim',200,190,40,300,ff,fw,tc)+(b?fitT(b,200,224,19,280,'Manrope,sans-serif',600,tc,'opacity=".85"'):'')
+     :body(`<rect x="24" y="92" width="352" height="132" rx="14" fill="${bc}"/>`)+`<rect x="40" y="224" width="320" height="22" rx="6" fill="${dark}"/><rect x="36" y="104" width="328" height="108" rx="8" fill="none" stroke="${tc}" stroke-width="2" opacity=".5"/>`+fitT(a||'İsim',200,164,40,300,ff,fw,tc)+(b?fitT(b,200,196,19,280,'Manrope,sans-serif',600,tc,'opacity=".85"'):'');
+  }else if(id==='evcil-kunye'){
+    const sh=S.shape==='kemik'?`<path d="M96 110a30 30 0 1 1 30-36h148a30 30 0 1 1 30 36 30 30 0 1 1-30 36H126a30 30 0 1 1-30-36Z" transform="translate(0 50) scale(1 1.05)" fill="${bc}"/>`:S.shape==='kalp'?`<path d="M200 262 92 160c-34-34-6-90 44-82 28 4 48 24 64 42 16-18 36-38 64-42 50-8 78 48 44 82Z" fill="${bc}"/>`:`<circle cx="200" cy="168" r="100" fill="${bc}"/>`;
+    const ty=S.shape==='kemik'?178:S.shape==='kalp'?162:170, ry=S.shape==='kemik'?126:S.shape==='kalp'?78:76;
+    o=body(sh)+ring(S.shape==='kemik'?64:200,S.shape==='kemik'?166:ry+4)+fitT(a||'İsim',200,ty,S.shape==='kemik'?44:50,S.shape==='kemik'?200:170,ff,fw,tc)+(b?fitT(b,200,ty+32,16,S.shape==='kemik'?190:150,'Manrope,sans-serif',700,tc,'opacity=".85"'):'');
+  }else if(id==='bavul-etiketi'){
+    const sh=S.shape==='ucak'?`<path d="M40 150c0-14 10-22 26-22h96l64-74h40l-34 74h70l26-30h28l-14 52 14 52h-28l-26-30h-70l34 74h-40l-64-74H66c-16 0-26-8-26-22Z" fill="${bc}"/>`:`<path d="M70 70h250a20 20 0 0 1 20 20v140a20 20 0 0 1-20 20H70L30 200V120Z" fill="${bc}"/>`;
+    o=body(sh)+(S.shape==='ucak'?'':`<circle cx="62" cy="160" r="9" fill="#15110e"/><path d="M53 160C-10 150 0 80 40 60" fill="none" stroke="${shade(bc,-.4)}" stroke-width="8" stroke-linecap="round"/>`)+(S.shape==='ucak'?fitT(a||'İsim',182,164,30,170,ff,fw,tc):fitT(a||'İsim',205,156,40,230,ff,fw,tc)+(b?fitT(b,205,196,17,220,'Manrope,sans-serif',700,tc,'opacity=".85"'):''));
+  }else if(id==='bardak-altligi'){
+    const sh=S.shape==='kare'?`<rect x="90" y="40" width="220" height="220" rx="30" fill="${bc}"/>`:S.shape==='altigen'?`<path d="M200 36l112 64v114l-112 64-112-64V100Z" fill="${bc}"/>`:`<circle cx="200" cy="150" r="114" fill="${bc}"/>`;
+    const rim=S.shape==='kare'?`<rect x="106" y="56" width="188" height="188" rx="20" fill="none" stroke="${tc}" stroke-width="3" opacity=".6"/>`:S.shape==='altigen'?`<path d="M200 56l94 54v96l-94 54-94-54v-96Z" fill="none" stroke="${tc}" stroke-width="3" opacity=".6"/>`:`<circle cx="200" cy="150" r="96" fill="none" stroke="${tc}" stroke-width="3" opacity=".6"/>`;
+    o=`<g transform="translate(-26 8)" opacity=".55">${sh.replace(/fill="[^"]*"/,`fill="${dark}"`)}</g>`+body(sh)+rim+fitT(a||'İsim',200,150+(a.length<=2?28:16),a.length<=2?84:46,160,ff,fw,tc);
+  }else if(id==='isimli-susu'){
+    const sh=S.shape==='yildiz'?`<path d="m200 60 34 70 78 10-56 54 14 78-70-38-70 38 14-78-56-54 78-10Z" fill="${bc}"/>`:S.shape==='agac'?`<path d="M200 58l58 70h-26l52 62h-28l56 66H88l56-66h-28l52-62h-26Z" fill="${bc}"/><rect x="186" y="256" width="28" height="22" fill="#7a4a1d"/>`:`<circle cx="200" cy="168" r="100" fill="${bc}"/>`;
+    o=`<path d="M200 0v52" stroke="#d9b45a" stroke-width="3"/>`+(S.shape==='top'?`<rect x="182" y="52" width="36" height="22" rx="4" fill="#c9a24a"/>`:`<circle cx="200" cy="56" r="7" fill="none" stroke="#d9b45a" stroke-width="4"/>`)+body(sh)+(S.shape==='top'?`<path d="M112 140c50 14 126 14 176 0M112 200c50 14 126 14 176 0" fill="none" stroke="#c9a24a" stroke-width="5"/>`:'')+fitT(a||'İsim',200,S.shape==='agac'?204:178,S.shape==='top'?40:34,S.shape==='top'?170:120,ff,fw,tc)+(b?fitT(b,200,S.shape==='agac'?236:214,20,90,'Sora,sans-serif',600,tc):'');
+  }else if(id==='harf-lambasi'){
+    const lc2=LIGHTS[S.light][1], t=(a||'A').slice(0,2), fs=t.length>1?150:190, SW=34;
+    const T=(x)=>`<text x="200" y="${t.length>1?205:225}" text-anchor="middle" font-family="${ff}" font-weight="${fw}" font-size="${fs}" stroke-linejoin="round" paint-order="stroke" ${x}>${esc(t)}</text>`;
+    o=`<defs><filter id="gglw" x="-40%" y="-40%" width="180%" height="180%"><feGaussianBlur stdDeviation="9"/></filter><filter id="ghalo" x="-60%" y="-60%" width="220%" height="220%"><feGaussianBlur stdDeviation="30"/></filter></defs>`+(S.on?`<ellipse cx="200" cy="160" rx="150" ry="110" fill="${lc2}" opacity=".25" filter="url(#ghalo)"/>`:'')+[12,8,4].map(d=>T(`fill="${shade(bc,-.45)}" stroke="${shade(bc,-.45)}" stroke-width="${SW}" transform="translate(0 ${d})"`)).join('')+T(`fill="${bc}" stroke="${bc}" stroke-width="${SW}"`)+(S.on?T(`fill="none" stroke="${lc2}" stroke-width="${SW*.6}" filter="url(#gglw)"`)+T(`fill="none" stroke="${shade(lc2,.55)}" stroke-width="${SW*.36}"`):'')+T(`fill="${tc}" stroke="${shade(tc,-.25)}" stroke-width="2"`)+(S.shape==='kalp'?`<path transform="translate(${t.length>1?300:292} 40) scale(1.6)" d="M14 26 3 15a7 7 0 0 1 11-9 7 7 0 0 1 11 9Z" fill="${S.on?lc2:tc}"/>`:'');
+  }else if(id==='isimli-kalemlik'){
+    const pens=`<rect x="150" y="38" width="12" height="90" rx="4" fill="#ff7a1a" transform="rotate(-10 156 100)"/><rect x="194" y="24" width="12" height="100" rx="4" fill="#f4f4f0"/><rect x="236" y="36" width="12" height="90" rx="4" fill="#2e9d5b" transform="rotate(9 242 100)"/>`;
+    o=pens+(S.shape==='kare'?body(`<rect x="110" y="96" width="180" height="170" rx="16" fill="${bc}"/>`)+`<rect x="110" y="96" width="180" height="14" rx="7" fill="${shade(bc,.2)}"/>`:shadowOf(`<rect x="110" y="96" width="180" height="170" rx="20" fill="x"/>`)+`<rect x="110" y="104" width="180" height="156" fill="${bc}"/><ellipse cx="200" cy="260" rx="90" ry="16" fill="${bc}"/><rect x="110" y="104" width="180" height="156" fill="url(#gfl)"/><ellipse cx="200" cy="104" rx="90" ry="16" fill="${shade(bc,.2)}"/><ellipse cx="200" cy="104" rx="78" ry="11" fill="${dark}"/>`)+fitT(a||'İsim',200,196,40,150,ff,fw,tc);
+  }
+  return `<defs>${filLines}</defs>`+o;
+}
+const GS={};
+GEN.forEach(g=>{GS[g.id]={shape:g.sh[0][0],font:g.font,body:g.body,text:g.text,light:0,on:true,v:Object.fromEntries(g.f.map(([k,,,d])=>[k,d]))}});
+function genThumb(id){const g=GEN.find(x=>x.id===id);const S={...GS[id],v:Object.fromEntries(g.f.map(([k,,,d])=>[k,d])),shape:g.sh[0][0],font:g.font,body:g.body,text:g.text,light:0,on:true};return `<svg viewBox="0 0 400 300" preserveAspectRatio="xMidYMid meet" style="background:${genBg};padding:6%;width:100%;height:100%" aria-hidden="true">${genSvg(id,S).replace(/id="(gfl|gglw|ghalo)"/g,(m,k)=>`id="${k}t${id.length}"`).replace(/url\(#(gfl|gglw|ghalo)\)/g,(m,k)=>`url(#${k}t${id.length})`)}</svg>`}
+const sec=GEN.map(g=>`<section data-page="tasarla-${g.id}">
+<div class="ph-hero band" style="padding-bottom:clamp(30px,4vw,48px)"><div class="wrap"><div class="crumb"><a href="#anasayfa">Ana sayfa</a>/<a href="#tasarla">Tasarla</a>/<span>${g.n}</span></div><h1>${g.n} tasarla</h1></div></div>
+<div class="band"><div class="wrap maker" data-gen="${g.id}">
+ <div class="pv"><div class="preview" aria-live="polite"><svg viewBox="0 0 400 300" class="gsvg" role="img" aria-label="${g.n} önizlemesi"></svg></div>${g.glow?'<div class="pvbar"><button class="chip" type="button" data-act="pow" aria-pressed="true">Işık açık</button></div>':''}<p class="note" style="text-align:center;margin-top:10px">Önizleme fikir vermek içindir; son tasarımı baskıdan önce onayına sunarız.</p></div>
+ <div class="ctl">
+  ${g.f.map(([k,l,m,d])=>`<div><label class="lbl" for="g-${g.id}-${k}">${l}</label><input class="field" id="g-${g.id}-${k}" data-k="${k}" maxlength="${m}" value="${esc(d)}" autocomplete="off"></div>`).join('')}
+  <div><span class="lbl">Şekil</span><div class="seg" data-grp="shape">${g.sh.map(([k,t],i)=>`<button type="button" class="chip" aria-pressed="${i===0}" data-val="${k}">${t}</button>`).join('')}</div></div>
+  <div><span class="lbl">Yazı stili</span><div class="seg" data-grp="font">${FONTS.map(([n,f,w],i)=>`<button type="button" class="chip" style="font-family:${f};font-weight:${w};font-size:16px" aria-pressed="${i===g.font}" data-val="${i}">${n}</button>`).join('')}</div></div>
+  <div><span class="lbl">${g.glow?'Çerçeve':'Gövde'} rengi: <span data-name="body">${COLS[g.body][0]}</span></span><div class="sw" data-grp="body">${COLS.map(([n,c],i)=>`<button type="button" style="background:${c}" aria-label="${n}" title="${n}" aria-pressed="${i===g.body}" data-val="${i}"></button>`).join('')}</div></div>
+  <div><span class="lbl">Yazı rengi: <span data-name="text">${COLS[g.text][0]}</span></span><div class="sw" data-grp="text">${COLS.map(([n,c],i)=>`<button type="button" style="background:${c}" aria-label="${n}" title="${n}" aria-pressed="${i===g.text}" data-val="${i}"></button>`).join('')}</div></div>
+  ${g.glow?`<div><span class="lbl">Işık rengi: <span data-name="light">${LIGHTS[0][0]}</span></span><div class="sw" data-grp="light">${LIGHTS.map(([n,c],i)=>`<button type="button" style="background:${c}" aria-label="${n}" title="${n}" aria-pressed="${i===0}" data-val="${i}"></button>`).join('')}</div></div>`:''}
+  <div><label class="lbl" for="g-${g.id}-q">Adet</label><div class="qty"><button type="button" data-q="-1" data-for="g-${g.id}-q" aria-label="Azalt">−</button><input class="field" id="g-${g.id}-q" type="number" min="1" value="1" inputmode="numeric"><button type="button" data-q="1" data-for="g-${g.id}-q" aria-label="Artır">+</button></div></div>
+  <a class="btn btn-or" href="#siparis" data-act="order">Bu tasarımı sipariş et</a>
+ </div></div></div></section>`).join('');
+document.querySelector('[data-page="tasarla-ay-lambasi"]').insertAdjacentHTML('afterend',sec);
+function drawGen(id){const w=document.querySelector(`[data-gen="${id}"]`);w.querySelector('.gsvg').innerHTML=genSvg(id,GS[id])}
+document.querySelectorAll('[data-gen]').forEach(w=>{
+  const id=w.dataset.gen, S=GS[id], g=GEN.find(x=>x.id===id);
+  w.addEventListener('input',e=>{if(e.target.dataset.k){S.v[e.target.dataset.k]=e.target.value;drawGen(id)}});
+  w.addEventListener('click',e=>{
+    const b=e.target.closest('button,a');if(!b)return;
+    const grp=b.parentElement.dataset.grp;
+    if(grp){b.parentElement.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));S[grp]=grp==='shape'?b.dataset.val:+b.dataset.val;const nm=w.querySelector(`[data-name="${grp}"]`);if(nm)nm.textContent=(grp==='light'?LIGHTS:COLS)[S[grp]][0];if(grp==='light'&&!S.on){S.on=true;const p=w.querySelector('[data-act=pow]');p.setAttribute('aria-pressed',true);p.textContent='Işık açık'}drawGen(id)}
+    if(b.dataset.act==='pow'){S.on=!S.on;b.setAttribute('aria-pressed',S.on);b.textContent=S.on?'Işık açık':'Işık kapalı';drawGen(id)}
+    if(b.dataset.act==='order'){const lines=g.f.map(([k,l])=>S.v[k]&&S.v[k].trim()?`${l}: ${S.v[k].trim()}`:'').filter(Boolean);lines.push(`Şekil: ${lc(g.sh.find(x=>x[0]===S.shape)[1])}`,`Yazı stili: ${lc(FONTS[S.font][0])}`);if(g.glow)lines.push(`Işık rengi: ${lc(LIGHTS[S.light][0])}`);pre={t:g.n,q:$(`g-${id}-q`).value,col:`${g.glow?'çerçeve':'gövde'} ${lc(COLS[S.body][0])}, yazı ${lc(COLS[S.text][0])}`,d:lines.join('\n')}}
+  });
+  drawGen(id);
+});
+$('dhub').insertAdjacentHTML('beforeend',GEN.map(g=>`<a class="dc" href="#tasarla-${g.id}"><div class="im">${genThumb(g.id)}</div><div class="tx"><h3>${g.n}</h3><p>${g.s}</p><span class="btn btn-or">Tasarlamaya başla</span></div></a>`).join(''));
+const TZ=[["isim-lambasi","Işıklı isim lambası"],["anahtarlik","İsim anahtarlık"],["plaka","Plaka anahtarlık"],["ay-lambasi","Ay lambası"],...GEN.map(g=>[g.id,g.n])];
+$('hubJump').innerHTML=TZ.map(([k,n])=>`<a class="chip" style="display:inline-flex;align-items:center;text-decoration:none" href="#tasarla-${k}">${n}</a>`).join('');
+$('stP').textContent=P.length;$('stT').textContent=TZ.length;
+
 /* ---------- süreç ---------- */
 $('pal').innerHTML=COLS.slice(0,10).map(([n,c])=>`<div style="--c:${c}"><i></i><span>${n}</span></div>`).join('');
 
@@ -991,7 +1079,7 @@ document.addEventListener('click',e=>{
 });
 
 /* ---------- yönlendirici ---------- */
-const TITLES={...Object.fromEntries(PAGES),siparis:'Sipariş','tasarla-isim-lambasi':'Işıklı isim lambası tasarla','tasarla-anahtarlik':'İsim anahtarlık tasarla','tasarla-ay-lambasi':'Fotoğraflı ay lambası tasarla','tasarla-plaka':'Plaka anahtarlık tasarla'};
+const TITLES={...Object.fromEntries(PAGES),siparis:'Sipariş','tasarla-isim-lambasi':'Işıklı isim lambası tasarla','tasarla-anahtarlik':'İsim anahtarlık tasarla','tasarla-ay-lambasi':'Fotoğraflı ay lambası tasarla','tasarla-plaka':'Plaka anahtarlık tasarla',...Object.fromEntries(GEN.map(g=>['tasarla-'+g.id,g.n+' tasarla']))};
 function route(){
   let h=(location.hash||'#anasayfa').slice(1);
   if(h==='kisiye-ozel')h='tasarla';
