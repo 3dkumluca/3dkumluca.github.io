@@ -875,6 +875,15 @@ $('lW').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)re
 const loadJs=src=>new Promise((ok,no)=>{if(document.querySelector(`script[src="${src}"]`))return ok();const s=document.createElement('script');s.src=src;s.onload=ok;s.onerror=()=>no(new Error('Dosya yüklenemedi: '+src));document.head.appendChild(s)});
 const tr2a=t=>t.replace(/[çÇ]/g,'c').replace(/[ğĞ]/g,'g').replace(/[ıİ]/g,'i').replace(/[öÖ]/g,'o').replace(/[şŞ]/g,'s').replace(/[üÜ]/g,'u').replace(/[^a-zA-Z0-9]+/g,'-').replace(/^-|-$/g,'').toLowerCase()||'isim';
 /* ---------- anahtarlık tasarlayıcı ---------- */
+/* önizleme, 3MF dosyasıyla aynı geometriden çizilir */
+let exLibs=null;
+const exLoad=()=>exLibs||(exLibs=(async()=>{for(const f of ['lib/opentype.min.js','lib/clipper.js','lib/lamp3mf.js','lib/urun3mf.js'])await loadJs(f)})().catch(e=>{exLibs=null;throw e}));
+const exT={};
+const onPage=pg=>{const s=document.querySelector(`[data-page="${pg}"]`);return s&&s.classList.contains('on')};
+function exact(key,el,tz,col,side){
+  const n=exT[key]=(exT[key]||0)+1;
+  setTimeout(async()=>{if(exT[key]!==n)return;try{await exLoad();const s=await Urun3MF.preview(tz,col,side);if(!s||exT[key]!==n)return;el.setAttribute('viewBox',s.match(/viewBox="([^"]+)"/)[1]);el.innerHTML=s.replace(/^<svg[^>]*>/,'').replace(/<\/svg>$/,'');el.dataset.ex=1}catch(e){}},120);
+}
 const KC=COLS.filter(c=>c[0]!=='Gri'&&c[0]!=='Açık mavi');
 const SH=[["oval","Oval"],["kalp","Kalp"],["yildiz","Yıldız"],["kose","Dikdörtgen"]];
 const IC=[["yok","Yok"],["kalp","Kalp"],["yildiz","Yıldız"],["top","Futbol topu"]];
@@ -897,7 +906,7 @@ function keySvg(name,ci,sh,ic){
    ${hasI&&!big?icon(ic,x+46,y+h/2,tc):''}${hasI&&big?icon(ic,200,215,tc):''}
    <text x="${tx}" y="${ty}" text-anchor="middle" font-family="Nunito,Manrope,sans-serif" font-weight="900" font-size="${f}" fill="${tc}">${esc(name)}</text>`;
 }
-function drawKey(){$('kc').innerHTML=keySvg($('kName').value.trim()||'İsim',K.col,K.sh,K.ic);$('kColName').textContent=KC[K.col][0]}
+function drawKey(){const el=$('kc'),c=KC[K.col][1];if(!el.dataset.ex)el.innerHTML=keySvg($('kName').value.trim()||'İsim',K.col,K.sh,K.ic);$('kColName').textContent=KC[K.col][0];if(onPage('tasarla-anahtarlik'))exact('key',el,{tip:'isim-anahtarlik',yazi:$('kName').value.trim()||'İsim',sekil:K.sh,sus:K.ic},{body:c,text:lum(c)>.6?'#1c1917':'#fff'})}
 $('hubKey').innerHTML=`<svg viewBox="30 10 340 270" preserveAspectRatio="xMidYMid meet" style="background:radial-gradient(circle at 50% 40%,#3a312b,#15110e);padding:18px" aria-hidden="true">${keySvg('Elif',0,'oval','kalp')}</svg>`;
 pick($('kCol'),b=>{K.col=+b.dataset.i;drawKey()});
 pick($('kShape'),b=>{K.sh=b.dataset.k;drawKey()});pick($('kIcon'),b=>{K.ic=b.dataset.k;drawKey()});
@@ -925,7 +934,7 @@ function plateSvg(txt,bg,st,backTxt,showBack){
   ${main}<rect x="40" y="56" width="470" height="128" rx="16" fill="url(#plp)"/>`;
 }
 const plDefs='<defs><pattern id="plp" width="8" height="5" patternUnits="userSpaceOnUse"><rect y="4" width="8" height="1" fill="#000" opacity=".07"/></pattern></defs>';
-function drawPlate(){$('pl').innerHTML=plDefs+plateSvg(plateTxt(),PL.bg,PL.st,$('pBack').value.trim(),PL.back)}
+function drawPlate(){const el=$('pl'),[,bc,tc]=PBG[PL.bg];if(!el.dataset.ex)el.innerHTML=plDefs+plateSvg(plateTxt(),PL.bg,PL.st,$('pBack').value.trim(),PL.back);if(onPage('tasarla-plaka'))exact('plate',el,{tip:'plaka-anahtarlik',plaka:plateTxt(),serit:PL.st,arka:$('pBack').value.trim()},{body:bc,text:tc,extra:'#1b3fd6'},PL.back?'back':'front')}
 $('hubPlate').innerHTML=`<svg viewBox="0 0 540 240" preserveAspectRatio="xMidYMid meet" style="background:radial-gradient(circle at 50% 40%,#3a312b,#15110e);padding:10px" aria-hidden="true">${plDefs.replace(/plp/g,'plh')}${plateSvg('07 KML 07',0,'tr','',false).replace(/plp/g,'plh')}</svg>`;
 pick($('pBg'),b=>{PL.bg=+b.dataset.i;drawPlate()});pick($('pStrip'),b=>{PL.st=b.dataset.k;drawPlate()});
 $('pSide').onclick=()=>{PL.back=!PL.back;$('pSide').setAttribute('aria-pressed',PL.back);$('pSide').textContent=PL.back?'Ön yüzü göster':'Arka yüzü göster';drawPlate()};
@@ -991,8 +1000,8 @@ function genSvg(id,S){
      :body(`<rect x="24" y="92" width="352" height="132" rx="14" fill="${bc}"/>`)+`<rect x="40" y="224" width="320" height="22" rx="6" fill="${dark}"/><rect x="36" y="104" width="328" height="108" rx="8" fill="none" stroke="${tc}" stroke-width="2" opacity=".5"/>`+fitT(a||'İsim',200,164,40,300,ff,fw,tc)+(b?fitT(b,200,196,19,280,'Manrope,sans-serif',600,tc,'opacity=".85"'):'');
   }else if(id==='evcil-kunye'){
     const sh=S.shape==='kemik'?`<path d="M96 110a30 30 0 1 1 30-36h148a30 30 0 1 1 30 36 30 30 0 1 1-30 36H126a30 30 0 1 1-30-36Z" transform="translate(0 50) scale(1 1.05)" fill="${bc}"/>`:S.shape==='kalp'?`<path d="M200 262 92 160c-34-34-6-90 44-82 28 4 48 24 64 42 16-18 36-38 64-42 50-8 78 48 44 82Z" fill="${bc}"/>`:`<circle cx="200" cy="168" r="100" fill="${bc}"/>`;
-    const ty=S.shape==='kemik'?178:S.shape==='kalp'?162:170, ry=S.shape==='kemik'?126:S.shape==='kalp'?78:76;
-    o=body(sh)+ring(S.shape==='kemik'?64:200,S.shape==='kemik'?166:ry+4)+fitT(a||'İsim',200,ty,S.shape==='kemik'?44:50,S.shape==='kemik'?200:170,ff,fw,tc)+(b?fitT(b,200,ty+32,16,S.shape==='kemik'?190:150,'Manrope,sans-serif',700,tc,'opacity=".85"'):'');
+    const ty=(S.shape==='kemik'?176:S.shape==='kalp'?162:170)-(b?12:0), ry=S.shape==='kemik'?126:S.shape==='kalp'?78:76;
+    o=body(sh)+ring(S.shape==='kemik'?84:200,S.shape==='kemik'?166:ry+4)+fitT(a||'İsim',208,ty,S.shape==='kemik'?40:50,S.shape==='kemik'?170:170,ff,fw,tc)+(b?fitT(b,208,ty+26,15,S.shape==='kemik'?160:140,'Manrope,sans-serif',700,tc,'opacity=".85"'):'');
   }else if(id==='bavul-etiketi'){
     const sh=S.shape==='ucak'?`<path d="M40 150c0-14 10-22 26-22h96l64-74h40l-34 74h70l26-30h28l-14 52 14 52h-28l-26-30h-70l34 74h-40l-64-74H66c-16 0-26-8-26-22Z" fill="${bc}"/>`:`<path d="M70 70h250a20 20 0 0 1 20 20v140a20 20 0 0 1-20 20H70L30 200V120Z" fill="${bc}"/>`;
     o=body(sh)+(S.shape==='ucak'?'':`<circle cx="62" cy="160" r="9" fill="#15110e"/><path d="M53 160C-10 150 0 80 40 60" fill="none" stroke="${shade(bc,-.4)}" stroke-width="8" stroke-linecap="round"/>`)+(S.shape==='ucak'?fitT(a||'İsim',182,164,30,170,ff,fw,tc):fitT(a||'İsim',205,156,40,230,ff,fw,tc)+(b?fitT(b,205,196,17,220,'Manrope,sans-serif',700,tc,'opacity=".85"'):''));
@@ -1002,7 +1011,7 @@ function genSvg(id,S){
     o=`<g transform="translate(-26 8)" opacity=".55">${sh.replace(/fill="[^"]*"/,`fill="${dark}"`)}</g>`+body(sh)+rim+fitT(a||'İsim',200,150+(a.length<=2?28:16),a.length<=2?84:46,160,ff,fw,tc);
   }else if(id==='isimli-susu'){
     const sh=S.shape==='yildiz'?`<path d="m200 60 34 70 78 10-56 54 14 78-70-38-70 38 14-78-56-54 78-10Z" fill="${bc}"/>`:S.shape==='agac'?`<path d="M200 58l58 70h-26l52 62h-28l56 66H88l56-66h-28l52-62h-26Z" fill="${bc}"/><rect x="186" y="256" width="28" height="22" fill="#7a4a1d"/>`:`<circle cx="200" cy="168" r="100" fill="${bc}"/>`;
-    o=`<path d="M200 0v52" stroke="#d9b45a" stroke-width="3"/>`+(S.shape==='top'?`<rect x="182" y="52" width="36" height="22" rx="4" fill="#c9a24a"/>`:`<circle cx="200" cy="56" r="7" fill="none" stroke="#d9b45a" stroke-width="4"/>`)+body(sh)+(S.shape==='top'?`<path d="M112 140c50 14 126 14 176 0M112 200c50 14 126 14 176 0" fill="none" stroke="#c9a24a" stroke-width="5"/>`:'')+fitT(a||'İsim',200,S.shape==='agac'?204:178,S.shape==='top'?40:34,S.shape==='top'?170:120,ff,fw,tc)+(b?fitT(b,200,S.shape==='agac'?236:214,20,90,'Sora,sans-serif',600,tc):'');
+    o=body(sh+`<circle cx="200" cy="${S.shape==='top'?58:52}" r="15" fill="${bc}"/>`)+`<circle cx="200" cy="${S.shape==='top'?58:52}" r="7" fill="#15110e"/>`+fitT(a||'İsim',200,S.shape==='agac'?204:178,S.shape==='top'?40:34,S.shape==='top'?170:120,ff,fw,tc)+(b?fitT(b,200,S.shape==='agac'?236:214,20,90,'Sora,sans-serif',600,tc):'');
   }else if(id==='harf-lambasi'){
     const lc2=LIGHTS[S.light][1], t=(a||'A').slice(0,2), fs=t.length>1?150:190, SW=34;
     const by=t.length>1?205:225, tw=t.length*fs*.62;
@@ -1033,7 +1042,8 @@ const sec=GEN.map(g=>`<section data-page="tasarla-${g.id}">
   <a class="btn btn-or" href="#siparis" data-act="order">Bu tasarımı sipariş et</a>
  </div></div></div></section>`).join('');
 document.querySelector('[data-page="tasarla-ay-lambasi"]').insertAdjacentHTML('afterend',sec);
-function drawGen(id){const w=document.querySelector(`[data-gen="${id}"]`);w.querySelector('.gsvg').innerHTML=genSvg(id,GS[id])}
+const EXG=GEN.map(g=>g.id).filter(i=>i!=='harf-lambasi'&&i!=='isimli-kalemlik');
+function drawGen(id){const w=document.querySelector(`[data-gen="${id}"]`),el=w.querySelector('.gsvg'),S=GS[id];if(!el.dataset.ex)el.innerHTML=genSvg(id,S);if(EXG.includes(id)&&onPage('tasarla-'+id))exact('g'+id,el,{tip:id,...S.v,sekil:S.shape,font:S.font},{body:COLS[S.body][1],text:COLS[S.text][1]})}
 document.querySelectorAll('[data-gen]').forEach(w=>{
   const id=w.dataset.gen, S=GS[id], g=GEN.find(x=>x.id===id);
   w.addEventListener('input',e=>{if(e.target.dataset.k){S.v[e.target.dataset.k]=e.target.value;drawGen(id)}});
@@ -1100,6 +1110,7 @@ const saveAll=()=>F.forEach(k=>store.set(k,$(k).value));
 $('f').addEventListener('input',()=>{saveAll();renderMsg()});
 $('f').addEventListener('change',()=>{saveAll();renderMsg()});
 $('f').addEventListener('submit',e=>e.preventDefault());
+$('oType').addEventListener('change',()=>{$('oCol').value='';$('oDet').value='';$('oQty').value=1;saveAll();renderMsg()});
 $('reset').addEventListener('click',()=>{$('f').reset();$('oQty').value=1;curTz=null;curTzFor=null;try{sessionStorage.removeItem('3dk-tz')}catch(e){}saveAll();renderMsg()});
 /* ---------- Supabase: sipariş kaydı ---------- */
 const SB_URL='https://oajewkkrhwoosjbrfgkj.supabase.co', SB_KEY='sb_publishable_5WaD5KmquuhaiEFrb0MSag_4iJKNRHW';
@@ -1125,7 +1136,7 @@ $('send').addEventListener('click',async e=>{
 function applyPre(){
   if(!pre)return;
   if(pre.t&&[...$('oType').options].some(o=>o.value===pre.t))$('oType').value=pre.t;
-  if(pre.q)$('oQty').value=pre.q; if('col' in pre)$('oCol').value=pre.col; if('d' in pre)$('oDet').value=pre.d;
+  $('oQty').value=pre.q||1; $('oCol').value=pre.col||''; $('oDet').value=pre.d||''; $('oDate').value='';
   curTz=pre.tz||null; curTzFor=pre.tz?pre.t:null; try{curTz?sessionStorage.setItem('3dk-tz',JSON.stringify([curTzFor,curTz])):sessionStorage.removeItem('3dk-tz')}catch(e){}
   pre=null; saveAll(); renderMsg();
 }
@@ -1240,6 +1251,9 @@ function route(){
   if(page==='galeri')renderGal();
   if(page==='siparis')applyPre();
   if(page==='tasarla-isim-lambasi')requestAnimationFrame(drawLamp);
+  if(page==='tasarla-anahtarlik')drawKey();
+  if(page==='tasarla-plaka')drawPlate();
+  if(page.startsWith('tasarla-')&&EXG.includes(page.slice(8)))drawGen(page.slice(8));
   if(page==='panel')panelInit();
   document.title=page==='anasayfa'?'3D Kumluca':(page==='urun'?PM[h.slice(5)].n:TITLES[page])+' | 3D Kumluca';
   lbClose();
