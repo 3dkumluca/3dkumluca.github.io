@@ -334,6 +334,7 @@ textarea.field{min-height:120px;resize:vertical}
 .real-ref a{flex:none;width:74px;height:74px;border-radius:12px;overflow:hidden}
 .real-ref img{width:100%;height:100%;object-fit:cover;display:block}
 .qty{display:flex;align-items:center;gap:8px}
+.f3{display:grid;gap:12px;padding:18px;border-radius:18px;border:1px dashed var(--line)}
 .qty button{width:46px;height:46px;border-radius:50%;border:0;background:var(--card);color:var(--ink);font:700 20px Manrope;cursor:pointer}
 .qty input{width:80px;text-align:center}
 @media(max-width:860px){.maker{grid-template-columns:1fr}.pv{position:relative;top:0}}
@@ -368,6 +369,9 @@ textarea.field{min-height:120px;resize:vertical}
     <div><span class="lbl" id="llL">Işık rengi: <span id="llN"></span></span><div class="sw" id="lLight" role="group" aria-labelledby="llL"></div></div>
     <div><label class="lbl" for="lQty">Adet</label><div class="qty"><button type="button" data-q="-1" data-for="lQty" aria-label="Azalt">−</button><input class="field" id="lQty" type="number" min="1" value="1" inputmode="numeric"><button type="button" data-q="1" data-for="lQty" aria-label="Artır">+</button></div></div>
     <a class="btn btn-or" id="lOrder" href="#siparis">Bu tasarımı sipariş et</a>
+    <div class="f3"><div><span class="lbl" id="lwL">3MF genişliği</span><div class="seg" id="lW" role="group" aria-labelledby="lwL"><button type="button" class="chip" data-w="150" aria-pressed="false">15 cm</button><button type="button" class="chip" data-w="200" aria-pressed="true">20 cm</button><button type="button" class="chip" data-w="250" aria-pressed="false">25 cm</button><button type="button" class="chip" data-w="300" aria-pressed="false">30 cm</button></div></div>
+    <button class="btn btn-soft" type="button" id="l3mf"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11m-5-5 5 5 5-5M4 19h16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>3MF dosyasını indir (deneme)</button>
+    <p class="note" id="l3s" aria-live="polite">Çerçeve, ışık ve harf ayrı parçalar halinde iner; Orca Slicer'da her parçaya ayrı filaman atayabilirsin.</p></div>
     <a class="btn btn-soft js-wa" href="#iletisim" data-msg="Merhaba 3D Kumluca, ışıklı isim lambası hakkında bilgi almak istiyorum.">Önce soru sormak istiyorum</a>
   </div>
 </div></div>
@@ -830,6 +834,24 @@ $('lampScene').onclick=()=>{L.night=!L.night;$('lampScene').textContent=L.night?
 $('lName').addEventListener('input',drawLamp);
 $('lOrder').addEventListener('click',()=>{pre={t:'Işıklı isim lambası',q:$('lQty').value,col:`harf ${lc(COLS[L.t][0])}, çerçeve ${lc(COLS[L.fr][0])}`,d:`Yazı: ${$('lName').value.trim()||'-'}\nYazı stili: ${lc(FONTS[L.f][0])}\nIşık rengi: ${lc(LIGHTS[L.li][0])}`}});
 if(document.fonts)document.fonts.ready.then(drawLamp);
+
+/* ---------- 3MF indirme ---------- */
+let l3w=200;
+$('lW').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;l3w=+b.dataset.w;$('lW').querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b))});
+const loadJs=src=>new Promise((ok,no)=>{if(document.querySelector(`script[src="${src}"]`))return ok();const s=document.createElement('script');s.src=src;s.onload=ok;s.onerror=()=>no(new Error('Dosya yüklenemedi: '+src));document.head.appendChild(s)});
+const tr2a=t=>t.replace(/[çÇ]/g,'c').replace(/[ğĞ]/g,'g').replace(/[ıİ]/g,'i').replace(/[öÖ]/g,'o').replace(/[şŞ]/g,'s').replace(/[üÜ]/g,'u').replace(/[^a-zA-Z0-9]+/g,'-').replace(/^-|-$/g,'').toLowerCase()||'isim';
+$('l3mf').addEventListener('click',async()=>{
+  const st=$('l3s'), btn=$('l3mf'), name=$('lName').value.trim()||'İsim';
+  btn.disabled=true; st.textContent='Model hazırlanıyor…';
+  try{
+    for(const f of ['lib/opentype.min.js','lib/clipper.js','lib/earcut.min.js','lib/lamp3mf.js'])await loadJs(f);
+    const r=await Lamp3MF.build({text:name,font:L.f,width:l3w,title:`${name} isim lambasi`,colors:{frame:COLS[L.fr][1],light:LIGHTS[L.li][1],text:COLS[L.t][1]}});
+    const fn=`isim-lambasi-${tr2a(name)}-${l3w/10}cm.3mf`, u=URL.createObjectURL(r.blob), a=document.createElement('a');
+    a.href=u;a.download=fn;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),4000);
+    st.textContent=`İndirildi: ${fn} · ${r.size.w} × ${r.size.h} × ${r.size.d} mm`;
+  }catch(err){st.textContent='3MF oluşturulamadı: '+err.message+'. Bu özellik 3dkumluca.github.io adresinde çalışır.'}
+  btn.disabled=false;
+});
 
 /* ---------- anahtarlık tasarlayıcı ---------- */
 const KC=COLS.filter(c=>c[0]!=='Gri'&&c[0]!=='Açık mavi');
