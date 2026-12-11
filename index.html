@@ -672,6 +672,13 @@ details p{margin:0 0 20px;color:var(--soft);max-width:62ch}
 .oacts{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}.oacts .btn{min-height:44px;padding:0 16px;font-size:14.5px}
 .st-yeni{color:#b0621a}.pmsg{margin:10px 0 0;font-size:14px;color:var(--soft)}
 .pcard{max-width:440px;display:grid;gap:14px}
+.stats{border:1px solid var(--line);border-radius:22px;padding:20px;margin:0 0 10px;background:var(--bg)}
+.sthead{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;margin-bottom:16px}.sthead h2,.stats h3{margin:0}.stats h3{font-size:15px;margin-bottom:10px}
+.stgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}
+.stbox{border-radius:16px;padding:14px;background:var(--card,#f4f1ec);display:grid;gap:2px}.stbox b{font:700 26px/1.1 Sora,sans-serif}.stbox span{font-weight:600;font-size:14px}.stbox small{color:var(--soft);font-size:12.5px}
+.stdays{display:flex;align-items:flex-end;gap:6px;height:110px;margin:20px 0 6px;padding-bottom:18px}.stdays div{flex:1;height:100%;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;position:relative}.stdays i{display:block;width:100%;min-height:2px;border-radius:6px 6px 2px 2px;background:var(--or)}.stdays small{position:absolute;bottom:-18px;font-size:11px;color:var(--soft)}
+.stcols{display:grid;grid-template-columns:1fr 1fr;gap:24px;margin:22px 0 10px}@media(max-width:700px){.stcols{grid-template-columns:1fr}}
+.stbars{list-style:none;margin:0;padding:0;display:grid;gap:7px}.stbars li{display:grid;grid-template-columns:minmax(0,1.3fr) 1fr 3.2em;gap:10px;align-items:center;font-size:14px}.stbars li span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.stbars i{display:block;height:10px;border-radius:5px;background:var(--or)}.stbars b{font-size:13px;text-align:right}
 .badge-st{padding:4px 10px;border-radius:999px;font-size:12.5px;font-weight:700;background:var(--card)}
 </style>
 <div class="ph-hero band"><div class="wrap" style="display:flex;flex-wrap:wrap;gap:16px;align-items:end;justify-content:space-between">
@@ -753,7 +760,6 @@ const P=[
  {id:"anitkabir",n:"Anıtkabir ve Atatürk maketi",c:"figur",real:1,m:[I("anitkabir.jpg")],s:"Anıtkabir maketi, Atatürk figürü ve Türk bayrağı.",d:"Aslanlı Yol'dan Tören Meydanı'na, sütunlu Mozole'ye kadar ayrıntılı Anıtkabir maketi; yanında ayakta Atatürk figürü ve gönderde Türk bayrağı.",o:[["Parçalar","Maket, Atatürk figürü, bayrak"],["Renk","Bej taş rengi, kırmızı bayrak"],["Kullanım","Okul, ofis, ev"],["Adet","Okullara toplu sipariş"]],x:["Öğretmenler ve okullar","10 Kasım ve 29 Ekim","Ofis masası"]},
  {id:"termos",n:"Dekoratif termos",c:"figur",real:1,m:[I("termos.jpg")],s:"Musluklu, saplı mini su termosu.",d:"Pikniklerin vazgeçilmezi mavi su termosunun minik hali. Kapağı, sapı ve musluğu ayrı renkte basılıyor; rafta ya da masada eğlenceli bir nostalji objesi.",o:[["Parçalar","Gövde, kapak, sap, musluk"],["Renk","Mavi ve beyaz, istersen başka renk"],["Kullanım","Raf, masa, kalemlik olarak"],["Boyut","Avuç içi"]],x:["Nostalji sevenler","Piknik tutkunları","Esprili hediye"]},
  {id:"mezar",n:"Kuru kafa mezarlık",c:"figur",real:1,m:[I("mezar-2.jpg"),I("mezar-1.jpg")],s:"Mezarından çıkan hareketli iskelet.",d:"Mermer desenli mezarın içinden kolları hareket eden iskelet çıkıyor. Mezar taşındaki yazıyı istediğin gibi değiştirebiliriz; kara mizah sevenlere esprili bir masa objesi.",o:[["Yazı","Mezar taşına istediğin söz"],["Parçalar","Mezar ve eklemli iskelet"],["Renk","Mermer desenli beyaz"],["Kullanım","Masa, raf"]],x:["Kara mizah sevenler","Arkadaş şakası","Cadılar bayramı"]},
- {id:"kahve-fincanlari",n:"Dekoratif kahve fincanları",c:"figur",real:1,m:[I("kahve-sunum.jpg"),I("kahve-fincan.jpg")],s:"Bacaklarını sallandıran oturan fincanlar.",d:"İçi kahve dolu görünen, eklemli bacaklarıyla rafın kenarına oturan iki fincan figürü. Biri elinde minik bir fincan tutuyor.",o:[["Parçalar","İki fincan, eklemli bacaklar"],["Renk","Beyaz fincan, kahve rengi"],["Kullanım","Raf kenarı, kahve köşesi"],["Adet","Çift"]],x:["Kahve tutkunları","Kafe dekoru","Ev hediyesi"]},
  {id:"kahve-sunum",n:"Kahve sunum seti",c:"figur",real:1,m:[I("kahve-sunum.jpg")],s:"Tepsi, iki fincan figürü ve kahve çekirdeği.",d:"Tırtıklı kenarlı tepsinin içinde iki oturan fincan ve kahve çekirdeği figürü. Kafe tezgahı ya da evdeki kahve köşesi için hazır bir set.",o:[["Parçalar","Tepsi, iki fincan, kahve çekirdeği"],["Renk","Kahve ve beyaz"],["Kullanım","Kafe tezgahı, kahve köşesi"],["Adet","Takım"]],x:["Kafeler","Kahve tutkunları","Yeni ev hediyesi"]},
  {id:"kahve-fincan",n:"Sunumluk tekli kahve fincanı",c:"figur",real:1,m:[I("kahve-fincan.jpg")],s:"Rafın kenarına oturan tek fincan.",d:"Eklemli bacaklarıyla raf ya da masa kenarına oturan tek kahve fincanı. Sunum setinin tek parça hali; küçük ve tatlı bir hediye.",o:[["Parça","Fincan ve eklemli bacaklar"],["Renk","Beyaz fincan, kahve rengi"],["Kullanım","Raf kenarı, masa"],["Boyut","Avuç içi"]],x:["Kahve tutkunları","Ofis masası","Küçük hediye"]},
  {id:"kardan-adam",n:"Işıklı kardan adam",c:"yilbasi",real:1,m:[I("kardan-adam.jpg")],s:"Kamp ateşinde ısınan, ışıklı kardan adam.",d:"Bereli, atkılı kardan adam karlı zeminde kamp ateşinin başında ısınıyor. Ateşin içindeki ışık yanınca alevler parlıyor; kış ve yılbaşı için sıcak bir gece lambası.",o:[["Işık","Alev efektli ışık"],["Renk","Kar beyazı"],["Kullanım","Yılbaşı dekoru, gece lambası"],["Boyut","Masa üstü"]],x:["Yılbaşı hediyesi","Çocuk odası","Kış dekoru"]},
@@ -775,7 +781,7 @@ const GEN=[
 ];
 GEN.forEach(g=>P.push({id:g.id,n:g.n,c:g.c,gen:1,tz:'tasarla-'+g.id,s:g.s,d:g.d+' Tasarla sayfasında kendi yazınla önizleyebilirsin.',o:g.o,x:g.x}));
 /* fiyatlar (TL / adet). Işıklı isim lambası boyuta göre: LAMP_PR */
-const PRICES={"isim-lambasi": 1000, "el-yazisi-isimlik": 1000, "kar-kuresi": 300, "kozalak-ev": 300, "ev-lambasi": 300, "noel-baba-figuru": 50, "noel-cizmesi": 50, "noel-kutusu": 400, "noel-seti": 100, "gundem-figuru": 250, "lale-buketi": 800, "carpim-carki": 500, "ay-lambasi": 500, "kahve-figur": 75, "isim-anahtarlik": 50, "plaka-anahtarlik": 50, "logo-anahtarlik": 100, "kapi-isimligi": 150, "masa-isimligi": 250, "evcil-kunye": 50, "bavul-etiketi": 50, "bardak-altligi": 100, "isimli-susu": 50, "harf-lambasi": 200, "isimli-kalemlik": 300, "soba": 300, "anitkabir": 500, "termos": 250, "mezar": 400, "kahve-fincanlari": 350, "kahve-sunum": 450, "kahve-fincan": 100, "kardan-adam": 300, "balon": 250, "tutsuluk": 250};
+const PRICES={"isim-lambasi": 1000, "el-yazisi-isimlik": 1000, "kar-kuresi": 300, "kozalak-ev": 300, "ev-lambasi": 300, "noel-baba-figuru": 50, "noel-cizmesi": 50, "noel-kutusu": 400, "noel-seti": 100, "gundem-figuru": 250, "lale-buketi": 800, "carpim-carki": 500, "ay-lambasi": 500, "kahve-figur": 75, "isim-anahtarlik": 50, "plaka-anahtarlik": 50, "logo-anahtarlik": 100, "kapi-isimligi": 150, "masa-isimligi": 250, "evcil-kunye": 50, "bavul-etiketi": 50, "bardak-altligi": 100, "isimli-susu": 50, "harf-lambasi": 200, "isimli-kalemlik": 300, "soba": 300, "anitkabir": 500, "termos": 250, "mezar": 400, "kahve-sunum": 450, "kahve-fincan": 100, "kardan-adam": 300, "balon": 400, "tutsuluk": 250};
 const LAMP_PR={150:1000,200:1100,250:1200,300:1300};
 P.forEach(p=>{if(PRICES[p.id])p.pr=PRICES[p.id];if(p.id==='isim-lambasi'||p.id==='el-yazisi-isimlik')p.from=1});
 const PM=Object.fromEntries(P.map(p=>[p.id,p]));
@@ -1231,13 +1237,33 @@ async function loadOrders(){
   PO=data;$('pInfo').textContent=`Son güncelleme: ${new Date().toLocaleTimeString('tr-TR',{hour:'2-digit',minute:'2-digit'})}`;renderOrders();
 }
 async function loadAdmins(){const{data}=await sbc.from('kumluca_yoneticiler').select('email,eklendi').order('eklendi');$('admL').textContent=(data||[]).map(a=>a.email).join(', ')||'-'}
+const pageName=k=>k.startsWith('urun-')?(PM[k.slice(5)]?PM[k.slice(5)].n:k):(TITLES[k]||k);
+const dur=sec=>sec<60?`${sec} sn`:`${Math.floor(sec/60)} dk ${sec%60} sn`;
+async function loadStats(d){
+  const el=$('stC');el.innerHTML='<p class="note">Yükleniyor…</p>';
+  const{data:r,error}=await sbc.rpc('kumluca_istatistik',{gun:d});
+  if(error){el.innerHTML=`<p class="note">İstatistik alınamadı: ${esc(error.message)}</p>`;return}
+  const D=r.donem, lbl=d===1?'Son 24 saat':d===365?'Son 1 yıl':`Son ${d} gün`;
+  const box=(n,t,sub='')=>`<div class="stbox"><b>${typeof n==='number'?n.toLocaleString('tr-TR'):n}</b><span>${t}</span>${sub?`<small>${sub}</small>`:''}</div>`;
+  const bars=(list,key,name)=>{const mx=Math.max(1,...list.map(x=>x.n));return list.length?`<ul class="stbars">${list.map(x=>`<li><span>${esc(name(x[key]))}</span><i style="width:${Math.max(4,x.n/mx*100)}%"></i><b>${x.n}</b></li>`).join('')}</ul>`:'<p class="note">Henüz veri yok.</p>'};
+  const days=[];for(let i=13;i>=0;i--){const t=new Date(Date.now()-i*864e5);const k=t.toLocaleDateString('sv-SE',{timeZone:'Europe/Istanbul'});const f=r.gunluk.find(x=>x.g===k);days.push({k,z:f?f.z:0})}
+  const dm=Math.max(1,...days.map(x=>x.z));
+  el.innerHTML=`<div class="stgrid">${box(r.simdi,'Şu an sitede','son 5 dakika')}${box(r.bugun.ziyaretci,'Bugün ziyaretçi',`${r.bugun.oturum} giriş, ${r.bugun.sayfa} sayfa`)}${box(D.ziyaretci,lbl+' ziyaretçi',`${D.oturum} giriş`)}${box(D.sayfa,'Görüntülenen sayfa',lbl.toLowerCase())}${box(dur(+D.ort_sure),'Ortalama kalma süresi','bir girişte')}${box(r.toplam.ziyaretci,'Toplam ziyaretçi','sayaç açıldığından beri')}</div>
+  <div class="stdays" aria-label="Son 14 gün ziyaretçi">${days.map(x=>`<div title="${x.k}: ${x.z} ziyaretçi"><i style="height:${x.z/dm*100}%"></i><small>${x.k.slice(8)}</small></div>`).join('')}</div>
+  <div class="stcols"><div><h3>En çok bakılan sayfalar</h3>${bars(r.sayfalar,'s',pageName)}</div><div><h3>Nereden geldiler</h3>${bars(r.kaynaklar,'k',k=>({instagram:'Instagram',whatsapp:'WhatsApp',google:'Google',facebook:'Facebook',tiktok:'TikTok','doğrudan':'Doğrudan (link)'}[k]||k))}<h3 style="margin-top:18px">Cihaz</h3>${bars(r.cihazlar,'k',k=>({mobil:'Telefon',masaüstü:'Bilgisayar',tablet:'Tablet'}[k]||k))}</div></div>
+  <p class="note">Tek sayfa bakıp çıkan: ${D.tek_sayfa} giriş. Yöneticilerin girdiği cihazlar sayılmaz.</p>`;
+}
 async function showDash(email){
-  $('pOut').hidden=false;
+  $('pOut').hidden=false; TRK.admin();
   pnl().innerHTML=`<div class="pbar"><div class="chips" id="pChips"></div><label class="search"><span class="sr">Siparişlerde ara</span><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2.4"/><path d="m20 20-4-4" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg><input id="pQ" type="search" placeholder="Kod, isim, telefon…"></label><button class="btn btn-soft" type="button" id="pRef">Yenile</button><button class="btn btn-soft" type="button" id="pAdm">Yöneticiler</button></div>
+  <section class="stats" id="stB"><div class="sthead"><h2>Ziyaretçiler</h2><div class="chips" id="stD"><button class="chip" type="button" data-d="1">Bugün</button><button class="chip" type="button" data-d="7">7 gün</button><button class="chip on" type="button" data-d="30">30 gün</button><button class="chip" type="button" data-d="365">1 yıl</button></div></div><div id="stC"><p class="note">Yükleniyor…</p></div></section>
+  <h2 style="margin:28px 0 14px">Siparişler</h2>
   <p class="note" id="pInfo" style="margin:-8px 0 16px"></p><div class="ocs" id="olist"></div>
   <details id="admD" style="margin-top:34px;border:0"><summary>Yöneticiler ve yönetici ekleme</summary><div class="pcard" style="margin-bottom:20px"><p class="note">Şu an yönetici: <span id="admL">…</span></p><p class="note">Yeni yönetici önce bu sayfadan "Hesap oluştur" ile kaydolup e-postasını onaylamalı. Sonra e-postasını buraya yazıp ekle.</p><div><label class="lbl" for="admE">E-posta</label><input class="field" id="admE" type="email"></div><button class="btn btn-soft" type="button" id="admB">Yönetici ekle</button><p class="pmsg" id="admM"></p></div></details>
   <p class="note">Giriş yapan: ${esc(email)}</p>`;
   $('pChips').addEventListener('click',e=>{const b=e.target.closest('[data-f]');if(b){pFilter=b.dataset.f;renderOrders()}});
+  $('stD').addEventListener('click',e=>{const b=e.target.closest('[data-d]');if(!b)return;$('stD').querySelectorAll('.chip').forEach(x=>x.classList.toggle('on',x===b));loadStats(+b.dataset.d)});
+  loadStats(30);
   $('pQ').addEventListener('input',renderOrders);$('pRef').onclick=loadOrders;$('pAdm').onclick=()=>{$('admD').open=true;$('admD').scrollIntoView({behavior:'smooth',block:'start'})};
   $('admB').onclick=async()=>{const{data,error}=await sbc.rpc('kumluca_yonetici_ekle',{p_email:$('admE').value});$('admM').textContent=error?'Eklenemedi: '+error.message:data==='eklendi'?'Yönetici eklendi.':'Bu e-postayla kayıtlı hesap bulunamadı; önce hesap oluşturmalı.';loadAdmins()};
   $('olist').addEventListener('change',async e=>{const c=e.target.closest('.oc');if(!c||e.target.dataset.act!=='durum')return;const id=+c.dataset.id;const{error}=await sbc.from('kumluca_siparisler').update({durum:e.target.value,guncellendi:new Date().toISOString()}).eq('id',id);c.querySelector('[data-msg]').textContent=error?'Kaydedilemedi: '+error.message:'Durum kaydedildi.';if(!error){PO.find(o=>o.id===id).durum=e.target.value;renderOrders()}});
@@ -1269,6 +1295,20 @@ $('pOut').onclick=async()=>{await sbc.auth.signOut();clearInterval(pTimer);showL
 
 /* ---------- yönlendirici ---------- */
 const TITLES={...Object.fromEntries(PAGES),siparis:'Sipariş',panel:'Sipariş paneli','tasarla-isim-lambasi':'Işıklı isim lambası tasarla','tasarla-anahtarlik':'İsim anahtarlık tasarla','tasarla-ay-lambasi':'Fotoğraflı ay lambası tasarla','tasarla-plaka':'Plaka anahtarlık tasarla',...Object.fromEntries(GEN.map(g=>['tasarla-'+g.id,g.n+' tasarla']))};
+/* ---------- ziyaret sayacı (yöneticiler sayılmaz) ---------- */
+const TRK=(()=>{
+  const ls=(k,v)=>{try{if(v===undefined)return localStorage.getItem('3dk-'+k);localStorage.setItem('3dk-'+k,v)}catch(e){return null}};
+  const rid=()=>(crypto.randomUUID?crypto.randomUUID():Date.now().toString(36)+Math.random().toString(36).slice(2,14));
+  let z=ls('z');if(!z){z=rid();ls('z',z)}
+  let o;try{o=sessionStorage.getItem('3dk-o');if(!o){o=rid();sessionStorage.setItem('3dk-o',o)}}catch(e){o=rid()}
+  const ua=navigator.userAgent, rf=(document.referrer||'').toLowerCase();
+  const kaynak=/Instagram/i.test(ua)||rf.includes('instagram')?'instagram':/FBAN|FBAV/.test(ua)||rf.includes('facebook')?'facebook':/WhatsApp/i.test(ua)||rf.includes('whatsapp')||rf.includes('wa.me')?'whatsapp':rf.includes('google')?'google':rf.includes('tiktok')?'tiktok':rf&&!rf.includes(location.host)?(()=>{try{return new URL(rf).host.replace(/^www\./,'').slice(0,20)}catch(e){return 'diğer'}})():null;
+  const cihaz=/iPad|Tablet/i.test(ua)?'tablet':/Mobi|Android|iPhone/i.test(ua)?'mobil':'masaüstü';
+  const off=()=>ls('yon')==='1';
+  const send=sayfa=>{if(off())return;try{fetch(SB_URL+'/rest/v1/rpc/kumluca_ziyaret',{method:'POST',keepalive:true,headers:{'Content-Type':'application/json',apikey:SB_KEY,Authorization:'Bearer '+SB_KEY},body:JSON.stringify({p:{oturum:o,ziyaretci:z,sayfa,kaynak,cihaz}})}).catch(()=>{})}catch(e){}};
+  document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='hidden')send('')});
+  return {page:h=>{if(h!=='panel')send(h)}, admin:()=>ls('yon','1')};
+})();
 function route(){
   let h=(location.hash||'#anasayfa').slice(1);
   if(h==='kisiye-ozel')h='tasarla';
@@ -1287,6 +1327,7 @@ function route(){
   if(page==='tasarla-plaka')drawPlate();
   if(page.startsWith('tasarla-')&&EXG.includes(page.slice(8)))drawGen(page.slice(8));
   if(page==='panel')panelInit();
+  TRK.page(page==='urun'?h:page);
   document.title=page==='anasayfa'?'3D Kumluca':(page==='urun'?PM[h.slice(5)].n:TITLES[page])+' | 3D Kumluca';
   lbClose();
   const na=document.querySelector('#nav a.act'), nv=$('nav'); if(na&&nv.scrollWidth>nv.clientWidth) nv.scrollTo({left:na.offsetLeft-nv.clientWidth/2+na.offsetWidth/2,behavior:'smooth'});
