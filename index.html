@@ -585,12 +585,16 @@ select.field{appearance:none;background-image:url("data:image/svg+xml,%3Csvg xml
     </div>
     <div><label class="lbl" for="oDet">Detaylar</label><textarea class="field" id="oDet" placeholder="Örn. Üzerinde 'Elif' yazsın, kalp şeklinde olsun. Fotoğrafı mesajla göndereceğim."></textarea></div>
     <div><label class="lbl" for="oDate">Ne zamana lazım? <span>(isteğe bağlı)</span></label><input class="field" id="oDate" type="text" placeholder="Örn. yılbaşından önce"></div>
-    <div><label class="lbl" for="oName">Adın</label><input class="field" id="oName" type="text" autocomplete="name" placeholder="Adın soyadın"></div>
+    <div class="two">
+      <div><label class="lbl" for="oName">Adın</label><input class="field" id="oName" type="text" autocomplete="name" placeholder="Adın soyadın"></div>
+      <div><label class="lbl" for="oTel">Telefonun</label><input class="field" id="oTel" type="tel" autocomplete="tel" inputmode="tel" placeholder="05xx xxx xx xx"></div>
+    </div>
   </form>
   <aside class="chat" aria-label="Gönderilecek mesajın önizlemesi">
     <div class="hd"><img src="img/logo.png" alt=""><div><b>3D Kumluca</b><small>WhatsApp mesajın</small></div></div>
     <div class="bub" id="prev"></div>
     <a class="btn btn-wa send" id="send" href="#" rel="noopener"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M17.47 14.38c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.65.07-.3-.15-1.26-.46-2.4-1.48-.89-.79-1.49-1.77-1.66-2.07-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.03-.52-.07-.15-.67-1.62-.92-2.22-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.48s1.07 2.88 1.21 3.08c.15.2 2.1 3.2 5.08 4.49.71.31 1.26.49 1.7.63.71.23 1.36.2 1.87.12.57-.09 1.76-.72 2.01-1.41.25-.7.25-1.29.17-1.41-.07-.13-.27-.2-.57-.35ZM12.05 21.5h-.01a9.4 9.4 0 0 1-4.8-1.32l-.34-.2-3.56.93.95-3.47-.22-.36a9.4 9.4 0 0 1-1.44-5.02c0-5.2 4.23-9.43 9.44-9.43a9.37 9.37 0 0 1 9.43 9.44c0 5.2-4.24 9.43-9.45 9.43Zm8.03-17.46A11.27 11.27 0 0 0 12.05.7C5.8.7.7 5.8.7 12.06c0 2 .52 3.95 1.52 5.67L.6 23.4l5.8-1.52a11.33 11.33 0 0 0 5.65 1.44h.01c6.26 0 11.35-5.09 11.36-11.35 0-3.03-1.18-5.89-3.33-8.03Z"/></svg>WhatsApp'tan gönder</a>
+    <p class="note" id="sendNote" style="text-align:center;margin:12px 0 0">Gönderdiğinde siparişin kaydedilir ve bir sipariş numarası alırsın.</p>
     <button class="btn btn-soft reset" id="reset" type="button">Formu temizle</button>
   </aside>
 </div></div>
@@ -650,6 +654,32 @@ details p{margin:0 0 20px;color:var(--soft);max-width:62ch}
 </div></div>
 </section>
 
+<!-- ============ YÖNETİCİ PANELİ ============ -->
+<section data-page="panel">
+<style>
+.pbar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:22px}
+.pbar .search{margin-left:auto}
+.ocs{display:grid;gap:14px}
+.oc{border:1px solid var(--line);border-radius:20px;padding:18px;background:var(--bg)}
+.oc header{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center;margin-bottom:12px}
+.oc header b{font:600 18px Sora,sans-serif}.oc header time{color:var(--soft);font-size:14px}
+.oc header select{margin-left:auto;width:auto;min-height:44px}
+.og{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:10px;margin-bottom:12px}
+.og div{padding:10px 12px;border-radius:12px;background:var(--card)}.og small{display:block;color:var(--soft);font-size:12.5px}
+.det{white-space:pre-wrap;font:15px/1.5 Manrope,sans-serif;margin:0 0 12px;padding:12px;border-radius:12px;background:var(--card)}
+.oc textarea{min-height:64px}
+.oacts{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}.oacts .btn{min-height:44px;padding:0 16px;font-size:14.5px}
+.st-yeni{color:#b0621a}.pmsg{margin:10px 0 0;font-size:14px;color:var(--soft)}
+.pcard{max-width:440px;display:grid;gap:14px}
+.badge-st{padding:4px 10px;border-radius:999px;font-size:12.5px;font-weight:700;background:var(--card)}
+</style>
+<div class="ph-hero band"><div class="wrap" style="display:flex;flex-wrap:wrap;gap:16px;align-items:end;justify-content:space-between">
+  <div><div class="crumb"><a href="#anasayfa">Ana sayfa</a>/<span>Sipariş paneli</span></div><h1>Sipariş paneli</h1></div>
+  <button class="btn btn-soft" type="button" id="pOut" hidden>Çıkış yap</button>
+</div></div>
+<div class="band"><div class="wrap" id="pnl"><p class="note">Yükleniyor…</p></div></div>
+</section>
+
 </main>
 
 <style>
@@ -667,7 +697,7 @@ details p{margin:0 0 20px;color:var(--soft);max-width:62ch}
   <div class="wrap">
     <div><h2>Aklındakini anlat, biz basalım.</h2><div class="cta"><a class="btn btn-or" href="#tasarla">Kendin tasarla</a><a class="btn btn-ghost" href="#siparis">Sipariş ver</a></div></div>
     <div><h3>Sayfalar</h3><ul id="fnav"></ul></div>
-    <div><h3>Bize ulaş</h3><ul><li><a class="js-wa" href="#iletisim" data-msg="Merhaba 3D Kumluca, bir ürün hakkında bilgi almak istiyorum." rel="noopener">WhatsApp</a></li><li><a href="https://www.instagram.com/3dkumluca/" rel="noopener">Instagram</a></li><li><a href="#iletisim">Kumluca, Antalya</a></li></ul></div>
+    <div><h3>Bize ulaş</h3><ul><li><a class="js-wa" href="#iletisim" data-msg="Merhaba 3D Kumluca, bir ürün hakkında bilgi almak istiyorum." rel="noopener">WhatsApp</a></li><li><a href="https://www.instagram.com/3dkumluca/" rel="noopener">Instagram</a></li><li><a href="#iletisim">Kumluca, Antalya</a></li><li><a href="#panel">Yönetici paneli</a></li></ul></div>
   </div>
   <div class="copy"><span>© 2026 3D Kumluca</span><span>Kişiye özel 3D baskı ürünleri</span></div>
 </footer>
@@ -832,7 +862,7 @@ const syncPow=()=>{$('lampPow').setAttribute('aria-pressed',L.on);$('lampPow').t
 $('lampPow').onclick=()=>{L.on=!L.on;syncPow();drawLamp()};
 $('lampScene').onclick=()=>{L.night=!L.night;$('lampScene').textContent=L.night?'Gündüz görünümü':'Gece görünümü';drawLamp()};
 $('lName').addEventListener('input',drawLamp);
-$('lOrder').addEventListener('click',()=>{pre={t:'Işıklı isim lambası',q:$('lQty').value,col:`harf ${lc(COLS[L.t][0])}, çerçeve ${lc(COLS[L.fr][0])}`,d:`Yazı: ${$('lName').value.trim()||'-'}\nYazı stili: ${lc(FONTS[L.f][0])}\nIşık rengi: ${lc(LIGHTS[L.li][0])}`}});
+$('lOrder').addEventListener('click',()=>{pre={t:'Işıklı isim lambası',q:$('lQty').value,col:`harf ${lc(COLS[L.t][0])}, çerçeve ${lc(COLS[L.fr][0])}`,d:`Yazı: ${$('lName').value.trim()||'-'}\nYazı stili: ${lc(FONTS[L.f][0])}\nIşık rengi: ${lc(LIGHTS[L.li][0])}`,tz:{tip:'isim-lambasi',yazi:$('lName').value.trim()||'İsim',font:L.f,harf:L.t,cerceve:L.fr,isik:L.li,genislik:l3w}}});
 if(document.fonts)document.fonts.ready.then(drawLamp);
 
 /* ---------- 3MF indirme ---------- */
@@ -881,7 +911,7 @@ $('hubKey').innerHTML=`<svg viewBox="30 10 340 270" preserveAspectRatio="xMidYMi
 pick($('kCol'),b=>{K.col=+b.dataset.i;drawKey()});
 pick($('kShape'),b=>{K.sh=b.dataset.k;drawKey()});pick($('kIcon'),b=>{K.ic=b.dataset.k;drawKey()});
 $('kName').addEventListener('input',drawKey);
-$('kOrder').addEventListener('click',()=>{pre={t:'İsim anahtarlık',q:$('kQty').value,col:KC[K.col][0],d:`Yazı: ${$('kName').value.trim()||'-'}\nŞekil: ${lc(SH.find(s=>s[0]===K.sh)[1])}\nSüs: ${lc(IC.find(s=>s[0]===K.ic)[1])}`}});
+$('kOrder').addEventListener('click',()=>{pre={t:'İsim anahtarlık',q:$('kQty').value,col:KC[K.col][0],d:`Yazı: ${$('kName').value.trim()||'-'}\nŞekil: ${lc(SH.find(s=>s[0]===K.sh)[1])}\nSüs: ${lc(IC.find(s=>s[0]===K.ic)[1])}`,tz:{tip:'isim-anahtarlik',yazi:$('kName').value.trim(),renk:K.col,sekil:K.sh,sus:K.ic}}});
 drawKey();
 
 /* ---------- plaka tasarlayıcı ---------- */
@@ -910,7 +940,7 @@ pick($('pBg'),b=>{PL.bg=+b.dataset.i;drawPlate()});pick($('pStrip'),b=>{PL.st=b.
 $('pSide').onclick=()=>{PL.back=!PL.back;$('pSide').setAttribute('aria-pressed',PL.back);$('pSide').textContent=PL.back?'Ön yüzü göster':'Arka yüzü göster';drawPlate()};
 $('pTxt').addEventListener('input',()=>{if(PL.back){PL.back=false;$('pSide').setAttribute('aria-pressed',false);$('pSide').textContent='Arka yüzü göster'}drawPlate()});
 $('pBack').addEventListener('input',()=>{if(!PL.back){PL.back=true;$('pSide').setAttribute('aria-pressed',true);$('pSide').textContent='Ön yüzü göster'}drawPlate()});
-$('pOrder').addEventListener('click',()=>{const b=$('pBack').value.trim();pre={t:'Plaka anahtarlık',q:$('pQty').value,col:lc(PBG[PL.bg][0])+' zemin',d:`Plaka: ${plateTxt()}\nŞerit: ${PST.find(x=>x[1]===PL.st)[0]}${b?`\nArka yüz: ${b}`:''}`}});
+$('pOrder').addEventListener('click',()=>{const b=$('pBack').value.trim();pre={t:'Plaka anahtarlık',q:$('pQty').value,col:lc(PBG[PL.bg][0])+' zemin',d:`Plaka: ${plateTxt()}\nŞerit: ${PST.find(x=>x[1]===PL.st)[0]}${b?`\nArka yüz: ${b}`:''}`,tz:{tip:'plaka-anahtarlik',plaka:plateTxt(),zemin:PL.bg,serit:PL.st,arka:b}}});
 drawPlate();
 
 /* ---------- ay lambası tasarlayıcı ---------- */
@@ -949,7 +979,7 @@ const dz=$('mDrop');['dragenter','dragover'].forEach(t=>dz.addEventListener(t,e=
 ['mZoom','mX','mY'].forEach(id=>$(id).addEventListener('input',drawMoon));
 pick($('mLight'),b=>{M.li=+b.dataset.i;drawMoon()});
 $('mPow').onclick=()=>{M.on=!M.on;$('mPow').setAttribute('aria-pressed',M.on);$('mPow').textContent=M.on?'Işık açık':'Işık kapalı';drawMoon()};
-$('mOrder').addEventListener('click',()=>{pre={t:'Fotoğraflı ay lambası',q:1,col:'',d:`Işık rengi: ${lc(MLIGHT[M.li][0])}\nFotoğrafı bu mesajın ardından göndereceğim.`}});
+$('mOrder').addEventListener('click',()=>{pre={t:'Fotoğraflı ay lambası',q:1,col:'',d:`Işık rengi: ${lc(MLIGHT[M.li][0])}\nFotoğrafı bu mesajın ardından göndereceğim.`,tz:{tip:'ay-lambasi',isik:M.li}}});
 drawMoon();
 
 /* ---------- genel tasarım motoru ---------- */
@@ -1019,7 +1049,7 @@ document.querySelectorAll('[data-gen]').forEach(w=>{
     const grp=b.parentElement.dataset.grp;
     if(grp){b.parentElement.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));S[grp]=grp==='shape'?b.dataset.val:+b.dataset.val;const nm=w.querySelector(`[data-name="${grp}"]`);if(nm)nm.textContent=(grp==='light'?LIGHTS:COLS)[S[grp]][0];if(grp==='light'&&!S.on){S.on=true;const p=w.querySelector('[data-act=pow]');p.setAttribute('aria-pressed',true);p.textContent='Işık açık'}drawGen(id)}
     if(b.dataset.act==='pow'){S.on=!S.on;b.setAttribute('aria-pressed',S.on);b.textContent=S.on?'Işık açık':'Işık kapalı';drawGen(id)}
-    if(b.dataset.act==='order'){const lines=g.f.map(([k,l])=>S.v[k]&&S.v[k].trim()?`${l}: ${S.v[k].trim()}`:'').filter(Boolean);lines.push(`Şekil: ${lc(g.sh.find(x=>x[0]===S.shape)[1])}`,`Yazı stili: ${lc(FONTS[S.font][0])}`);if(g.glow)lines.push(`Işık rengi: ${lc(LIGHTS[S.light][0])}`);pre={t:g.n,q:$(`g-${id}-q`).value,col:`${g.glow?'çerçeve':'gövde'} ${lc(COLS[S.body][0])}, yazı ${lc(COLS[S.text][0])}`,d:lines.join('\n')}}
+    if(b.dataset.act==='order'){const lines=g.f.map(([k,l])=>S.v[k]&&S.v[k].trim()?`${l}: ${S.v[k].trim()}`:'').filter(Boolean);lines.push(`Şekil: ${lc(g.sh.find(x=>x[0]===S.shape)[1])}`,`Yazı stili: ${lc(FONTS[S.font][0])}`);if(g.glow)lines.push(`Işık rengi: ${lc(LIGHTS[S.light][0])}`);pre={t:g.n,q:$(`g-${id}-q`).value,col:`${g.glow?'çerçeve':'gövde'} ${lc(COLS[S.body][0])}, yazı ${lc(COLS[S.text][0])}`,d:lines.join('\n'),tz:{tip:id,...S.v,sekil:S.shape,font:S.font,govde:S.body,yazi_rengi:S.text,...(g.glow?{isik:S.light}:{})}}}
   });
   drawGen(id);
 });
@@ -1058,7 +1088,8 @@ $('faq').innerHTML=FAQ.map(([g,qs])=>`<h3 class="g">${g}</h3>`+qs.map(([q,a])=>`
 /* ---------- sipariş ---------- */
 let pre=null;
 $('oType').innerHTML=[...P.map(p=>p.n),"Toplu sipariş","Başka bir şey"].map(n=>`<option>${esc(n)}</option>`).join('');
-const F=['oType','oQty','oCol','oDet','oDate','oName'];
+const F=['oType','oQty','oCol','oDet','oDate','oName','oTel'];
+let curTz=null, curTzFor=null;
 const store={get(k){try{return localStorage.getItem('3dk-'+k)}catch(e){return null}},set(k,v){try{localStorage.setItem('3dk-'+k,v)}catch(e){}}};
 F.forEach(k=>{const v=store.get(k);if(v!==null)$(k).value=v});
 if(!$('oType').value)$('oType').selectedIndex=0;
@@ -1076,13 +1107,36 @@ const saveAll=()=>F.forEach(k=>store.set(k,$(k).value));
 $('f').addEventListener('input',()=>{saveAll();renderMsg()});
 $('f').addEventListener('change',()=>{saveAll();renderMsg()});
 $('f').addEventListener('submit',e=>e.preventDefault());
-$('reset').addEventListener('click',()=>{$('f').reset();$('oQty').value=1;saveAll();renderMsg()});
+$('reset').addEventListener('click',()=>{$('f').reset();$('oQty').value=1;curTz=null;curTzFor=null;try{sessionStorage.removeItem('3dk-tz')}catch(e){}saveAll();renderMsg()});
+/* ---------- Supabase: sipariş kaydı ---------- */
+const SB_URL='https://oajewkkrhwoosjbrfgkj.supabase.co', SB_KEY='sb_publishable_5WaD5KmquuhaiEFrb0MSag_4iJKNRHW';
+async function saveOrder(){
+  const t=$('oType').value, body={p:{urun:t,adet:Math.max(1,parseInt($('oQty').value)||1),musteri_adi:$('oName').value,telefon:$('oTel').value,renk:$('oCol').value,detay:$('oDet').value,ne_zaman:$('oDate').value,tasarim:curTz&&curTzFor===t?curTz:null}};
+  const ctl=new AbortController(), tm=setTimeout(()=>ctl.abort(),5000);
+  try{
+    const r=await fetch(SB_URL+'/rest/v1/rpc/kumluca_siparis_ver',{method:'POST',headers:{'Content-Type':'application/json',apikey:SB_KEY,Authorization:'Bearer '+SB_KEY},body:JSON.stringify(body),signal:ctl.signal});
+    if(!r.ok)throw new Error(r.status);
+    return await r.json();
+  }finally{clearTimeout(tm)}
+}
+let sending=false;
+$('send').addEventListener('click',async e=>{
+  e.preventDefault(); if(sending)return; sending=true;
+  const b=$('send'), old=b.innerHTML; b.textContent='Sipariş kaydediliyor…';
+  let kod=null; try{kod=await saveOrder()}catch(err){}
+  const m=msg()+(kod?`\n\nSipariş no: ${kod}`:'');
+  $('sendNote').textContent=kod?`Siparişin kaydedildi: ${kod}. WhatsApp açılıyor…`:'WhatsApp açılıyor…';
+  b.innerHTML=old; sending=false;
+  location.href=waUrl(m);
+});
 function applyPre(){
   if(!pre)return;
   if(pre.t&&[...$('oType').options].some(o=>o.value===pre.t))$('oType').value=pre.t;
   if(pre.q)$('oQty').value=pre.q; if('col' in pre)$('oCol').value=pre.col; if('d' in pre)$('oDet').value=pre.d;
+  curTz=pre.tz||null; curTzFor=pre.tz?pre.t:null; try{curTz?sessionStorage.setItem('3dk-tz',JSON.stringify([curTzFor,curTz])):sessionStorage.removeItem('3dk-tz')}catch(e){}
   pre=null; saveAll(); renderMsg();
 }
+try{const z=JSON.parse(sessionStorage.getItem('3dk-tz')||'null');if(z){curTzFor=z[0];curTz=z[1]}}catch(e){}
 renderMsg();
 
 /* ---------- WhatsApp bağlantıları ---------- */
@@ -1100,11 +1154,85 @@ document.addEventListener('click',e=>{
   $('drawer').classList.remove('open');burger.setAttribute('aria-expanded','false');
 });
 
+/* ---------- yönetici paneli ---------- */
+const DURUM=[["yeni","Yeni"],["onaylandi","Onaylandı"],["baskida","Baskıda"],["hazir","Hazır"],["teslim","Teslim edildi"],["iptal","İptal"]];
+let sbc=null, PO=[], pFilter='all', pTimer=null, pReady=false;
+async function sbClient(){if(sbc)return sbc;await loadJs('lib/supabase.js');sbc=supabase.createClient(SB_URL,SB_KEY,{auth:{persistSession:true,detectSessionInUrl:true}});sbc.auth.onAuthStateChange(ev=>{if(ev==='PASSWORD_RECOVERY')showReset()});return sbc}
+const pnl=()=>$('pnl');
+const back=()=>location.origin+location.pathname+'#panel';
+function showLogin(msgTxt){
+  $('pOut').hidden=true;
+  pnl().innerHTML=`<form class="pcard" id="lgF" novalidate><h2>Yönetici girişi</h2><div><label class="lbl" for="lgE">E-posta</label><input class="field" id="lgE" type="email" autocomplete="username"></div><div><label class="lbl" for="lgP">Şifre</label><input class="field" id="lgP" type="password" autocomplete="current-password"></div><button class="btn btn-or" type="submit">Giriş yap</button><div class="oacts"><button class="btn btn-soft" type="button" id="lgU">Hesap oluştur</button><button class="btn btn-soft" type="button" id="lgR">Şifremi unuttum</button></div><p class="pmsg" id="lgM">${esc(msgTxt||'Panel yalnızca yönetici hesaplarına açıktır.')}</p></form>`;
+  const m=t=>$('lgM').textContent=t, cred=()=>({email:$('lgE').value.trim(),password:$('lgP').value});
+  $('lgF').addEventListener('submit',async e=>{e.preventDefault();m('Giriş yapılıyor…');const{error}=await sbc.auth.signInWithPassword(cred());if(error)m('Giriş yapılamadı: e-posta ya da şifre hatalı.');else panelInit()});
+  $('lgU').onclick=async()=>{const c=cred();if(!c.email||c.password.length<6)return m('E-posta ve en az 6 karakterli bir şifre yaz.');const{error}=await sbc.auth.signUp({...c,options:{emailRedirectTo:back()}});m(error?'Hesap oluşturulamadı: '+error.message:'Hesap oluşturuldu. E-postana gelen bağlantıyla onayla; yönetici yetkisini mevcut yönetici panelden verir.')};
+  $('lgR').onclick=async()=>{const em=$('lgE').value.trim();if(!em)return m('Önce e-posta adresini yaz.');const{error}=await sbc.auth.resetPasswordForEmail(em,{redirectTo:back()});m(error?'Gönderilemedi: '+error.message:'Şifre sıfırlama bağlantısı e-postana gönderildi.')};
+}
+function showReset(){
+  pnl().innerHTML=`<form class="pcard" id="rsF"><h2>Yeni şifre belirle</h2><div><label class="lbl" for="rsP">Yeni şifre</label><input class="field" id="rsP" type="password" autocomplete="new-password"></div><button class="btn btn-or" type="submit">Şifreyi kaydet</button><p class="pmsg" id="rsM"></p></form>`;
+  $('rsF').addEventListener('submit',async e=>{e.preventDefault();const{error}=await sbc.auth.updateUser({password:$('rsP').value});$('rsM').textContent=error?'Kaydedilemedi: '+error.message:'Şifren güncellendi.';if(!error)setTimeout(panelInit,800)});
+}
+const waNum=t=>{let d=String(t||'').replace(/\D/g,'');if(d.startsWith('0'))d='90'+d.slice(1);else if(d.length===10&&d[0]==='5')d='90'+d;return d.length>=11?d:''};
+const fmtT=s=>new Date(s).toLocaleString('tr-TR',{day:'2-digit',month:'short',hour:'2-digit',minute:'2-digit'});
+function oCard(o){
+  const tz=o.tasarim||{}, tel=waNum(o.telefon);
+  const cell=(k,v)=>v?`<div><small>${k}</small>${esc(v)}</div>`:'';
+  return `<article class="oc" data-id="${o.id}"><header><b>${esc(o.kod)}</b><time>${esc(fmtT(o.created_at))}</time>${o.durum==='yeni'?'<span class="badge-st st-yeni">Yeni</span>':''}<select class="field" data-act="durum" aria-label="Durum">${DURUM.map(([k,t])=>`<option value="${k}"${k===o.durum?' selected':''}>${t}</option>`).join('')}</select></header>
+  <div class="og">${cell('Ürün',`${o.urun} × ${o.adet}`)}${cell('Müşteri',o.musteri_adi)}${cell('Telefon',o.telefon)}${cell('Renk',o.renk)}${cell('Ne zaman',o.ne_zaman)}</div>
+  ${o.detay?`<pre class="det">${esc(o.detay)}</pre>`:''}
+  <label class="lbl" for="nt${o.id}">Not</label><textarea class="field" id="nt${o.id}" data-act="notu" placeholder="Fiyat, kargo, ödeme notu…">${esc(o.yonetici_notu||'')}</textarea>
+  <div class="oacts"><button class="btn btn-soft" type="button" data-act="kaydet">Notu kaydet</button>${tz.tip==='isim-lambasi'?'<button class="btn btn-or" type="button" data-act="3mf">3MF indir</button>':''}${tel?`<a class="btn btn-wa" href="https://wa.me/${tel}?text=${encodeURIComponent(`Merhaba${o.musteri_adi?' '+o.musteri_adi:''}, 3D Kumluca'dan yazıyoruz. ${o.kod} numaralı siparişiniz hakkında:`)}" rel="noopener">${WAG}Müşteriye yaz</a>`:''}<button class="btn btn-soft" type="button" data-act="sil">Sil</button></div><p class="pmsg" data-msg></p></article>`;
+}
+function renderOrders(){
+  const q=($('pQ')?.value||'').trim().toLocaleLowerCase('tr');
+  const L=PO.filter(o=>(pFilter==='all'||o.durum===pFilter)&&(!q||[o.kod,o.urun,o.musteri_adi,o.telefon,o.detay,o.renk].join(' ').toLocaleLowerCase('tr').includes(q)));
+  $('pChips').innerHTML=[["all","Tümü"],...DURUM].map(([k,t])=>`<button class="chip${k===pFilter?' on':''}" type="button" data-f="${k}">${t} (${k==='all'?PO.length:PO.filter(o=>o.durum===k).length})</button>`).join('');
+  $('olist').innerHTML=L.length?L.map(oCard).join(''):`<div class="empty"><h3>Sipariş yok</h3><p class="note">Müşteriler sitede sipariş gönderdikçe burada görünecek.</p></div>`;
+}
+async function loadOrders(){
+  const{data,error}=await sbc.from('kumluca_siparisler').select('*').order('created_at',{ascending:false}).limit(500);
+  if(error){$('pInfo').textContent='Siparişler alınamadı: '+error.message;return}
+  PO=data;$('pInfo').textContent=`Son güncelleme: ${new Date().toLocaleTimeString('tr-TR',{hour:'2-digit',minute:'2-digit'})}`;renderOrders();
+}
+async function loadAdmins(){const{data}=await sbc.from('kumluca_yoneticiler').select('email,eklendi').order('eklendi');$('admL').textContent=(data||[]).map(a=>a.email).join(', ')||'-'}
+async function showDash(email){
+  $('pOut').hidden=false;
+  pnl().innerHTML=`<div class="pbar"><div class="chips" id="pChips"></div><label class="search"><span class="sr">Siparişlerde ara</span><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2.4"/><path d="m20 20-4-4" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg><input id="pQ" type="search" placeholder="Kod, isim, telefon…"></label><button class="btn btn-soft" type="button" id="pRef">Yenile</button></div>
+  <p class="note" id="pInfo" style="margin:-8px 0 16px"></p><div class="ocs" id="olist"></div>
+  <details style="margin-top:34px;border:0"><summary>Yöneticiler</summary><div class="pcard" style="margin-bottom:20px"><p class="note">Şu an yönetici: <span id="admL">…</span></p><p class="note">Yeni yönetici önce bu sayfadan "Hesap oluştur" ile kaydolup e-postasını onaylamalı. Sonra e-postasını buraya yazıp ekle.</p><div><label class="lbl" for="admE">E-posta</label><input class="field" id="admE" type="email"></div><button class="btn btn-soft" type="button" id="admB">Yönetici ekle</button><p class="pmsg" id="admM"></p></div></details>
+  <p class="note">Giriş yapan: ${esc(email)}</p>`;
+  $('pChips').addEventListener('click',e=>{const b=e.target.closest('[data-f]');if(b){pFilter=b.dataset.f;renderOrders()}});
+  $('pQ').addEventListener('input',renderOrders);$('pRef').onclick=loadOrders;
+  $('admB').onclick=async()=>{const{data,error}=await sbc.rpc('kumluca_yonetici_ekle',{p_email:$('admE').value});$('admM').textContent=error?'Eklenemedi: '+error.message:data==='eklendi'?'Yönetici eklendi.':'Bu e-postayla kayıtlı hesap bulunamadı; önce hesap oluşturmalı.';loadAdmins()};
+  $('olist').addEventListener('change',async e=>{const c=e.target.closest('.oc');if(!c||e.target.dataset.act!=='durum')return;const id=+c.dataset.id;const{error}=await sbc.from('kumluca_siparisler').update({durum:e.target.value,guncellendi:new Date().toISOString()}).eq('id',id);c.querySelector('[data-msg]').textContent=error?'Kaydedilemedi: '+error.message:'Durum kaydedildi.';if(!error){PO.find(o=>o.id===id).durum=e.target.value;renderOrders()}});
+  $('olist').addEventListener('click',async e=>{
+    const b=e.target.closest('button[data-act]');if(!b)return;const c=b.closest('.oc'),id=+c.dataset.id,o=PO.find(x=>x.id===id),m=c.querySelector('[data-msg]');
+    if(b.dataset.act==='kaydet'){const v=c.querySelector('[data-act=notu]').value;const{error}=await sbc.from('kumluca_siparisler').update({yonetici_notu:v,guncellendi:new Date().toISOString()}).eq('id',id);m.textContent=error?'Kaydedilemedi: '+error.message:'Not kaydedildi.';if(!error)o.yonetici_notu=v}
+    if(b.dataset.act==='sil'){if(b.dataset.ok!=='1'){b.dataset.ok='1';b.textContent='Silmek için tekrar bas';setTimeout(()=>{b.dataset.ok='';b.textContent='Sil'},4000);return}const{error}=await sbc.from('kumluca_siparisler').delete().eq('id',id);if(error)m.textContent='Silinemedi: '+error.message;else{PO=PO.filter(x=>x.id!==id);renderOrders()}}
+    if(b.dataset.act==='3mf'){const tz=o.tasarim;b.disabled=true;m.textContent='3MF hazırlanıyor…';try{for(const f of ['lib/opentype.min.js','lib/clipper.js','lib/lamp3mf.js'])await loadJs(f);const r=await Lamp3MF.build({text:tz.yazi||'İsim',font:+tz.font||0,width:+tz.genislik||200,title:`${o.kod} ${tz.yazi} isim lambasi`,colors:{frame:(COLS[tz.cerceve]||COLS[9])[1],light:(LIGHTS[tz.isik]||LIGHTS[0])[1],text:(COLS[tz.harf]||COLS[1])[1]}});const fn=`${o.kod}-${tr2a(tz.yazi||'isim')}-${(+tz.genislik||200)/10}cm.3mf`,u=URL.createObjectURL(r.blob),a=document.createElement('a');a.href=u;a.download=fn;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),4000);m.textContent=`İndirildi: ${fn}`}catch(err){m.textContent='3MF oluşturulamadı: '+err.message}b.disabled=false}
+  });
+  await Promise.all([loadOrders(),loadAdmins()]);
+  clearInterval(pTimer);pTimer=setInterval(()=>{if(document.querySelector('[data-page=panel].on')&&!document.hidden)loadOrders()},60000);
+}
+async function panelInit(){
+  try{
+    await sbClient();
+    if(/type=recovery/.test(location.href))return showReset();
+    const{data:{session}}=await sbc.auth.getSession();
+    if(!session)return showLogin();
+    const{data:ok,error}=await sbc.rpc('kumluca_yonetici_mi');
+    if(error||!ok){$('pOut').hidden=false;pnl().innerHTML=`<div class="pcard"><h2>Yetki bekleniyor</h2><p class="note">${esc(session.user.email)} hesabıyla giriş yaptın, ama bu hesap henüz yönetici değil. Mevcut bir yönetici panelden seni ekleyebilir.</p></div>`;return}
+    showDash(session.user.email);
+  }catch(err){pnl().innerHTML=`<p class="note">Panel yüklenemedi: ${esc(err.message)}. Panel 3dkumluca.github.io adresinde çalışır.</p>`}
+}
+$('pOut').onclick=async()=>{await sbc.auth.signOut();clearInterval(pTimer);showLogin('Çıkış yapıldı.')};
+
 /* ---------- yönlendirici ---------- */
-const TITLES={...Object.fromEntries(PAGES),siparis:'Sipariş','tasarla-isim-lambasi':'Işıklı isim lambası tasarla','tasarla-anahtarlik':'İsim anahtarlık tasarla','tasarla-ay-lambasi':'Fotoğraflı ay lambası tasarla','tasarla-plaka':'Plaka anahtarlık tasarla',...Object.fromEntries(GEN.map(g=>['tasarla-'+g.id,g.n+' tasarla']))};
+const TITLES={...Object.fromEntries(PAGES),siparis:'Sipariş',panel:'Sipariş paneli','tasarla-isim-lambasi':'Işıklı isim lambası tasarla','tasarla-anahtarlik':'İsim anahtarlık tasarla','tasarla-ay-lambasi':'Fotoğraflı ay lambası tasarla','tasarla-plaka':'Plaka anahtarlık tasarla',...Object.fromEntries(GEN.map(g=>['tasarla-'+g.id,g.n+' tasarla']))};
 function route(){
   let h=(location.hash||'#anasayfa').slice(1);
   if(h==='kisiye-ozel')h='tasarla';
+  if(/access_token|type=recovery|error_description/.test(h))h='panel';
   let page=h;
   if(h.startsWith('urun-'))page=renderProduct(h.slice(5))?'urun':'urunler';
   if(!document.querySelector(`[data-page="${page}"]`))page=h='anasayfa';
@@ -1115,6 +1243,7 @@ function route(){
   if(page==='galeri')renderGal();
   if(page==='siparis')applyPre();
   if(page==='tasarla-isim-lambasi')requestAnimationFrame(drawLamp);
+  if(page==='panel')panelInit();
   document.title=page==='anasayfa'?'3D Kumluca':(page==='urun'?PM[h.slice(5)].n:TITLES[page])+' | 3D Kumluca';
   lbClose();
   const na=document.querySelector('#nav a.act'), nv=$('nav'); if(na&&nv.scrollWidth>nv.clientWidth) nv.scrollTo({left:na.offsetLeft-nv.clientWidth/2+na.offsetWidth/2,behavior:'smooth'});
