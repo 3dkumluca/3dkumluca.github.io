@@ -911,7 +911,9 @@ const tr2a=t=>t.replace(/[çÇ]/g,'c').replace(/[ğĞ]/g,'g').replace(/[ıİ]/g,
 /* ---------- anahtarlık tasarlayıcı ---------- */
 /* önizleme, 3MF dosyasıyla aynı geometriden çizilir */
 let exLibs=null;
-const exLoad=()=>exLibs||(exLibs=(async()=>{for(const f of ['lib/opentype.min.js','lib/clipper.js','lib/qrcode.js','lib/lamp3mf.js','lib/urun3mf.js'])await loadJs(f)})().catch(e=>{exLibs=null;throw e}));
+const exLoad=()=>exLibs||(exLibs=(async()=>{for(const f of ['lib/opentype.min.js','lib/clipper.js','lib/qrcode.js','lib/lamp3mf.js','lib/urun3mf.js'])await loadJs(f)}
+  /* eski (önbellekteki) urun3mf.js yeni ürünü tanımazsa dosyayı taze çekip bir kez daha dener */
+  const B=Urun3MF.build;Urun3MF.build=async(...a)=>{try{return await B(...a)}catch(e){if(!/şablonu yok/.test(e.message||''))throw e;await new Promise((ok,no)=>{const s=document.createElement('script');s.src='lib/urun3mf.js?t='+Date.now();s.onload=ok;s.onerror=no;document.head.append(s)});return Urun3MF.build(...a)}}})().catch(e=>{exLibs=null;throw e}));
 const exT={};
 const onPage=pg=>{const s=document.querySelector(`[data-page="${pg}"]`);return s&&s.classList.contains('on')};
 function exact(key,el,tz,col,side){
