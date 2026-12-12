@@ -901,7 +901,7 @@ if(document.fonts)document.fonts.ready.then(drawLamp);
 /* ---------- boyut + yardımcılar ---------- */
 let l3w=200;
 $('lW').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;l3w=+b.dataset.w;lampPrice();$('lW').querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b))});
-const LV='?v=20261212f';
+const LV='?v=20261212g';
 const loadJs=src=>new Promise((ok,no)=>{if(src.startsWith('lib/')&&!src.includes('?'))src+=LV;if(document.querySelector(`script[src="${src}"]`))return ok();const s=document.createElement('script');s.src=src;s.onload=ok;s.onerror=()=>no(new Error('Dosya yüklenemedi: '+src));document.head.appendChild(s)});
 const tr2a=t=>t.replace(/[çÇ]/g,'c').replace(/[ğĞ]/g,'g').replace(/[ıİ]/g,'i').replace(/[öÖ]/g,'o').replace(/[şŞ]/g,'s').replace(/[üÜ]/g,'u').replace(/[^a-zA-Z0-9]+/g,'-').replace(/^-|-$/g,'').toLowerCase()||'isim';
 /* ---------- anahtarlık tasarlayıcı ---------- */
@@ -1009,7 +1009,19 @@ const dz=$('mDrop');['dragenter','dragover'].forEach(t=>dz.addEventListener(t,e=
 ['mZoom','mX','mY'].forEach(id=>$(id).addEventListener('input',drawMoon));
 pick($('mLight'),b=>{M.li=+b.dataset.i;drawMoon()});
 $('mPow').onclick=()=>{M.on=!M.on;$('mPow').setAttribute('aria-pressed',M.on);$('mPow').textContent=M.on?'Işık açık':'Işık kapalı';drawMoon()};
-$('mOrder').addEventListener('click',()=>{pre={t:'Fotoğraflı ay lambası',q:1,col:'',d:`Işık rengi: ${lc(MLIGHT[M.li][0])}\nFotoğrafı bu mesajın ardından göndereceğim.`,tz:{tip:'ay-lambasi',isik:M.li}}});
+let fotoUp=null;
+function moonPhotoBlob(){ // önizlemedeki fotoğraf yerleşimi, 800×800, önden görünüş
+  const N=800,im=M.img,z=+$('mZoom').value,sc=Math.max(N/im.width,N/im.height)*z,w=im.width*sc,h=im.height*sc;
+  const ox=(N-w)/2+(+$('mX').value)*N,oy=(N-h)/2+(+$('mY').value)*N,c=document.createElement('canvas');c.width=c.height=N;
+  const g=c.getContext('2d');g.fillStyle='#fff';g.fillRect(0,0,N,N);g.drawImage(im,ox,oy,w,h);
+  return new Promise(r=>c.toBlob(r,'image/jpeg',.88));
+}
+$('mOrder').addEventListener('click',()=>{
+  const tz={tip:'ay-lambasi',isik:M.li};
+  if(M.img){const name=(crypto.randomUUID?crypto.randomUUID():'00000000-0000-4000-8000-'+Date.now().toString(16).padStart(12,'0').slice(-12))+'.jpg';tz.foto=name;
+    fotoUp=moonPhotoBlob().then(b=>fetch(`${SB_URL}/storage/v1/object/kumluca-foto/${name}`,{method:'POST',headers:{apikey:SB_KEY,Authorization:'Bearer '+SB_KEY,'Content-Type':'image/jpeg'},body:b})).then(r=>{if(!r.ok)throw new Error(r.status);return true}).catch(()=>{delete tz.foto;return false});}
+  else fotoUp=null;
+  pre={t:'Fotoğraflı ay lambası',q:1,col:'',d:`Işık rengi: ${lc(MLIGHT[M.li][0])}\n${M.img?'Fotoğrafı sitede yükledim.':'Fotoğrafı bu mesajın ardından göndereceğim.'}`,tz}});
 drawMoon();
 
 /* ---------- genel tasarım motoru ---------- */
@@ -1157,6 +1169,7 @@ $('reset').addEventListener('click',()=>{$('f').reset();$('oQty').value=1;curTz=
 /* ---------- Supabase: sipariş kaydı ---------- */
 const SB_URL='https://oajewkkrhwoosjbrfgkj.supabase.co', SB_KEY='sb_publishable_5WaD5KmquuhaiEFrb0MSag_4iJKNRHW';
 async function saveOrder(){
+  if(fotoUp&&curTz&&curTz.tip==='ay-lambasi'){const ok=await Promise.race([fotoUp,new Promise(r=>setTimeout(()=>r(false),15000))]);if(!ok){delete curTz.foto;$('oDet').value=$('oDet').value.replace('Fotoğrafı sitede yükledim.','Fotoğraf yüklenemedi, WhatsApp\'tan göndereceğim.')}}
   const t=$('oType').value, body={p:{urun:t,adet:Math.max(1,parseInt($('oQty').value)||1),musteri_adi:$('oName').value,telefon:$('oTel').value,renk:$('oCol').value,detay:$('oDet').value,ne_zaman:$('oDate').value,tasarim:curTz&&curTzFor===t?curTz:null}};
   const ctl=new AbortController(), tm=setTimeout(()=>ctl.abort(),5000);
   try{
@@ -1227,7 +1240,7 @@ function oCard(o){
   <div class="og">${cell('Ürün',`${o.urun} × ${o.adet}`)}${cell('Müşteri',o.musteri_adi)}${cell('Telefon',o.telefon)}${cell('Renk',o.renk)}${cell('Ne zaman',o.ne_zaman)}</div>
   ${o.detay?`<pre class="det">${esc(o.detay)}</pre>`:''}
   <label class="lbl" for="nt${o.id}">Not</label><textarea class="field" id="nt${o.id}" data-act="notu" placeholder="Fiyat, kargo, ödeme notu…">${esc(o.yonetici_notu||'')}</textarea>
-  <div class="oacts"><button class="btn btn-soft" type="button" data-act="kaydet">Notu kaydet</button>${tz.tip&&tz.tip!=='ay-lambasi'?'<button class="btn btn-or" type="button" data-act="3mf">3MF indir</button>':''}${tz.tip==='ay-lambasi'?'<span class="note" style="align-self:center">Fotoğraflı ürün: fotoğraf WhatsApp\'tan gelir.</span>':''}${tel?`<a class="btn btn-wa" href="https://wa.me/${tel}?text=${encodeURIComponent(`Merhaba${o.musteri_adi?' '+o.musteri_adi:''}, 3D Kumluca'dan yazıyoruz. ${o.kod} numaralı siparişiniz hakkında:`)}" rel="noopener">${WAG}Müşteriye yaz</a>`:''}<button class="btn btn-soft" type="button" data-act="sil">Sil</button></div><p class="pmsg" data-msg></p></article>`;
+  <div class="oacts"><button class="btn btn-soft" type="button" data-act="kaydet">Notu kaydet</button>${tz.tip&&(tz.tip!=='ay-lambasi'||tz.foto)?'<button class="btn btn-or" type="button" data-act="3mf">3MF indir</button>':''}${tz.foto?'<button class="btn btn-soft" type="button" data-act="foto">Fotoğrafı indir</button>':''}${tz.tip==='ay-lambasi'&&!tz.foto?'<span class="note" style="align-self:center">Fotoğraf yüklenmemiş: WhatsApp\'tan gelir.</span>':''}${tel?`<a class="btn btn-wa" href="https://wa.me/${tel}?text=${encodeURIComponent(`Merhaba${o.musteri_adi?' '+o.musteri_adi:''}, 3D Kumluca'dan yazıyoruz. ${o.kod} numaralı siparişiniz hakkında:`)}" rel="noopener">${WAG}Müşteriye yaz</a>`:''}<button class="btn btn-soft" type="button" data-act="sil">Sil</button></div><p class="pmsg" data-msg></p></article>`;
 }
 function renderOrders(){
   const q=($('pQ')?.value||'').trim().toLocaleLowerCase('tr');
@@ -1333,6 +1346,7 @@ function exDraw(id){
   exact('ex'+id,w.querySelector('.exsvg'),exTz(id),{body:COLS[S.body][1],text:COLS[S.text][1],extra:S.c3!=null?COLS[S.c3][1]:undefined,fig:S.fc?Object.fromEntries(Object.entries(S.fc).map(([k,v])=>[k,FCOLS[v][1]])):undefined});
   clearTimeout(exVT[id]);exVT[id]=setTimeout(async()=>{try{await exLoad();const r=await Urun3MF.build(exTz(id),{},'x');const cm=r.vol/1000;w.querySelector('[data-vol]').innerHTML=`<b>Malzeme:</b> ${cm.toFixed(1).replace('.',',')} cm³ katı hacim, en fazla yaklaşık ${Math.ceil(cm*1.24)} g PLA (dolgu oranına göre daha az)`}catch(e){}},700);
 }
+async function fotoImg(path){const r=await sbc.storage.from('kumluca-foto').download(path);if(r.error)throw new Error('Fotoğraf indirilemedi');const u=URL.createObjectURL(r.data);return await new Promise((ok,no)=>{const im=new Image();im.onload=()=>ok(im);im.onerror=no;im.src=u})}
 async function showDash(email){
   $('pOut').hidden=false; TRK.admin();
   pnl().innerHTML=`<div class="pbar"><div class="chips" id="pChips"></div><label class="search"><span class="sr">Siparişlerde ara</span><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2.4"/><path d="m20 20-4-4" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg><input id="pQ" type="search" placeholder="Kod, isim, telefon…"></label><button class="btn btn-soft" type="button" id="pRef">Yenile</button><button class="btn btn-soft" type="button" id="pAdm">Yöneticiler</button><button class="btn btn-soft" type="button" id="pEx">Örnek ürünler</button></div>
@@ -1353,9 +1367,13 @@ async function showDash(email){
     const b=e.target.closest('button[data-act]');if(!b)return;const c=b.closest('.oc'),id=+c.dataset.id,o=PO.find(x=>x.id===id),m=c.querySelector('[data-msg]');
     if(b.dataset.act==='kaydet'){const v=c.querySelector('[data-act=notu]').value;const{error}=await sbc.from('kumluca_siparisler').update({yonetici_notu:v,guncellendi:new Date().toISOString()}).eq('id',id);m.textContent=error?'Kaydedilemedi: '+error.message:'Not kaydedildi.';if(!error)o.yonetici_notu=v}
     if(b.dataset.act==='sil'){if(b.dataset.ok!=='1'){b.dataset.ok='1';b.textContent='Silmek için tekrar bas';setTimeout(()=>{b.dataset.ok='';b.textContent='Sil'},4000);return}const{error}=await sbc.from('kumluca_siparisler').delete().eq('id',id);if(error)m.textContent='Silinemedi: '+error.message;else{PO=PO.filter(x=>x.id!==id);renderOrders()}}
+    if(b.dataset.act==='foto'){try{const bl=await sbc.storage.from('kumluca-foto').download(o.tasarim.foto);if(bl.error)throw bl.error;const u=URL.createObjectURL(bl.data),a=document.createElement('a');a.href=u;a.download=`${o.kod}-fotograf.jpg`;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),4000)}catch(err){m.textContent='Fotoğraf indirilemedi: '+(err.message||err)}return}
     if(b.dataset.act==='3mf'){const tz=o.tasarim;b.disabled=true;m.textContent='3MF hazırlanıyor…';try{for(const f of ['lib/opentype.min.js','lib/clipper.js','lib/qrcode.js','lib/lamp3mf.js','lib/urun3mf.js'])await loadJs(f);const nm=tz.yazi||tz.a||tz.plaka||'urun';let r;
       if(tz.tip==='isim-lambasi')r=await Lamp3MF.build({text:tz.yazi||'İsim',font:+tz.font||0,width:+tz.genislik||200,title:`${o.kod} ${tz.yazi} isim lambasi`,colors:{frame:(COLS[tz.cerceve]||COLS[11])[1],light:(LIGHTS[tz.isik]||LIGHTS[0])[1],text:(COLS[tz.harf]||COLS[1])[1]}});
       else if(tz.tip==='harf-lambasi')r=await Lamp3MF.build({text:(tz.a||'A').slice(0,2),font:+tz.font||0,width:(tz.a||'A').trim().length>1?150:100,title:`${o.kod} harf lambasi`,colors:{frame:(COLS[tz.govde]||COLS[9])[1],light:(LIGHTS[tz.isik]||LIGHTS[0])[1],text:(COLS[tz.yazi_rengi]||COLS[1])[1]}});
+      else if(tz.tip==='ay-lambasi'){m.textContent='Fotoğraf indiriliyor…';const im=await fotoImg(tz.foto),FN=500,c=document.createElement('canvas');c.width=c.height=FN;const g=c.getContext('2d');g.drawImage(im,0,0,FN,FN);const d=g.getImageData(0,0,FN,FN).data,L=new Float32Array(FN*FN);
+        for(let i=0;i<FN*FN;i++)L[i]=(0.299*d[4*i]+0.587*d[4*i+1]+0.114*d[4*i+2])/255;const srt=Float32Array.from(L).sort(),lo=srt[Math.floor(FN*FN*.02)],hi=srt[Math.floor(FN*FN*.98)];for(let i=0;i<FN*FN;i++)L[i]=Math.min(1,Math.max(0,(L[i]-lo)/Math.max(.05,hi-lo)));
+        m.textContent='3MF hazırlanıyor (küre, biraz sürebilir)…';r=await Urun3MF.build({tip:'ay-lambasi',fotoL:L,fotoN:FN},{},`${o.kod} ay lambasi`)}
       else r=await Urun3MF.build(tz,{},`${o.kod} ${o.urun}`);
       const fn=tz.tip==='isim-lambasi'?`${o.kod}-${tr2a(nm)}-${(+tz.genislik||200)/10}cm.3mf`:`${o.kod}-${tz.tip}-${tr2a(nm)}.3mf`,u=URL.createObjectURL(r.blob),a=document.createElement('a');a.href=u;a.download=fn;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),4000);m.textContent=`İndirildi: ${fn}`}catch(err){m.textContent='3MF oluşturulamadı: '+err.message}b.disabled=false}
   });
