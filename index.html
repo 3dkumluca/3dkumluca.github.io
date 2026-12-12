@@ -8,7 +8,7 @@
 <meta name="description" content="3D Kumluca: Kumluca'da ışıklı isim lambası, kişiye özel anahtarlık, figür ve dekoratif ürünler. Kendi tasarımını önizle, WhatsApp'tan sipariş ver.">
 <link rel="icon" href="img/logo.png">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Sora:wght@500;600;700&family=Manrope:wght@400;500;600;700;800&family=Nunito:wght@900&family=Pacifico&family=Rubik:wght@800&family=Baloo+2:wght@800&family=Dancing+Script:wght@700&family=Lobster&family=Bebas+Neue&family=Righteous&family=Bangers&family=Kaushan+Script&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@500;600;700&family=Manrope:wght@400;500;600;700;800&family=Nunito:wght@900&family=Pacifico&family=Rubik:wght@800&family=Baloo+2:wght@800&family=Dancing+Script:wght@700&family=Lobster&family=Bebas+Neue&family=Righteous&family=Bangers&family=Kaushan+Script&family=Playfair+Display:wght@800&display=swap" rel="stylesheet">
 <style>
 /* VOICE  sıcak, el emeği bir mahalle atölyesi; teknik olarak iddialı
    IDEA   site bir 3D yazıcı gibi davranır: her şey katman katman yükselir, ışıklı ürünler karanlıkta parlar
@@ -860,7 +860,7 @@ const shade=(h,f)=>{const n=parseInt(h.slice(1),16);const c=[n>>16,n>>8&255,n&25
 const lc=s=>s.toLocaleLowerCase('tr');
 
 /* ---------- isim lambası tasarlayıcı ---------- */
-const FONTS=[["Yuvarlak","Nunito, Manrope, sans-serif",900,40],["El yazısı","Pacifico, cursive",400,46],["Kalın","Rubik, Manrope, sans-serif",800,40],["Balon","'Baloo 2', Manrope, sans-serif",800,40],["Zarif","'Dancing Script', cursive",700,48],["Retro","Lobster, cursive",400,44],["Uzun","'Bebas Neue', sans-serif",400,36],["Modern","Righteous, sans-serif",400,40],["Çizgi roman","Bangers, sans-serif",400,38],["Fırça","'Kaushan Script', cursive",400,46]];
+const FONTS=[["Yuvarlak","Nunito, Manrope, sans-serif",900,40],["El yazısı","Pacifico, cursive",400,46],["Kalın","Rubik, Manrope, sans-serif",800,40],["Balon","'Baloo 2', Manrope, sans-serif",800,40],["Zarif","'Dancing Script', cursive",700,48],["Retro","Lobster, cursive",400,44],["Uzun","'Bebas Neue', sans-serif",400,36],["Modern","Righteous, sans-serif",400,40],["Çizgi roman","Bangers, sans-serif",400,38],["Fırça","'Kaushan Script', cursive",400,46],["Klasik","'Playfair Display', serif",800,42]];
 const LIGHTS=[["Sıcak sarı","#ffb52e"],["Gün ışığı","#fff1c9"],["Mor","#c04dff"],["Mavi","#36b6ff"],["Yeşil","#35e07a"],["Pembe","#ff4fa3"],["Kırmızı","#ff3b30"]];
 const L={f:0,t:1,fr:11,li:0,on:true,night:true};
 $('lFont').innerHTML=FONTS.map(([n,f,w],i)=>`<button type="button" class="chip" style="font-family:${f};font-weight:${w};font-size:16px" aria-pressed="${i===0}" data-i="${i}">${n}</button>`).join('');
@@ -901,7 +901,7 @@ if(document.fonts)document.fonts.ready.then(drawLamp);
 /* ---------- boyut + yardımcılar ---------- */
 let l3w=200;
 $('lW').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;l3w=+b.dataset.w;lampPrice();$('lW').querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b))});
-const LV='?v=20261212d';
+const LV='?v=20261212e';
 const loadJs=src=>new Promise((ok,no)=>{if(src.startsWith('lib/')&&!src.includes('?'))src+=LV;if(document.querySelector(`script[src="${src}"]`))return ok();const s=document.createElement('script');s.src=src;s.onload=ok;s.onerror=()=>no(new Error('Dosya yüklenemedi: '+src));document.head.appendChild(s)});
 const tr2a=t=>t.replace(/[çÇ]/g,'c').replace(/[ğĞ]/g,'g').replace(/[ıİ]/g,'i').replace(/[öÖ]/g,'o').replace(/[şŞ]/g,'s').replace(/[üÜ]/g,'u').replace(/[^a-zA-Z0-9]+/g,'-').replace(/^-|-$/g,'').toLowerCase()||'isim';
 /* ---------- anahtarlık tasarlayıcı ---------- */
@@ -1272,7 +1272,7 @@ const EX=[
  {id:'kalem-ucu',n:'Kaleme takılan isim',d:'Harfler kaleme geçen bir tüpün üstünde duruyor; okul başlangıcı, öğretmenler günü ve sınıf hediyesi için toplu sipariş adayı.',f:[['a','İsim','Elif',10]],font:2,body:9,text:5,cmp:'Sitede benzer: isim anahtarlık 50 TL',boy:'isme göre 4–9 cm, 8 mm kalem deliği'},
  {id:'cift-plaket',n:'Çift isimli kalp plaket',d:'Kalp çerçevede iki isim ve tarih; sevgililer günü, nişan, yıldönümü. Ayrı stantla masada durur.',f:[['a','Birinci isim','Ali',12],['b','İkinci isim','Ayşe',12],['c','Tarih ya da kısa söz','14.02.2027',20]],font:4,body:1,text:9,cmp:'Sitede benzer: öğretmen masa isimliği 250 TL',boy:'yaklaşık 15×13 cm'},
  {id:'katmanli-isim',n:'3 renkli katmanlı isim',d:'Harfler, orta çerçeve ve alt çerçeve üç ayrı renk ve yükseklikte; altı düz, rafta dik durur. Dört renkli makinede tek seferde basılır.',f:[['a','İsim','Elif',12]],font:1,body:11,c3:9,text:8,cmp:'Sitede benzer: el yazısı isimlik 1.000 TL (ışıklı); ışıksız olduğu için daha uygun fiyatlı',boy:'yaklaşık 20×7 cm, 1 cm kalınlık'},
- {id:'isim-illuzyon',n:'İki isimli illüzyon yazı',d:'Önden bakınca bir isim, yandan bakınca diğer isim okunur. Sevgililer günü, nişan ve yıldönümü için. Harf sayıları farklıysa kısa ismin harfleri yayılır; kalın yazı tipi en iyi sonucu verir.',f:[['a','Önden okunan','ALİ',8],['b','Yandan okunan','AYŞE',8]],font:2,body:11,text:12,cmp:'Sitede benzer: ışıklı harf lambası 200 TL',boy:'harf başına 1,5 cm, 2 cm yükseklik'},
+ {id:'isim-illuzyon',n:'İki isimli illüzyon yazı',d:'Harfler düz bir şerit tabanın üstünde dizili; soldan 45° bakınca bir isim, sağdan 45° bakınca diğer isim okunur (iki bakış arası 90°). Sevgililer günü, nişan ve yıldönümü için. Harf sayıları farklıysa kısa isme kalp eklenir. Taban ikinci renkte.',f:[['a','Soldan okunan','UMUT',8],['b','Sağdan okunan','DİLEK',8]],sh:[['kalp','Sonda kalp'],['yok','Kalpsiz']],font:10,body:1,text:9,cmp:'Sitede benzer: ışıklı harf lambası 200 TL',boy:'harf yüksekliği 3 cm, 5 harfte yaklaşık 15 cm şerit'},
  {id:'qr-tabela',n:'QR kodlu tabela (Wi-Fi, Instagram, menü)',d:'Kafe ve dükkanlar için: telefonla okutunca Wi-Fi ağına bağlanır, Instagram sayfası ya da menü linki açılır. Stantlı, masa üstünde durur. Okunurluğu baskıdan sonra telefonla deneyin.',f:[['a','Ağ adı / kullanıcı adı / link','Kumluca_Cafe',80],['b','Wi-Fi şifresi','sifre1234',40],['c','Başlık (boş bırakılırsa otomatik)','',20]],sh:[['wifi','Wi-Fi'],['instagram','Instagram'],['link','Link / menü']],font:2,body:9,text:11,cmp:'Sitede benzer: öğretmen masa isimliği 250 TL; işletmelere toplu satış adayı',boy:'10×14 cm, ayrı stantlı'},
  {id:'kulaklik-standi',n:'İsimli kulaklık standı',d:'Oyuncu ve müzik severler için; direğin önünde dikey isim, kollar destek gerektirmeyecek eğimde.',f:[['a','İsim','Elif',14]],font:2,body:11,text:12,cmp:'Sitede benzer: isimli kalemlik 300 TL',boy:'10×9 cm taban, 25 cm yükseklik'},
  {id:'pasta-susu',n:'Doğum günü pasta süsü',d:'El yazısı isim, harfler birbirine bağlı; pastaya batan iki kazık. Gövde ve yazı iki renk.',f:[['a','İsim','Elif',14],['b','Üst yazı','İyi ki doğdun',24]],font:1,body:12,text:9,cmp:'Sitede benzer: isimli yılbaşı süsü 50 TL, kapı isimliği 150 TL',boy:'yaklaşık 15×12 cm'},
