@@ -1258,7 +1258,9 @@ async function loadStats(d){
   <p class="note">Tek sayfa bakıp çıkan: ${D.tek_sayfa} giriş. Yöneticilerin girdiği cihazlar sayılmaz.</p>`;
 }
 /* ---------- örnek (deneme) ürünler: sadece panelde ---------- */
+const FCOLS=[["Açık ten","#f3cfb0"],["Buğday ten","#dca57c"],["Esmer ten","#a66b47"],["Kahverengi","#6b4429"],["Koyu kahve","#3a2416"],...COLS];
 const EX=[
+ {id:'mini-figur',n:'Fotoğraftan mini figür',d:'Fotoğraftaki kişinin sevimli, büyük kafalı mini figürü: saç modeli, ten, tişört ve pantolon renkleri fotoğrafa bakılarak seçilir, tabanda isim yazar. Yüz birebir benzemez; kişiyi kıyafet renkleri, saç ve isimle yansıtır. Dört renkli makinede tek seferde basılır.',f:[['a','Tabandaki isim','Elif',12]],sh:[['kisa','Kısa saç'],['uzun','Uzun saç'],['kivircik','Kıvırcık'],['kel','Saçsız']],sz:{k:'boy',l:'Yükseklik',o:[8,10,12,15],d:10,u:'cm'},ref:1,nofont:1,cols:[['skin','Ten',1],['hair','Saç, göz, ayakkabı',3],['shirt','Tişört',0],['pants','Pantolon ve taban',10]],font:2,body:9,text:9,cmp:'Sitede benzer: Anıtkabir maketi 500 TL, kar küresi 300 TL',boy:'8–15 cm yükseklik, 6,4 cm taban (10 cm için)'},
  {id:'litofan',n:'Fotoğraflı litofan (ışıkta beliren fotoğraf)',d:'Müşterinin fotoğrafı ince bir panele kabartma olarak basılır; arkasından ışık verilince fotoğraf canlı biçimde belirir. Koyu yerler kalın (3,2 mm), açık yerler ince (0,8 mm). Beyaz filamanla, 4 mm çerçeve ve ayrı stantla. Ay lambası, gece lambası ya da pencere önü için.',f:[],img:1,nofont:1,sz:{k:'gen',l:'Genişlik',o:[8,10,12,15],d:10,u:'cm'},font:0,body:9,text:9,cmp:'Sitede benzer: fotoğraflı ay lambası 500 TL',boy:'genişlik seçilir, yükseklik fotoğrafın oranına göre (en çok 18 cm)'},
  {id:'isim-yapbozu',n:'Çocuk isim yapbozu',d:'Tepside harf yuvaları, harfler ayrı ayrı renkli parçalar; çocuk harfleri yerine oturtarak ismini öğrenir. 1. sınıflar ve doğum günleri için.',f:[['a','İsim','ELİF',8]],font:3,body:9,text:1,cmp:'Sitede benzer: çarpım tablosu çarkı 500 TL',boy:'isme göre 12–30 cm, 9 mm kalınlık'},
  {id:'harfli-masa',fonts:[0,2,3,6,7,10],n:'3B harfli masa isimliği',d:'Harfler tabanın üstünde dik duruyor; tabanın önüne küçük ikinci yazı eklenebilir. Öğretmen ve ofis masası için.',f:[['a','İsim','Elif',12],['b','Tabandaki yazı','Sınıf Öğretmeni',24]],font:2,body:11,text:12,cmp:'Sitede benzer: öğretmen masa isimliği 250 TL',boy:'isme göre 10–18 cm, 4 cm yükseklik'},
@@ -1288,10 +1290,12 @@ const EXS={};let exReady=false;
 function exInit(){
   if(exReady)return;exReady=true;
   const fontOpts=FONTS.map((f,i)=>`<option value="${i}">${f[0]}</option>`).join(''),colOpts=COLS.map((c,i)=>`<option value="${i}">${c[0]}</option>`).join('');
-  $('exG').innerHTML=EX.map(e=>{EXS[e.id]={v:Object.fromEntries(e.f.map(f=>[f[0],f[2]])),sh:e.sh?e.sh[0][0]:null,sz:e.sz?e.sz.d:null,font:e.font,body:e.body,text:e.text,c3:e.c3};return `<article class="exc" data-ex="${e.id}">
+  $('exG').innerHTML=EX.map(e=>{EXS[e.id]={v:Object.fromEntries(e.f.map(f=>[f[0],f[2]])),sh:e.sh?e.sh[0][0]:null,sz:e.sz?e.sz.d:null,fc:e.cols?Object.fromEntries(e.cols.map(c=>[c[0],c[2]])):null,font:e.font,body:e.body,text:e.text,c3:e.c3};return `<article class="exc" data-ex="${e.id}">
    <div class="exp"><svg class="exsvg" viewBox="0 0 400 300" aria-label="${esc(e.n)} önizleme"></svg></div>
    <div class="exf"><h3>${esc(e.n)}</h3><p class="note">${esc(e.d)}</p>
    ${e.f.map(f=>`<div><label class="lbl" for="ex-${e.id}-${f[0]}">${f[1]}</label><input class="field" id="ex-${e.id}-${f[0]}" data-k="${f[0]}" maxlength="${f[3]}" value="${esc(f[2])}"></div>`).join('')}
+   ${e.ref?`<div><label class="lbl" for="ex-${e.id}-ref">Kişinin fotoğrafı (renkleri seçerken bakmak için)</label><input class="field" type="file" accept="image/*" id="ex-${e.id}-ref" data-ref><img data-refimg alt="Yüklenen fotoğraf" style="display:none;max-height:180px;border-radius:12px;margin-top:8px"></div>`:''}
+   ${e.cols?`<div class="ex3">${e.cols.map(c=>`<div><label class="lbl" for="ex-${e.id}-c-${c[0]}">${c[1]}</label><select class="field" id="ex-${e.id}-c-${c[0]}" data-c="${c[0]}">${FCOLS.map((x,i)=>`<option value="${i}"${i===c[2]?' selected':''}>${x[0]}</option>`).join('')}</select></div>`).join('')}</div>`:''}
    ${e.img?`<div><label class="lbl" for="ex-${e.id}-img">Fotoğraf</label><input class="field" type="file" accept="image/*" id="ex-${e.id}-img" data-img><small class="note">Yüz net, ışık iyi, arka plan sade fotoğraflar en iyi sonucu verir.</small></div>`:''}
    ${e.sz?`<div><span class="lbl">${e.sz.l}</span><div class="seg" data-grp="sz">${e.sz.o.map(v=>`<button type="button" class="chip" data-val="${v}" aria-pressed="${v===e.sz.d}">${v} ${e.sz.u}</button>`).join('')}</div></div>`:''}
    ${e.sh?`<div><span class="lbl">${e.id==='qr-tabela'?'Tür':'Şekil'}</span><div class="seg" data-grp="sh">${e.sh.map((x,i)=>`<button type="button" class="chip" data-val="${x[0]}" aria-pressed="${i?'false':'true'}">${x[1]}</button>`).join('')}</div></div>`:''}
@@ -1302,6 +1306,8 @@ function exInit(){
     ['font','body','text','c3'].forEach(k=>{const q=w.querySelector(`[data-s="${k}"]`);if(q)q.value=S[k]});
     w.addEventListener('input',ev=>{const t=ev.target;if(t.dataset.k)S.v[t.dataset.k]=t.value;if(t.dataset.s)S[t.dataset.s]=+t.value;exDraw(e.id)});
     w.addEventListener('change',ev=>{const t=ev.target;if(t.dataset.s){S[t.dataset.s]=+t.value;exDraw(e.id)}
+      if(t.dataset.c){S.fc[t.dataset.c]=+t.value;exDraw(e.id)}
+      if(t.dataset.ref!=null&&t.files[0]){const im=w.querySelector('[data-refimg]');im.src=URL.createObjectURL(t.files[0]);im.style.display='block'}
       if(t.dataset.img!=null&&t.files[0]){const fr=new FileReader();fr.onload=()=>{const im=new Image();im.onload=()=>{S.photo=im;S.img=litoGrid(im,S.sz*10);exDraw(e.id)};im.src=fr.result};fr.readAsDataURL(t.files[0])}});
     w.addEventListener('click',async ev=>{const sb=ev.target.closest('[data-grp] button');if(sb){sb.parentNode.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===sb));if(sb.closest('[data-grp]').dataset.grp==='sz'){S.sz=+sb.dataset.val;if(S.photo)S.img=litoGrid(S.photo,S.sz*10)}else S.sh=sb.dataset.val;exDraw(e.id);return}
       const b=ev.target.closest('[data-dl]');if(!b)return;const m=w.querySelector('[data-msg]');b.disabled=true;m.textContent='Hazırlanıyor…';
@@ -1324,7 +1330,7 @@ function litoGrid(im,wmm){
 const exVT={};
 function exDraw(id){
   const w=document.querySelector(`[data-ex="${id}"]`),S=EXS[id];
-  exact('ex'+id,w.querySelector('.exsvg'),exTz(id),{body:COLS[S.body][1],text:COLS[S.text][1],extra:S.c3!=null?COLS[S.c3][1]:undefined});
+  exact('ex'+id,w.querySelector('.exsvg'),exTz(id),{body:COLS[S.body][1],text:COLS[S.text][1],extra:S.c3!=null?COLS[S.c3][1]:undefined,fig:S.fc?Object.fromEntries(Object.entries(S.fc).map(([k,v])=>[k,FCOLS[v][1]])):undefined});
   clearTimeout(exVT[id]);exVT[id]=setTimeout(async()=>{try{await exLoad();const r=await Urun3MF.build(exTz(id),{},'x');const cm=r.vol/1000;w.querySelector('[data-vol]').innerHTML=`<b>Malzeme:</b> ${cm.toFixed(1).replace('.',',')} cm³ katı hacim, en fazla yaklaşık ${Math.ceil(cm*1.24)} g PLA (dolgu oranına göre daha az)`}catch(e){}},700);
 }
 async function showDash(email){
