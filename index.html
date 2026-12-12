@@ -722,7 +722,9 @@ details p{margin:0 0 20px;color:var(--soft);max-width:62ch}
 .pcard{max-width:440px;display:grid;gap:14px}
 .exb{border:1px solid var(--line);border-radius:22px;padding:20px;margin:0 0 18px;background:var(--bg)}
 .exg{display:grid;gap:18px;margin-top:14px}.exc{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px;border-top:1px solid var(--line);padding-top:18px}
-.exc[hidden]{display:none}.exc h3{margin:0}.exf{display:grid;gap:12px;align-content:start}.exp{background:var(--dk);border-radius:18px;display:grid;place-items:center;padding:14px;min-height:260px}.exsvg{width:100%;height:260px}
+.exc[hidden]{display:none}
+.sthours{display:grid;grid-template-columns:repeat(24,1fr);gap:2px;height:90px;align-items:end}.sthours div{display:grid;grid-template-rows:1fr auto;height:100%;align-items:end}.sthours i{display:block;background:var(--or);border-radius:3px 3px 0 0;min-height:2px}.sthours small{font-size:10px;color:var(--soft);text-align:center}
+.stlast{display:grid;gap:6px}.stlast details{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:8px 12px}.stlast summary{cursor:pointer;font-size:14px}.stlast p{margin:8px 0 2px;font-size:13px;line-height:1.6}.exc h3{margin:0}.exf{display:grid;gap:12px;align-content:start}.exp{background:var(--dk);border-radius:18px;display:grid;place-items:center;padding:14px;min-height:260px}.exsvg{width:100%;height:260px}
 .ex3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}@media(max-width:760px){.exc{grid-template-columns:1fr}.ex3{grid-template-columns:1fr 1fr}}
 .stats{border:1px solid var(--line);border-radius:22px;padding:20px;margin:0 0 10px;background:var(--bg)}
 .sthead{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;margin-bottom:16px}.sthead h2,.stats h3{margin:0}.stats h3{font-size:15px;margin-bottom:10px}
@@ -760,6 +762,7 @@ details p{margin:0 0 20px;color:var(--soft);max-width:62ch}
     <div><h3>Bize ulaş</h3><ul><li><a class="js-wa" href="#iletisim" data-msg="Merhaba 3D Kumluca, bir ürün hakkında bilgi almak istiyorum." rel="noopener">WhatsApp</a></li><li><a href="https://www.instagram.com/3dkumluca/" rel="noopener">Instagram</a></li><li><a href="#iletisim">Kumluca, Antalya</a></li></ul></div>
   </div>
   <div class="copy"><span>© 2026 3D Kumluca</span><span>Kişiye özel 3D baskı ürünleri</span></div>
+  <p class="copy" style="font-size:12px;opacity:.75;margin-top:6px">Ziyaret istatistiği için sayfa görüntüleme, cihaz türü ve IP adresinden tahmini şehir bilgisi tutulur; IP adresinin tamamı, adın ya da sosyal medya hesabın kaydedilmez.</p>
 </footer>
 
 <div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="Fotoğraf görüntüleyici"><button class="x" id="lbX" aria-label="Kapat">×</button><button class="ar" id="lbP" style="left:16px" aria-label="Önceki">‹</button><button class="ar" id="lbN" style="right:16px" aria-label="Sonraki">›</button><figure><div id="lbM" style="display:grid"></div><figcaption id="lbC" style="text-align:center;font-weight:700"></figcaption></figure></div>
@@ -1444,8 +1447,14 @@ async function loadStats(d){
   el.innerHTML=`<div class="stgrid">${box(r.simdi,'Şu an sitede','son 5 dakika')}${box(r.bugun.ziyaretci,'Bugün ziyaretçi',`${r.bugun.oturum} giriş, ${r.bugun.sayfa} sayfa`)}${box(D.ziyaretci,lbl+' ziyaretçi',`${D.oturum} giriş`)}${box(D.sayfa,'Görüntülenen sayfa',lbl.toLowerCase())}${box(dur(+D.ort_sure),'Ortalama kalma süresi','bir girişte')}${box(r.toplam.ziyaretci,'Toplam ziyaretçi','sayaç açıldığından beri')}</div>
   <div class="stdays" aria-label="Son 14 gün ziyaretçi">${days.map(x=>`<div title="${x.k}: ${x.z} ziyaretçi"><i style="height:${x.z/dm*100}%"></i><small>${x.k.slice(8)}</small></div>`).join('')}</div>
   <div class="stcols"><div><h3>En çok bakılan sayfalar</h3>${bars(r.sayfalar,'s',pageName)}</div><div><h3>Nereden geldiler</h3>${bars(r.kaynaklar,'k',k=>({instagram:'Instagram',whatsapp:'WhatsApp',google:'Google',facebook:'Facebook',tiktok:'TikTok','doğrudan':'Doğrudan (link)'}[k]||k))}<h3 style="margin-top:18px">Cihaz</h3>${bars(r.cihazlar,'k',k=>({mobil:'Telefon',masaüstü:'Bilgisayar',tablet:'Tablet'}[k]||k))}</div></div>
-  <p class="note">Tek sayfa bakıp çıkan: ${D.tek_sayfa} giriş. Yöneticilerin girdiği cihazlar sayılmaz.</p>`;
+  <div class="stcols"><div><h3>Şehirler</h3>${bars(r.sehirler,'k',k=>k)}<h3 style="margin-top:18px">Ülkeler</h3>${bars(r.ulkeler,'k',k=>k)}</div><div><h3>İnternet sağlayıcı</h3>${bars(r.operatorler,'k',k=>String(k).replace(/^AS\d+\s*/,''))}<h3 style="margin-top:18px">Yeni / tekrar gelen</h3>${bars([{k:'İlk kez gelen',n:D.yeni||0},{k:'Tekrar gelen',n:D.geri||0}],'k',k=>k)}</div></div>
+  <div class="stcols"><div><h3>Bağlantı etiketleri (?k=)</h3>${r.kampanyalar.length?bars(r.kampanyalar,'k',k=>k):'<p class="note">Paylaşımlarda 3dkumluca.github.io/?k=bio, ?k=hikaye gibi bağlantı kullanırsan hangisinin ziyaretçi getirdiği burada çıkar.</p>'}<h3 style="margin-top:18px">Yönlendiren siteler</h3>${bars(r.yonlendirenler,'k',k=>k)}</div><div><h3>Giriş sayfası</h3>${bars(r.girisler,'k',pageName)}<h3 style="margin-top:18px">Saatlere göre</h3>${hours(r.saatler)}</div></div>
+  <div class="stcols"><div><h3>Tarayıcı</h3>${bars(r.tarayicilar,'k',k=>k)}</div><div><h3>İşletim sistemi</h3>${bars(r.sistemler,'k',k=>k)}</div></div>
+  <h3 style="margin-top:22px">Son ziyaretler</h3><div class="stlast">${r.son.length?r.son.map(v=>`<details><summary><b>${new Date(v.t).toLocaleString('tr-TR',{day:'2-digit',month:'2-digit',hour:'2-digit',minute:'2-digit'})}</b> · ${esc(v.sehir||'konum yok')}${v.ulke&&v.ulke!=='Turkey'&&v.ulke!=='Türkiye'&&v.ulke!=='TR'?' ('+esc(v.ulke)+')':''} · ${esc(({instagram:'Instagram',whatsapp:'WhatsApp',google:'Google',facebook:'Facebook',tiktok:'TikTok','doğrudan':'Doğrudan'}[v.kaynak]||v.kaynak))} · ${({mobil:'Telefon',masaüstü:'Bilgisayar',tablet:'Tablet'}[v.cihaz]||v.cihaz||'')} · ${v.sayfa} sayfa, ${dur(+v.sure)}${v.yeni?' · <em>yeni</em>':''}</summary>
+    <p class="note"><b>Gezdiği sayfalar:</b> ${esc((v.yol||'').split(' › ').map(pageName).join(' › ')||'-')}<br><b>Bölge:</b> ${esc([v.sehir,v.bolge,v.ulke].filter(Boolean).join(', ')||'-')} · <b>Sağlayıcı:</b> ${esc(String(v.operator||'-').replace(/^AS\d+\s*/,''))} · <b>IP:</b> ${esc(v.ip||'-')}<br><b>Etiket:</b> ${esc(v.kampanya||'-')} · <b>Yönlendiren:</b> ${esc(v.yonlendiren||'-')} · <b>Tarayıcı:</b> ${esc(v.tarayici||'-')} / ${esc(v.sistem||'-')} · <b>Ekran:</b> ${esc(v.ekran||'-')} · <b>Dil:</b> ${esc(v.dil||'-')}</p></details>`).join(''):'<p class="note">Henüz veri yok.</p>'}</div>
+  <p class="note">Tek sayfa bakıp çıkan: ${D.tek_sayfa} giriş. Yöneticilerin girdiği cihazlar sayılmaz. Konum IP'den tahmin edilir (şehir düzeyinde, mobil hatlarda operatörün bulunduğu şehir çıkabilir); IP'nin son hanesi saklanmaz. Kimin geldiği (isim, Instagram hesabı) bilinmez.</p>`;
 }
+const hours=list=>{const a=Array.from({length:24},(_,h)=>{const f=list.find(x=>x.k===h);return f?f.n:0}),m=Math.max(1,...a);return `<div class="sthours">${a.map((n,h)=>`<div title="${h}:00 – ${n} giriş"><i style="height:${n/m*100}%"></i><small>${h%3?'':h}</small></div>`).join('')}</div>`};
 /* ---------- örnek (deneme) ürünler: sadece panelde ---------- */
 const FCOLS=[["Açık ten","#f3cfb0"],["Buğday ten","#dca57c"],["Esmer ten","#a66b47"],["Kahverengi","#6b4429"],["Koyu kahve","#3a2416"],...COLS];
 
@@ -1571,7 +1580,19 @@ const TRK=(()=>{
   const kaynak=/Instagram/i.test(ua)||rf.includes('instagram')?'instagram':/FBAN|FBAV/.test(ua)||rf.includes('facebook')?'facebook':/WhatsApp/i.test(ua)||rf.includes('whatsapp')||rf.includes('wa.me')?'whatsapp':rf.includes('google')?'google':rf.includes('tiktok')?'tiktok':rf&&!rf.includes(location.host)?(()=>{try{return new URL(rf).host.replace(/^www\./,'').slice(0,20)}catch(e){return 'diğer'}})():null;
   const cihaz=/iPad|Tablet/i.test(ua)?'tablet':/Mobi|Android|iPhone/i.test(ua)?'mobil':'masaüstü';
   const off=()=>ls('yon')==='1';
-  const send=sayfa=>{if(off())return;try{fetch(SB_URL+'/rest/v1/rpc/kumluca_ziyaret',{method:'POST',keepalive:true,headers:{'Content-Type':'application/json',apikey:SB_KEY,Authorization:'Bearer '+SB_KEY},body:JSON.stringify({p:{oturum:o,ziyaretci:z,sayfa,kaynak,cihaz}})}).catch(()=>{})}catch(e){}};
+  const q=new URLSearchParams(location.search), kampanya=(q.get('k')||q.get('utm_campaign')||q.get('utm_source')||'').slice(0,40)||null;
+  const yonlendiren=rf&&!rf.includes(location.host)?(()=>{try{return new URL(rf).host.replace(/^www\./,'')}catch(e){return null}})():null;
+  const tarayici=/Instagram/.test(ua)?'Instagram içi':/FBAN|FBAV/.test(ua)?'Facebook içi':/SamsungBrowser/.test(ua)?'Samsung':/OPR|Opera/.test(ua)?'Opera':/YaBrowser/.test(ua)?'Yandex':/Edg\//.test(ua)?'Edge':/Firefox|FxiOS/.test(ua)?'Firefox':/Chrome|CriOS/.test(ua)?'Chrome':/Safari/.test(ua)?'Safari':'diğer';
+  const sistem=/iPhone|iPad|iPod/.test(ua)?'iOS':/Android/.test(ua)?'Android':/Windows/.test(ua)?'Windows':/Mac OS/.test(ua)?'macOS':/Linux/.test(ua)?'Linux':'diğer';
+  const yeni=!ls('eski');ls('eski','1');let first=true;
+  const post=p=>{try{fetch(SB_URL+'/rest/v1/rpc/kumluca_ziyaret',{method:'POST',keepalive:true,headers:{'Content-Type':'application/json',apikey:SB_KEY,Authorization:'Bearer '+SB_KEY},body:JSON.stringify({p})}).catch(()=>{})}catch(e){}};
+  const send=sayfa=>{if(off())return;const p={oturum:o,ziyaretci:z,sayfa,kaynak,cihaz};
+    if(first){first=false;Object.assign(p,{kampanya,yonlendiren,tarayici,sistem,dil:(navigator.language||'').slice(0,12),ekran:`${screen.width}x${screen.height}`,yeni});post(p);konum();return}post(p)};
+  /* şehir düzeyinde konum: oturum başına bir kez, IP'den (tam IP gönderilmez) */
+  const konum=async()=>{try{if(sessionStorage.getItem('3dk-k'))return;sessionStorage.setItem('3dk-k','1');
+    let k=null;try{const r=await fetch('https://ipapi.co/json/');if(r.ok){const j=await r.json();if(!j.error)k={sehir:j.city,bolge:j.region,ulke:j.country_name,operator:j.org}}}catch(e){}
+    if(!k){try{const r=await fetch('https://ipwho.is/');const j=await r.json();if(j.success!==false)k={sehir:j.city,bolge:j.region,ulke:j.country,operator:j.connection&&(j.connection.isp||j.connection.org)}}catch(e){}}
+    if(k)setTimeout(()=>post({oturum:o,ziyaretci:z,konum:k}),1500)}catch(e){}};
   document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='hidden')send('')});
   return {page:h=>{if(h!=='panel')send(h)}, admin:()=>ls('yon','1')};
 })();
