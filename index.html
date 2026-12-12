@@ -1305,6 +1305,8 @@ $('reset').addEventListener('click',()=>{$('f').reset();$('oQty').value=1;curTz=
 const SB_URL='https://oajewkkrhwoosjbrfgkj.supabase.co', SB_KEY='sb_publishable_5WaD5KmquuhaiEFrb0MSag_4iJKNRHW';
 
 /* ---------- puan, favori, yorum (Supabase; ziyaretçi kimliği tarayıcıda) ---------- */
+const DENEME=(()=>{try{return /[?&]deneme\b/.test(location.search)||localStorage.getItem('3dk-yon')==='1'}catch(e){return false}})();
+if(/[?&]deneme\b/.test(location.search))document.body.insertAdjacentHTML('afterbegin','<div style="position:sticky;top:0;z-index:60;background:#f0a54a;color:#1f1306;text-align:center;font:600 13px Inter,sans-serif;padding:6px">Deneme görünümü: yıldızlar örnek puanlardır</div>');
 const SOC=(()=>{
   const zid=()=>{try{return localStorage.getItem('3dk-z')}catch(e){return null}};
   const rpc=(f,a)=>fetch(`${SB_URL}/rest/v1/rpc/${f}`,{method:'POST',headers:{'Content-Type':'application/json',apikey:SB_KEY,Authorization:'Bearer '+SB_KEY},body:JSON.stringify(a||{})}).then(r=>r.ok?r.json():Promise.reject(r.status));
@@ -1318,7 +1320,7 @@ const SOC=(()=>{
       el.setAttribute('aria-pressed',on);el.querySelector('i').textContent=c||'';const b=el.querySelector('b');if(b)b.textContent=on?'Favorilerimde':'Favorilere ekle';el.setAttribute('aria-label',on?'Favorilerden çıkar':'Favorilere ekle')});
     document.querySelectorAll('[data-rate]').forEach(el=>{const v=M[el.dataset.rate]&&M[el.dataset.rate].puan||0;el.querySelectorAll('button').forEach(b=>{b.classList.toggle('on',+b.dataset.n<=v);b.setAttribute('aria-pressed',+b.dataset.n===v)})});
   }
-  async function load(){try{const z=zid();const[a,b]=await Promise.all([rpc('kumluca_ozet',{p_deneme:(()=>{try{return localStorage.getItem('3dk-yon')==='1'}catch(e){return false}})()}),z?rpc('kumluca_benim',{p_ziy:z}):[]]);
+  async function load(){try{const z=zid();const[a,b]=await Promise.all([rpc('kumluca_ozet',{p_deneme:DENEME}),z?rpc('kumluca_benim',{p_ziy:z}):[]]);
     Object.keys(O).forEach(k=>delete O[k]);a.forEach(r=>O[r.urun]=r);Object.keys(M).forEach(k=>delete M[k]);b.forEach(r=>M[r.urun]={puan:r.puan,favori:r.favori});ready=true;paint()}catch(e){}}
   async function fav(id){const z=zid();if(!z)return;const m=M[id]=M[id]||{},o=O[id]=O[id]||{urun:id,ortalama:null,puan_adet:0,favori_adet:0,yorum_adet:0};
     m.favori=!m.favori;o.favori_adet=Math.max(0,(o.favori_adet||0)+(m.favori?1:-1));paint();
