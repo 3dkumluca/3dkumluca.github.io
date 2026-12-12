@@ -901,13 +901,13 @@ if(document.fonts)document.fonts.ready.then(drawLamp);
 /* ---------- boyut + yardımcılar ---------- */
 let l3w=200;
 $('lW').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;l3w=+b.dataset.w;lampPrice();$('lW').querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b))});
-const LV='?v=20261212c';
+const LV='?v=20261212d';
 const loadJs=src=>new Promise((ok,no)=>{if(src.startsWith('lib/')&&!src.includes('?'))src+=LV;if(document.querySelector(`script[src="${src}"]`))return ok();const s=document.createElement('script');s.src=src;s.onload=ok;s.onerror=()=>no(new Error('Dosya yüklenemedi: '+src));document.head.appendChild(s)});
 const tr2a=t=>t.replace(/[çÇ]/g,'c').replace(/[ğĞ]/g,'g').replace(/[ıİ]/g,'i').replace(/[öÖ]/g,'o').replace(/[şŞ]/g,'s').replace(/[üÜ]/g,'u').replace(/[^a-zA-Z0-9]+/g,'-').replace(/^-|-$/g,'').toLowerCase()||'isim';
 /* ---------- anahtarlık tasarlayıcı ---------- */
 /* önizleme, 3MF dosyasıyla aynı geometriden çizilir */
 let exLibs=null;
-const exLoad=()=>exLibs||(exLibs=(async()=>{for(const f of ['lib/opentype.min.js','lib/clipper.js','lib/lamp3mf.js','lib/urun3mf.js'])await loadJs(f)})().catch(e=>{exLibs=null;throw e}));
+const exLoad=()=>exLibs||(exLibs=(async()=>{for(const f of ['lib/opentype.min.js','lib/clipper.js','lib/qrcode.js','lib/lamp3mf.js','lib/urun3mf.js'])await loadJs(f)})().catch(e=>{exLibs=null;throw e}));
 const exT={};
 const onPage=pg=>{const s=document.querySelector(`[data-page="${pg}"]`);return s&&s.classList.contains('on')};
 function exact(key,el,tz,col,side){
@@ -1259,6 +1259,10 @@ async function loadStats(d){
 }
 /* ---------- örnek (deneme) ürünler: sadece panelde ---------- */
 const EX=[
+ {id:'katmanli-isim',n:'3 renkli katmanlı isim',d:'Harfler, orta çerçeve ve alt çerçeve üç ayrı renk ve yükseklikte; altı düz, rafta dik durur. Dört renkli makinede tek seferde basılır.',f:[['a','İsim','Elif',12]],font:1,body:11,c3:9,text:8,cmp:'Sitede benzer: el yazısı isimlik 1.000 TL (ışıklı); ışıksız olduğu için daha uygun fiyatlı',boy:'yaklaşık 20×7 cm, 1 cm kalınlık'},
+ {id:'isim-illuzyon',n:'İki isimli illüzyon yazı',d:'Önden bakınca bir isim, yandan bakınca diğer isim okunur. Sevgililer günü, nişan ve yıldönümü için. Harf sayıları farklıysa kısa ismin harfleri yayılır; kalın yazı tipi en iyi sonucu verir.',f:[['a','Önden okunan','ALİ',8],['b','Yandan okunan','AYŞE',8]],font:2,body:11,text:12,cmp:'Sitede benzer: ışıklı harf lambası 200 TL',boy:'harf başına 1,5 cm, 2 cm yükseklik'},
+ {id:'qr-tabela',n:'QR kodlu tabela (Wi-Fi, Instagram, menü)',d:'Kafe ve dükkanlar için: telefonla okutunca Wi-Fi ağına bağlanır, Instagram sayfası ya da menü linki açılır. Stantlı, masa üstünde durur. Okunurluğu baskıdan sonra telefonla deneyin.',f:[['a','Ağ adı / kullanıcı adı / link','Kumluca_Cafe',80],['b','Wi-Fi şifresi','sifre1234',40],['c','Başlık (boş bırakılırsa otomatik)','',20]],sh:[['wifi','Wi-Fi'],['instagram','Instagram'],['link','Link / menü']],font:2,body:9,text:11,cmp:'Sitede benzer: öğretmen masa isimliği 250 TL; işletmelere toplu satış adayı',boy:'10×14 cm, ayrı stantlı'},
+ {id:'kulaklik-standi',n:'İsimli kulaklık standı',d:'Oyuncu ve müzik severler için; direğin önünde dikey isim, kollar destek gerektirmeyecek eğimde.',f:[['a','İsim','Elif',14]],font:2,body:11,text:12,cmp:'Sitede benzer: isimli kalemlik 300 TL',boy:'10×9 cm taban, 25 cm yükseklik'},
  {id:'pasta-susu',n:'Doğum günü pasta süsü',d:'El yazısı isim, harfler birbirine bağlı; pastaya batan iki kazık. Gövde ve yazı iki renk.',f:[['a','İsim','Elif',14],['b','Üst yazı','İyi ki doğdun',24]],font:1,body:12,text:9,cmp:'Sitede benzer: isimli yılbaşı süsü 50 TL, kapı isimliği 150 TL',boy:'yaklaşık 15×12 cm'},
  {id:'magnet',n:'İsimli buzdolabı magneti',d:'Kalp, yıldız, ev ya da yuvarlak; arkasında 10 mm yuvarlak mıknatıs yuvası (mıknatıs yapıştırılır).',f:[['a','İsim','Elif',12],['b','Alt yazı','Kumluca 2026',18]],sh:[['kalp','Kalp'],['yildiz','Yıldız'],['ev','Ev'],['daire','Yuvarlak']],font:0,body:8,text:9,cmp:'Sitede benzer: isim anahtarlık 50 TL',boy:'yaklaşık 6 cm, 10×3 mm mıknatıs'},
  {id:'ayrac',n:'İsimli kitap ayracı',d:'İnce (1,6 mm) ayraç, ucunda püskül deliği. Öğretmenler günü ve karne hediyesi için toplu sipariş adayı.',f:[['a','İsim','Elif',14],['b','Alt yazı','Okumayı seviyorum',24]],font:4,body:2,text:11,cmp:'Sitede benzer: isim anahtarlık 50 TL',boy:'14×3,2 cm'},
@@ -1271,16 +1275,16 @@ const EXS={};let exReady=false;
 function exInit(){
   if(exReady)return;exReady=true;
   const fontOpts=FONTS.map((f,i)=>`<option value="${i}">${f[0]}</option>`).join(''),colOpts=COLS.map((c,i)=>`<option value="${i}">${c[0]}</option>`).join('');
-  $('exG').innerHTML=EX.map(e=>{EXS[e.id]={v:Object.fromEntries(e.f.map(f=>[f[0],f[2]])),sh:e.sh?e.sh[0][0]:null,font:e.font,body:e.body,text:e.text};return `<article class="exc" data-ex="${e.id}">
+  $('exG').innerHTML=EX.map(e=>{EXS[e.id]={v:Object.fromEntries(e.f.map(f=>[f[0],f[2]])),sh:e.sh?e.sh[0][0]:null,font:e.font,body:e.body,text:e.text,c3:e.c3};return `<article class="exc" data-ex="${e.id}">
    <div class="exp"><svg class="exsvg" viewBox="0 0 400 300" aria-label="${esc(e.n)} önizleme"></svg></div>
    <div class="exf"><h3>${esc(e.n)}</h3><p class="note">${esc(e.d)}</p>
    ${e.f.map(f=>`<div><label class="lbl" for="ex-${e.id}-${f[0]}">${f[1]}</label><input class="field" id="ex-${e.id}-${f[0]}" data-k="${f[0]}" maxlength="${f[3]}" value="${esc(f[2])}"></div>`).join('')}
    ${e.sh?`<div><span class="lbl">Şekil</span><div class="seg" data-grp="sh">${e.sh.map((x,i)=>`<button type="button" class="chip" data-val="${x[0]}" aria-pressed="${i?'false':'true'}">${x[1]}</button>`).join('')}</div></div>`:''}
-   <div class="ex3"><div><label class="lbl" for="ex-${e.id}-font">Yazı tipi</label><select class="field" id="ex-${e.id}-font" data-s="font">${fontOpts}</select></div><div><label class="lbl" for="ex-${e.id}-body">Gövde rengi</label><select class="field" id="ex-${e.id}-body" data-s="body">${colOpts}</select></div><div><label class="lbl" for="ex-${e.id}-text">Yazı rengi</label><select class="field" id="ex-${e.id}-text" data-s="text">${colOpts}</select></div></div>
+   <div class="ex3"><div><label class="lbl" for="ex-${e.id}-font">Yazı tipi</label><select class="field" id="ex-${e.id}-font" data-s="font">${fontOpts}</select></div><div><label class="lbl" for="ex-${e.id}-body">Gövde rengi</label><select class="field" id="ex-${e.id}-body" data-s="body">${colOpts}</select></div>${e.c3!=null?`<div><label class="lbl" for="ex-${e.id}-c3">Orta katman</label><select class="field" id="ex-${e.id}-c3" data-s="c3">${colOpts}</select></div>`:''}<div><label class="lbl" for="ex-${e.id}-text">Yazı rengi</label><select class="field" id="ex-${e.id}-text" data-s="text">${colOpts}</select></div></div>
    <p class="note"><b>Boyut:</b> ${e.boy}<br><b>Fiyat için:</b> ${e.cmp}<br><span data-vol>Hacim hesaplanıyor…</span></p>
    <button class="btn btn-or" type="button" data-dl>3MF indir</button><p class="pmsg" data-msg></p></div></article>`}).join('');
   EX.forEach(e=>{const w=document.querySelector(`[data-ex="${e.id}"]`),S=EXS[e.id];
-    ['font','body','text'].forEach(k=>w.querySelector(`[data-s="${k}"]`).value=S[k]);
+    ['font','body','text','c3'].forEach(k=>{const q=w.querySelector(`[data-s="${k}"]`);if(q)q.value=S[k]});
     w.addEventListener('input',ev=>{const t=ev.target;if(t.dataset.k)S.v[t.dataset.k]=t.value;if(t.dataset.s)S[t.dataset.s]=+t.value;exDraw(e.id)});
     w.addEventListener('change',ev=>{const t=ev.target;if(t.dataset.s){S[t.dataset.s]=+t.value;exDraw(e.id)}});
     w.addEventListener('click',async ev=>{const sb=ev.target.closest('[data-grp] button');if(sb){sb.parentNode.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===sb));S.sh=sb.dataset.val;exDraw(e.id);return}
@@ -1292,7 +1296,7 @@ const exTz=id=>{const S=EXS[id];return{tip:id,...S.v,sekil:S.sh,font:S.font}};
 const exVT={};
 function exDraw(id){
   const w=document.querySelector(`[data-ex="${id}"]`),S=EXS[id];
-  exact('ex'+id,w.querySelector('.exsvg'),exTz(id),{body:COLS[S.body][1],text:COLS[S.text][1]});
+  exact('ex'+id,w.querySelector('.exsvg'),exTz(id),{body:COLS[S.body][1],text:COLS[S.text][1],extra:S.c3!=null?COLS[S.c3][1]:undefined});
   clearTimeout(exVT[id]);exVT[id]=setTimeout(async()=>{try{await exLoad();const r=await Urun3MF.build(exTz(id),{},'x');const cm=r.vol/1000;w.querySelector('[data-vol]').innerHTML=`<b>Malzeme:</b> ${cm.toFixed(1).replace('.',',')} cm³ katı hacim, en fazla yaklaşık ${Math.ceil(cm*1.24)} g PLA (dolgu oranına göre daha az)`}catch(e){}},700);
 }
 async function showDash(email){
@@ -1315,7 +1319,7 @@ async function showDash(email){
     const b=e.target.closest('button[data-act]');if(!b)return;const c=b.closest('.oc'),id=+c.dataset.id,o=PO.find(x=>x.id===id),m=c.querySelector('[data-msg]');
     if(b.dataset.act==='kaydet'){const v=c.querySelector('[data-act=notu]').value;const{error}=await sbc.from('kumluca_siparisler').update({yonetici_notu:v,guncellendi:new Date().toISOString()}).eq('id',id);m.textContent=error?'Kaydedilemedi: '+error.message:'Not kaydedildi.';if(!error)o.yonetici_notu=v}
     if(b.dataset.act==='sil'){if(b.dataset.ok!=='1'){b.dataset.ok='1';b.textContent='Silmek için tekrar bas';setTimeout(()=>{b.dataset.ok='';b.textContent='Sil'},4000);return}const{error}=await sbc.from('kumluca_siparisler').delete().eq('id',id);if(error)m.textContent='Silinemedi: '+error.message;else{PO=PO.filter(x=>x.id!==id);renderOrders()}}
-    if(b.dataset.act==='3mf'){const tz=o.tasarim;b.disabled=true;m.textContent='3MF hazırlanıyor…';try{for(const f of ['lib/opentype.min.js','lib/clipper.js','lib/lamp3mf.js','lib/urun3mf.js'])await loadJs(f);const nm=tz.yazi||tz.a||tz.plaka||'urun';let r;
+    if(b.dataset.act==='3mf'){const tz=o.tasarim;b.disabled=true;m.textContent='3MF hazırlanıyor…';try{for(const f of ['lib/opentype.min.js','lib/clipper.js','lib/qrcode.js','lib/lamp3mf.js','lib/urun3mf.js'])await loadJs(f);const nm=tz.yazi||tz.a||tz.plaka||'urun';let r;
       if(tz.tip==='isim-lambasi')r=await Lamp3MF.build({text:tz.yazi||'İsim',font:+tz.font||0,width:+tz.genislik||200,title:`${o.kod} ${tz.yazi} isim lambasi`,colors:{frame:(COLS[tz.cerceve]||COLS[11])[1],light:(LIGHTS[tz.isik]||LIGHTS[0])[1],text:(COLS[tz.harf]||COLS[1])[1]}});
       else if(tz.tip==='harf-lambasi')r=await Lamp3MF.build({text:(tz.a||'A').slice(0,2),font:+tz.font||0,width:(tz.a||'A').trim().length>1?150:100,title:`${o.kod} harf lambasi`,colors:{frame:(COLS[tz.govde]||COLS[9])[1],light:(LIGHTS[tz.isik]||LIGHTS[0])[1],text:(COLS[tz.yazi_rengi]||COLS[1])[1]}});
       else r=await Urun3MF.build(tz,{},`${o.kod} ${o.urun}`);
