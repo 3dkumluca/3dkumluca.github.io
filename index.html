@@ -311,6 +311,7 @@ a{color:inherit}img,video{max-width:100%}
     <a class="dc" href="#tasarla-isim-lambasi"><div class="im"><img src="img/isim-aylin.jpg" alt="Sıcak sarı ışıkla yanan Aylin isim lambası" loading="lazy" style="object-position:50% 40%"></div><div class="tx"><h3>Işıklı isim lambası</h3><p>Yazını gir; yazı stilini, harf, çerçeve ve ışık rengini seç. Işığı açıp kapatarak gece ve gündüz halini gör.</p><span class="btn btn-or">Tasarlamaya başla</span></div></a>
     <a class="dc" href="#tasarla-anahtarlik"><div class="im" id="hubKey"></div><div class="tx"><h3>İsim anahtarlık</h3><p>İsmini yaz, rengini, şeklini ve süsünü seç. Çantana takacağın tek parça.</p><span class="btn btn-or">Tasarlamaya başla</span></div></a>
     <a class="dc" href="#tasarla-plaka"><div class="im" id="hubPlate"></div><div class="tx"><h3>Plaka anahtarlık</h3><p>Aracının plakasını yaz, zemin rengini ve şeridi seç. Arka yüzüne isim ya da not ekle.</p><span class="btn btn-or">Tasarlamaya başla</span></div></a>
+    <a class="dc" href="#tasarla-litofan"><div class="im"><img src="img/litofan.jpg" alt="Arkadan ışık alınca fotoğraf beliren litofan" loading="lazy"></div><div class="tx"><h3>Fotoğraflı litofan</h3><p>Fotoğrafını yükle, ölçüyü seç; ışık yanınca nasıl görüneceğini dene.</p><span class="btn btn-or">Tasarlamaya başla</span></div></a>
     <a class="dc" href="#tasarla-ay-lambasi"><div class="im"><img src="img/ay-lamba.jpg" alt="Işık yanınca fotoğraf beliren ay lambası" loading="lazy"></div><div class="tx"><h3>Fotoğraflı ay lambası</h3><p>Fotoğrafını yükle, ay lambasında ışık yanınca nasıl görüneceğini dene.</p><span class="btn btn-or">Fotoğrafınla dene</span></div></a>
   </div>
   <div class="other dark"><div><h3>Aklındaki ürün burada yok mu?</h3><p>Figür, maskot, logo ya da tamamen yeni bir fikir; anlat, birlikte tasarlayalım.</p></div><a class="btn btn-or" href="#siparis" data-pre="Başka bir şey">Fikrimi anlatmak istiyorum</a></div>
@@ -441,7 +442,7 @@ textarea.field{min-height:120px;resize:vertical}
   <div class="pv">
     <div class="moonbox"><canvas id="moon" width="560" height="560" role="img" aria-label="Fotoğraflı ay lambası önizlemesi"></canvas></div>
     <div class="pvbar"><button class="chip" type="button" id="mPow" aria-pressed="true">Işık açık</button></div>
-    <p class="note" style="text-align:center;margin-top:10px">Fotoğrafın yalnızca bu cihazda işlenir, hiçbir yere yüklenmez. Siparişte asıl fotoğrafı WhatsApp'tan gönderirsin.</p>
+    <p class="note" style="text-align:center;margin-top:10px">Önizleme bu cihazda hazırlanır. Sipariş verdiğinde fotoğraf baskı için bize iletilir; yalnızca atölyemiz görür.</p>
   </div>
   <div class="ctl">
     <label class="drop" id="mDrop" for="mFile"><svg width="36" height="36" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 16v3h16v-3M12 4v11M7 9l5-5 5 5" fill="none" stroke="var(--or)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg><span id="mDropT">Fotoğraf seç</span><small>ya da buraya sürükle</small></label>
@@ -455,6 +456,31 @@ textarea.field{min-height:120px;resize:vertical}
   </div>
 </div></div>
 </section>
+<section data-page="tasarla-litofan">
+<style>
+.litbox{border-radius:28px;background:radial-gradient(circle at 50% 45%,#2a1a0c,#0b0806 70%);aspect-ratio:1/1;display:grid;place-items:center;position:relative;overflow:hidden}
+.litbox canvas{position:absolute;inset:7%;width:86%;height:86%;object-fit:contain;display:block}
+</style>
+<div class="ph-hero band" style="padding-bottom:clamp(30px,4vw,48px)"><div class="wrap">
+  <div class="crumb"><a href="#anasayfa">Ana sayfa</a>/<a href="#tasarla">Tasarla</a>/<span>Fotoğraflı litofan</span></div>
+  <h1>Fotoğrafınla litofan tasarla</h1>
+</div></div>
+<div class="band"><div class="wrap maker">
+  <div class="pv">
+    <div class="litbox"><canvas id="lit" width="600" height="800" role="img" aria-label="Litofan önizlemesi"></canvas></div>
+    <div class="pvbar"><button class="chip" type="button" id="litPow" aria-pressed="true">Işık açık</button></div>
+    <p class="note" style="text-align:center;margin-top:10px">Önizleme bu cihazda hazırlanır. Sipariş verdiğinde fotoğraf baskı için bize iletilir; yalnızca atölyemiz görür.</p>
+  </div>
+  <div class="ctl">
+    <label class="drop" id="litDrop" for="litFile"><svg width="36" height="36" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 16v3h16v-3M12 4v11M7 9l5-5 5 5" fill="none" stroke="var(--or)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg><span id="litDropT">Fotoğraf seç</span><small>ya da buraya sürükle</small></label>
+    <input id="litFile" type="file" accept="image/*" class="sr">
+    <div><span class="lbl" id="litWL">Genişlik</span><div class="seg" id="litW" role="group" aria-labelledby="litWL"></div><small class="note">Yükseklik fotoğrafının oranına göre ayarlanır (en çok 18 cm).</small></div>
+    <p class="prl" id="litPrice"></p><a class="btn btn-or" id="litOrder" href="#siparis">Bu tasarımı sipariş et</a>
+    <p class="note">İnce bir beyaz panele kabartma olarak basılır; normal ışıkta beyaz bir rölyef gibi görünür, arkasından ışık verilince fotoğraf canlanır. Çerçeveli ve stantlıdır. Yüzlerin net olduğu, iyi ışık almış fotoğraflar en iyi sonucu verir.</p>
+  </div>
+</div></div>
+</section>
+
 
 <!-- ============ SÜREÇ ============ -->
 <section data-page="surec">
@@ -758,6 +784,7 @@ const P=[
  {id:"gundem-figuru",n:"Hamam böceği figürü",c:"figur",real:1,m:[I("gundem-figur.jpg"),I("anahtarlik.jpg")],s:"Kaideli hamam böceği figürü ve anahtarlığı.",d:"Herkesi güldüren hamam böceği; yazılı kaideli figür ya da anahtarlık olarak. Kaideye istediğin yazıyı ekleyebiliriz, arkadaş grubuna esprili bir hediye olur.",o:[["Biçim","Kaideli figür ya da anahtarlık"],["Kaide","İstediğin yazıyla"],["Renk","Modele göre"],["Adet","Arkadaş grubuna çoklu"]],x:["Esprili hediye","Arkadaş grubu","Ofis masası"]},
  {id:"lale-buketi",n:"Lale buketi ve vazo",c:"hediye",real:1,m:[V("lale.mp4","lale-kapak.jpg")],s:"Solmayan renkli laleler ve burgulu vazo.",d:"Pembe, kırmızı, turuncu ve beyaz lalelerden oluşan buket ile renk geçişli burgulu vazo. Hiç solmayan bir çiçek hediyesi.",o:[["Çiçek","Lale, renkleri seçilebilir"],["Vazo","Burgulu, renk geçişli"],["Adet","Çiçek sayısı isteğe göre"],["Kullanım","Masa, raf"]],x:["Anneler günü","Öğretmenler günü","Sevgiliye hediye"]},
  {id:"carpim-carki",n:"Çarpım tablosu çarkı",c:"hediye",real:1,m:[V("carpim-carki.mp4","carpim-carki-kapak.jpg")],s:"Döndürerek çarpım tablosu çalıştıran renkli çarklar.",d:"Her sayı için ayrı renkte, döndürülerek oynanan çarklar. Çocukların çarpım tablosunu oyun gibi tekrar etmesine yardım ediyor; sınıf setleri olarak da hazırlanabilir.",o:[["Set","Farklı sayılar, farklı renkler"],["Kullanım","Evde ve sınıfta"],["Toplu","Sınıf seti"],["Yaş","İlkokul öğrencileri"]],x:["Öğretmenler","İlkokul öğrencileri","Eğitici hediye"]},
+ {id:"litofan",n:"Fotoğraflı litofan",c:"hediye",real:0,tz:"tasarla-litofan",m:[I("litofan.jpg")],s:"Arkadan ışık alınca fotoğrafın beliren ince panel.",d:"Fotoğrafın ince beyaz bir panele kabartma olarak basılır. Koyu yerler kalın, açık yerler incedir; arkasından ışık verince fotoğraf canlı biçimde ortaya çıkar. Çerçeveli ve stantlıdır, pencere önünde, gece lambasının önünde ya da raf üstünde durur.",o:[["Genişlik","8, 10, 12 ya da 15 cm"],["Yükseklik","Fotoğrafın oranına göre, en çok 18 cm"],["Malzeme","Beyaz PLA, 4 mm çerçeve, stant"],["Fotoğraf","Sitede yüklenir"]],x:["Anneler ve babalar günü","Sevgililer günü","Anı ve hatıra"]},
  {id:"ay-lambasi",n:"Fotoğraflı ay lambası",c:"hediye",real:1,tz:"tasarla-ay-lambasi",m:[I("ay-lamba.jpg")],s:"Işık yanınca fotoğrafın ortaya çıkar.",d:"Gönderdiğin fotoğrafı ay yüzeyinin üzerine işliyoruz. Lamba kapalıyken düz bir ay, ışık yandığında sevdiklerinin yüzü beliriyor. Tasarla sayfasında kendi fotoğrafınla deneyebilirsin.",o:[["Kişiselleştirme","Senin fotoğrafın"],["Işık","Turuncu ya da beyaz ışık"],["İçerik","Ay lambası ve standı"],["Onay","Tasarım baskıdan önce gösterilir"]],x:["Anneler ve babalar günü","Yıl dönümü","Doğum hediyesi"]},
  {id:"kahve-figur",n:"Kahve çekirdeği figürü",c:"figur",real:1,m:[I("kahve.jpg")],s:"Masana neşe katan oturan figürler.",d:"Bacaklarını sarkıtıp oturan sevimli kahve çekirdekleri. Kafe tezgahında, ofis masasında ya da kitaplıkta kenara oturtabilirsin.",o:[["Boyut","Masaüstü figür"],["Renk","Kahve tonları"],["Toplu","Kafeler için çoklu adet"],["Kullanım","Raf, tezgah, masa"]],x:["Kafe dekorasyonu","Kahve sever arkadaş","Ofis masası"]},
  {id:"soba",n:"Dekoratif soba",c:"lamba",real:1,m:[I("soba.jpg")],s:"İçinde ateşi yanan mini soba, üstünde çaydanlık ve demlik.",d:"Kapağının ardında odunları ve titreyen ışığıyla yanan küçük bir soba. Üstünde beyaz çaydanlık ve gümüş demlik duruyor; kış akşamlarına sıcak bir köşe dekoru.",o:[["Işık","Alev efektli ışık"],["Parçalar","Soba, baca, çaydanlık, demlik"],["Renk","Siyah soba, beyaz ve gümüş"],["Kullanım","Raf, masa, vitrin"]],x:["Nostalji sevenler","Kış dekoru","Ev hediyesi"]},
@@ -787,7 +814,9 @@ GEN.forEach(g=>P.push({id:g.id,n:g.n,c:g.c,gen:1,tz:'tasarla-'+g.id,s:g.s,d:g.d+
 /* fiyatlar (TL / adet). Işıklı isim lambası boyuta göre: LAMP_PR */
 const PRICES={"isim-lambasi": 1000, "el-yazisi-isimlik": 1000, "kar-kuresi": 300, "kozalak-ev": 300, "ev-lambasi": 300, "noel-baba-figuru": 50, "noel-cizmesi": 50, "noel-kutusu": 400, "noel-seti": 100, "gundem-figuru": 250, "lale-buketi": 800, "carpim-carki": 500, "ay-lambasi": 500, "kahve-figur": 75, "isim-anahtarlik": 50, "plaka-anahtarlik": 50, "logo-anahtarlik": 100, "kapi-isimligi": 150, "masa-isimligi": 250, "evcil-kunye": 50, "bavul-etiketi": 50, "bardak-altligi": 100, "isimli-susu": 50, "harf-lambasi": 200, "isimli-kalemlik": 300, "soba": 300, "anitkabir": 500, "termos": 250, "mezar": 400, "kahve-sunum": 450, "kahve-fincan": 100, "kardan-adam": 300, "balon": 400, "tutsuluk": 250};
 const LAMP_PR={150:1000,200:1100,250:1200,300:1300};
-P.forEach(p=>{if(PRICES[p.id])p.pr=PRICES[p.id];if(p.id==='isim-lambasi'||p.id==='el-yazisi-isimlik')p.from=1});
+const LIT_PR={80:225,100:250,120:275,150:300};
+PRICES.litofan=225;
+P.forEach(p=>{if(PRICES[p.id])p.pr=PRICES[p.id];if(p.id==='isim-lambasi'||p.id==='el-yazisi-isimlik'){p.from=1;p.sizes=Object.entries(LAMP_PR).map(([w,v])=>[w/10+' cm',v])}if(p.id==='litofan'){p.from=1;p.sizes=Object.entries(LIT_PR).map(([w,v])=>[w/10+' cm',v])}});
 const PM=Object.fromEntries(P.map(p=>[p.id,p]));
 const tl=n=>n.toLocaleString('tr-TR')+' TL';
 const prLabel=p=>p.pr?(p.from?tl(p.pr)+"'den başlayan":tl(p.pr)):'';
@@ -838,7 +867,7 @@ function renderProduct(id){
   $('pdCrumb').innerHTML=`<a href="#anasayfa">Ana sayfa</a>/<a href="#urunler">Ürünler</a>/<span>${esc(p.n)}</span>`;
   const media=p.m?`<div class="main" id="pdMain"></div>${p.m.length>1?`<div class="thumbs" id="pdThumbs">${p.m.map((x,k)=>`<button type="button" data-k="${k}" aria-label="Görsel ${k+1}"><img src="img/${x.i||x.p}" alt="" loading="lazy">${x.v?'<span class="pl">▶</span>':''}</button>`).join('')}</div>`:''}`:`<div class="main">${p.gen?genThumb(p.id):art(p.art)}</div>`;
   $('pd').innerHTML=`<div class="media">${media}</div>
-  <div><a class="cat" href="#urunler" data-cat="${p.c}">${ct}</a><h1>${esc(p.n)}</h1>${p.pr?`<p class="pd-price">${p.from?`${tl(p.pr)}'den başlıyor<small>15 cm ${tl(LAMP_PR[150])}, 20 cm ${tl(LAMP_PR[200])}, 25 cm ${tl(LAMP_PR[250])}, 30 cm ${tl(LAMP_PR[300])}</small>`:`${tl(p.pr)}<small> / adet</small>`}</p>`:''}<p class="lede">${esc(p.d)}</p>
+  <div><a class="cat" href="#urunler" data-cat="${p.c}">${ct}</a><h1>${esc(p.n)}</h1>${p.pr?`<p class="pd-price">${p.from?`${tl(p.pr)}'den başlıyor<small>${p.sizes.map(([a,v])=>a+' '+tl(v)).join(', ')}</small>`:`${tl(p.pr)}<small> / adet</small>`}</p>`:''}<p class="lede">${esc(p.d)}</p>
   ${p.real?'':'<p class="note" style="margin-top:12px">Görsel, ürünü anlatan bir önizleme çizimidir; senin siparişine göre tasarlanıp basılır.</p>'}
   <div class="opts">${p.o.map(([a,b])=>`<div class="opt"><small>${a}</small><b>${b}</b></div>`).join('')}</div>
   <div class="pd-ideas"><h3>Kimler için güzel bir hediye?</h3><ul class="ticks" style="margin-top:12px">${p.x.map(x=>`<li>${x}</li>`).join('')}</ul></div>
@@ -901,7 +930,7 @@ if(document.fonts)document.fonts.ready.then(drawLamp);
 /* ---------- boyut + yardımcılar ---------- */
 let l3w=200;
 $('lW').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;l3w=+b.dataset.w;lampPrice();$('lW').querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b))});
-const LV='?v=20261212g';
+const LV='?v=20261212h';
 const loadJs=src=>new Promise((ok,no)=>{if(src.startsWith('lib/')&&!src.includes('?'))src+=LV;if(document.querySelector(`script[src="${src}"]`))return ok();const s=document.createElement('script');s.src=src;s.onload=ok;s.onerror=()=>no(new Error('Dosya yüklenemedi: '+src));document.head.appendChild(s)});
 const tr2a=t=>t.replace(/[çÇ]/g,'c').replace(/[ğĞ]/g,'g').replace(/[ıİ]/g,'i').replace(/[öÖ]/g,'o').replace(/[şŞ]/g,'s').replace(/[üÜ]/g,'u').replace(/[^a-zA-Z0-9]+/g,'-').replace(/^-|-$/g,'').toLowerCase()||'isim';
 /* ---------- anahtarlık tasarlayıcı ---------- */
@@ -1016,6 +1045,37 @@ function moonPhotoBlob(){ // önizlemedeki fotoğraf yerleşimi, 800×800, önde
   const g=c.getContext('2d');g.fillStyle='#fff';g.fillRect(0,0,N,N);g.drawImage(im,ox,oy,w,h);
   return new Promise(r=>c.toBlob(r,'image/jpeg',.88));
 }
+/* ---------- fotoğraflı litofan ---------- */
+const LT={img:null,w:100,on:true};
+$('litW').innerHTML=Object.entries(LIT_PR).map(([w,v])=>`<button type="button" class="chip" data-w="${w}" aria-pressed="${+w===100}">${w/10} cm · ${tl(v)}</button>`).join('');
+function litPrice(){$('litPrice').innerHTML=prHtml(LIT_PR[LT.w])}
+function drawLit(){
+  const c=$('lit'),g=c.getContext('2d');g.clearRect(0,0,c.width,c.height);
+  if(!LT.img){c.width=600;c.height=800;g.fillStyle='rgba(255,235,200,.08)';g.fillRect(40,40,520,720);g.fillStyle='#c9b9a3';g.font='600 26px Manrope,sans-serif';g.textAlign='center';g.fillText('Fotoğrafını seç,',300,390);g.fillText('burada görünsün',300,426);return}
+  const im=LT.img,ar=Math.min(180/LT.w,Math.max(40/LT.w,im.naturalHeight/im.naturalWidth)),W=600,H=Math.round(600*ar),F=24;c.width=W;c.height=H;
+  g.fillStyle=LT.on?'#fff1d6':'#f2efe9';g.fillRect(0,0,W,H);
+  const sh=Math.min(im.naturalHeight,im.naturalWidth*ar),sy=(im.naturalHeight-sh)/2;g.drawImage(im,0,sy,im.naturalWidth,sh,F,F,W-2*F,H-2*F);
+  const d=g.getImageData(F,F,W-2*F,H-2*F),p=d.data;
+  for(let k=0;k<p.length;k+=4){const L=(.299*p[k]+.587*p[k+1]+.114*p[k+2])/255;
+    if(LT.on){p[k]=40+215*L;p[k+1]=18+208*L*L*.3+200*L*.7;p[k+2]=4+166*L*L}else{const v=225+20*L;p[k]=v;p[k+1]=v*.99;p[k+2]=v*.96}}
+  g.putImageData(d,F,F);
+}
+drawLit();
+function litFile(f){if(!f||!f.type.startsWith('image/'))return;const im=new Image();im.onload=()=>{LT.img=im;$('litDropT').textContent='Fotoğrafı değiştir';drawLit()};im.src=URL.createObjectURL(f)}
+$('litFile').addEventListener('change',e=>litFile(e.target.files[0]));
+{const z=$('litDrop');['dragenter','dragover'].forEach(t=>z.addEventListener(t,e=>{e.preventDefault();z.classList.add('over')}));['dragleave','drop'].forEach(t=>z.addEventListener(t,e=>{e.preventDefault();z.classList.remove('over')}));z.addEventListener('drop',e=>litFile(e.dataTransfer.files[0]))}
+pick($('litW'),b=>{LT.w=+b.dataset.w;litPrice();drawLit()});
+$('litPow').onclick=()=>{LT.on=!LT.on;$('litPow').setAttribute('aria-pressed',LT.on);$('litPow').textContent=LT.on?'Işık açık':'Işık kapalı';drawLit()};
+function photoUpload(im,maxSide){ // fotoğrafı küçültüp kapalı fotoğraf alanına yükler; dosya adını döndürür
+  const name=(crypto.randomUUID?crypto.randomUUID():'00000000-0000-4000-8000-'+Date.now().toString(16).padStart(12,'0').slice(-12))+'.jpg';
+  const k=Math.min(1,maxSide/Math.max(im.naturalWidth,im.naturalHeight)),c=document.createElement('canvas');c.width=Math.round(im.naturalWidth*k);c.height=Math.round(im.naturalHeight*k);c.getContext('2d').drawImage(im,0,0,c.width,c.height);
+  const p=new Promise(r=>c.toBlob(r,'image/jpeg',.9)).then(b=>fetch(`${SB_URL}/storage/v1/object/kumluca-foto/${name}`,{method:'POST',headers:{apikey:SB_KEY,Authorization:'Bearer '+SB_KEY,'Content-Type':'image/jpeg'},body:b})).then(r=>{if(!r.ok)throw new Error(r.status);return true}).catch(()=>false);
+  return{name,p};
+}
+$('litOrder').addEventListener('click',()=>{
+  const tz={tip:'litofan',gen:LT.w/10};
+  if(LT.img){const u=photoUpload(LT.img,1600);tz.foto=u.name;fotoUp=u.p.then(ok=>{if(!ok)delete tz.foto;return ok})}else fotoUp=null;
+  pre={t:'Fotoğraflı litofan',q:1,col:'',d:`Genişlik: ${LT.w/10} cm\n${LT.img?'Fotoğrafı sitede yükledim.':'Fotoğrafı bu mesajın ardından göndereceğim.'}`,tz}});
 $('mOrder').addEventListener('click',()=>{
   const tz={tip:'ay-lambasi',isik:M.li};
   if(M.img){const name=(crypto.randomUUID?crypto.randomUUID():'00000000-0000-4000-8000-'+Date.now().toString(16).padStart(12,'0').slice(-12))+'.jpg';tz.foto=name;
@@ -1103,10 +1163,10 @@ $('dhub').insertAdjacentHTML('beforeend',GEN.map(g=>`<a class="dc" href="#tasarl
 /* tasarla sayfalarında fiyat */
 const prHtml=n=>`Fiyat: <b>${tl(n)}</b> / adet`;
 function lampPrice(){$('lPrice').innerHTML=prHtml(LAMP_PR[l3w]||LAMP_PR[200])}
-lampPrice();
+lampPrice();litPrice();
 [['kPrice','isim-anahtarlik'],['pPrice','plaka-anahtarlik'],['mPrice','ay-lambasi']].forEach(([e,id])=>{$(e).innerHTML=prHtml(PM[id].pr)});
 document.querySelectorAll('[data-pr]').forEach(e=>{const p=PM[e.dataset.pr];if(p&&p.pr)e.innerHTML=prHtml(p.pr)});
-const TZ=[["isim-lambasi","Işıklı isim lambası"],["anahtarlik","İsim anahtarlık"],["plaka","Plaka anahtarlık"],["ay-lambasi","Ay lambası"],...GEN.map(g=>[g.id,g.n])];
+const TZ=[["isim-lambasi","Işıklı isim lambası"],["anahtarlik","İsim anahtarlık"],["plaka","Plaka anahtarlık"],["ay-lambasi","Ay lambası"],["litofan","Litofan"],...GEN.map(g=>[g.id,g.n])];
 $('hubJump').innerHTML=TZ.map(([k,n])=>`<a class="chip" style="display:inline-flex;align-items:center;text-decoration:none" href="#tasarla-${k}">${n}</a>`).join('');
 $('stP').textContent=P.length;$('stT').textContent=TZ.length;
 
@@ -1147,6 +1207,7 @@ F.forEach(k=>{const v=store.get(k);if(v!==null)$(k).value=v});
 if(!$('oType').value)$('oType').selectedIndex=0;
 function unitPrice(t){
   if(curTz&&curTzFor===t&&curTz.tip==='isim-lambasi'&&LAMP_PR[curTz.genislik])return LAMP_PR[curTz.genislik];
+  if(curTz&&curTzFor===t&&curTz.tip==='litofan'&&LIT_PR[curTz.gen*10])return LIT_PR[curTz.gen*10];
   const p=P.find(x=>x.n===t);return p&&p.pr||0;
 }
 function msg(){
@@ -1169,7 +1230,7 @@ $('reset').addEventListener('click',()=>{$('f').reset();$('oQty').value=1;curTz=
 /* ---------- Supabase: sipariş kaydı ---------- */
 const SB_URL='https://oajewkkrhwoosjbrfgkj.supabase.co', SB_KEY='sb_publishable_5WaD5KmquuhaiEFrb0MSag_4iJKNRHW';
 async function saveOrder(){
-  if(fotoUp&&curTz&&curTz.tip==='ay-lambasi'){const ok=await Promise.race([fotoUp,new Promise(r=>setTimeout(()=>r(false),15000))]);if(!ok){delete curTz.foto;$('oDet').value=$('oDet').value.replace('Fotoğrafı sitede yükledim.','Fotoğraf yüklenemedi, WhatsApp\'tan göndereceğim.')}}
+  if(fotoUp&&curTz&&(curTz.tip==='ay-lambasi'||curTz.tip==='litofan')){const ok=await Promise.race([fotoUp,new Promise(r=>setTimeout(()=>r(false),15000))]);if(!ok){delete curTz.foto;$('oDet').value=$('oDet').value.replace('Fotoğrafı sitede yükledim.','Fotoğraf yüklenemedi, WhatsApp\'tan göndereceğim.')}}
   const t=$('oType').value, body={p:{urun:t,adet:Math.max(1,parseInt($('oQty').value)||1),musteri_adi:$('oName').value,telefon:$('oTel').value,renk:$('oCol').value,detay:$('oDet').value,ne_zaman:$('oDate').value,tasarim:curTz&&curTzFor===t?curTz:null}};
   const ctl=new AbortController(), tm=setTimeout(()=>ctl.abort(),5000);
   try{
@@ -1240,7 +1301,7 @@ function oCard(o){
   <div class="og">${cell('Ürün',`${o.urun} × ${o.adet}`)}${cell('Müşteri',o.musteri_adi)}${cell('Telefon',o.telefon)}${cell('Renk',o.renk)}${cell('Ne zaman',o.ne_zaman)}</div>
   ${o.detay?`<pre class="det">${esc(o.detay)}</pre>`:''}
   <label class="lbl" for="nt${o.id}">Not</label><textarea class="field" id="nt${o.id}" data-act="notu" placeholder="Fiyat, kargo, ödeme notu…">${esc(o.yonetici_notu||'')}</textarea>
-  <div class="oacts"><button class="btn btn-soft" type="button" data-act="kaydet">Notu kaydet</button>${tz.tip&&(tz.tip!=='ay-lambasi'||tz.foto)?'<button class="btn btn-or" type="button" data-act="3mf">3MF indir</button>':''}${tz.foto?'<button class="btn btn-soft" type="button" data-act="foto">Fotoğrafı indir</button>':''}${tz.tip==='ay-lambasi'&&!tz.foto?'<span class="note" style="align-self:center">Fotoğraf yüklenmemiş: WhatsApp\'tan gelir.</span>':''}${tel?`<a class="btn btn-wa" href="https://wa.me/${tel}?text=${encodeURIComponent(`Merhaba${o.musteri_adi?' '+o.musteri_adi:''}, 3D Kumluca'dan yazıyoruz. ${o.kod} numaralı siparişiniz hakkında:`)}" rel="noopener">${WAG}Müşteriye yaz</a>`:''}<button class="btn btn-soft" type="button" data-act="sil">Sil</button></div><p class="pmsg" data-msg></p></article>`;
+  <div class="oacts"><button class="btn btn-soft" type="button" data-act="kaydet">Notu kaydet</button>${tz.tip&&((tz.tip!=='ay-lambasi'&&tz.tip!=='litofan')||tz.foto)?'<button class="btn btn-or" type="button" data-act="3mf">3MF indir</button>':''}${tz.foto?'<button class="btn btn-soft" type="button" data-act="foto">Fotoğrafı indir</button>':''}${(tz.tip==='ay-lambasi'||tz.tip==='litofan')&&!tz.foto?'<span class="note" style="align-self:center">Fotoğraf yüklenmemiş: WhatsApp\'tan gelir.</span>':''}${tel?`<a class="btn btn-wa" href="https://wa.me/${tel}?text=${encodeURIComponent(`Merhaba${o.musteri_adi?' '+o.musteri_adi:''}, 3D Kumluca'dan yazıyoruz. ${o.kod} numaralı siparişiniz hakkında:`)}" rel="noopener">${WAG}Müşteriye yaz</a>`:''}<button class="btn btn-soft" type="button" data-act="sil">Sil</button></div><p class="pmsg" data-msg></p></article>`;
 }
 function renderOrders(){
   const q=($('pQ')?.value||'').trim().toLocaleLowerCase('tr');
@@ -1371,6 +1432,7 @@ async function showDash(email){
     if(b.dataset.act==='3mf'){const tz=o.tasarim;b.disabled=true;m.textContent='3MF hazırlanıyor…';try{for(const f of ['lib/opentype.min.js','lib/clipper.js','lib/qrcode.js','lib/lamp3mf.js','lib/urun3mf.js'])await loadJs(f);const nm=tz.yazi||tz.a||tz.plaka||'urun';let r;
       if(tz.tip==='isim-lambasi')r=await Lamp3MF.build({text:tz.yazi||'İsim',font:+tz.font||0,width:+tz.genislik||200,title:`${o.kod} ${tz.yazi} isim lambasi`,colors:{frame:(COLS[tz.cerceve]||COLS[11])[1],light:(LIGHTS[tz.isik]||LIGHTS[0])[1],text:(COLS[tz.harf]||COLS[1])[1]}});
       else if(tz.tip==='harf-lambasi')r=await Lamp3MF.build({text:(tz.a||'A').slice(0,2),font:+tz.font||0,width:(tz.a||'A').trim().length>1?150:100,title:`${o.kod} harf lambasi`,colors:{frame:(COLS[tz.govde]||COLS[9])[1],light:(LIGHTS[tz.isik]||LIGHTS[0])[1],text:(COLS[tz.yazi_rengi]||COLS[1])[1]}});
+      else if(tz.tip==='litofan'){m.textContent='Fotoğraf indiriliyor…';const im=await fotoImg(tz.foto);m.textContent='3MF hazırlanıyor…';r=await Urun3MF.build({tip:'litofan',img:litoGrid(im,(+tz.gen||10)*10)},{},`${o.kod} litofan`)}
       else if(tz.tip==='ay-lambasi'){m.textContent='Fotoğraf indiriliyor…';const im=await fotoImg(tz.foto),FN=500,c=document.createElement('canvas');c.width=c.height=FN;const g=c.getContext('2d');g.drawImage(im,0,0,FN,FN);const d=g.getImageData(0,0,FN,FN).data,L=new Float32Array(FN*FN);
         for(let i=0;i<FN*FN;i++)L[i]=(0.299*d[4*i]+0.587*d[4*i+1]+0.114*d[4*i+2])/255;const srt=Float32Array.from(L).sort(),lo=srt[Math.floor(FN*FN*.02)],hi=srt[Math.floor(FN*FN*.98)];for(let i=0;i<FN*FN;i++)L[i]=Math.min(1,Math.max(0,(L[i]-lo)/Math.max(.05,hi-lo)));
         m.textContent='3MF hazırlanıyor (küre, biraz sürebilir)…';r=await Urun3MF.build({tip:'ay-lambasi',fotoL:L,fotoN:FN},{},`${o.kod} ay lambasi`)}
@@ -1394,7 +1456,7 @@ async function panelInit(){
 $('pOut').onclick=async()=>{await sbc.auth.signOut();clearInterval(pTimer);showLogin('Çıkış yapıldı.')};
 
 /* ---------- yönlendirici ---------- */
-const TITLES={...Object.fromEntries(PAGES),siparis:'Sipariş',panel:'Sipariş paneli','tasarla-isim-lambasi':'Işıklı isim lambası tasarla','tasarla-anahtarlik':'İsim anahtarlık tasarla','tasarla-ay-lambasi':'Fotoğraflı ay lambası tasarla','tasarla-plaka':'Plaka anahtarlık tasarla',...Object.fromEntries(GEN.map(g=>['tasarla-'+g.id,g.n+' tasarla']))};
+const TITLES={...Object.fromEntries(PAGES),siparis:'Sipariş',panel:'Sipariş paneli','tasarla-isim-lambasi':'Işıklı isim lambası tasarla','tasarla-anahtarlik':'İsim anahtarlık tasarla','tasarla-litofan':'Fotoğraflı litofan tasarla','tasarla-ay-lambasi':'Fotoğraflı ay lambası tasarla','tasarla-plaka':'Plaka anahtarlık tasarla',...Object.fromEntries(GEN.map(g=>['tasarla-'+g.id,g.n+' tasarla']))};
 /* ---------- ziyaret sayacı (yöneticiler sayılmaz) ---------- */
 const TRK=(()=>{
   const ls=(k,v)=>{try{if(v===undefined)return localStorage.getItem('3dk-'+k);localStorage.setItem('3dk-'+k,v)}catch(e){return null}};
