@@ -905,7 +905,7 @@ if(document.fonts)document.fonts.ready.then(drawLamp);
 /* ---------- boyut + yardımcılar ---------- */
 let l3w=200;
 $('lW').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;l3w=+b.dataset.w;lampPrice();$('lW').querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b))});
-const LV='?v=20261213a';
+const LV='?v=20261213b';
 const loadJs=src=>new Promise((ok,no)=>{if(src.startsWith('lib/')&&!src.includes('?'))src+=LV;if(document.querySelector(`script[src="${src}"]`))return ok();const s=document.createElement('script');s.src=src;s.onload=ok;s.onerror=()=>no(new Error('Dosya yüklenemedi: '+src));document.head.appendChild(s)});
 const tr2a=t=>t.replace(/[çÇ]/g,'c').replace(/[ğĞ]/g,'g').replace(/[ıİ]/g,'i').replace(/[öÖ]/g,'o').replace(/[şŞ]/g,'s').replace(/[üÜ]/g,'u').replace(/[^a-zA-Z0-9]+/g,'-').replace(/^-|-$/g,'').toLowerCase()||'isim';
 /* ---------- anahtarlık tasarlayıcı ---------- */
