@@ -473,6 +473,7 @@ textarea.field{min-height:120px;resize:vertical}
 <!-- ============ TASARLA: HARF MAGNET ============ -->
 <section data-page="tasarla-harf-magnet">
 <style>
+.hm-pv,.hm-pv *{-webkit-touch-callout:none;-webkit-user-select:none;user-select:none;-webkit-tap-highlight-color:transparent}
 .hm-pv{display:grid;grid-template-columns:64px minmax(0,1fr);gap:12px;align-items:start}
 .hm-tray{display:grid;gap:8px}
 .hm-tray button{width:64px;height:64px;border-radius:16px;border:0;background:var(--card);cursor:grab;padding:8px;display:grid;place-items:center;touch-action:none}
@@ -1257,6 +1258,9 @@ document.addEventListener('pointerup',e=>{if(!hmTrayK)return;const k=hmTrayK;hmT
 $('hmTray').addEventListener('keydown',e=>{const b=e.target.closest('[data-k]');if(b&&(e.key==='Enter'||e.key===' ')){e.preventDefault();hmAdd(b.dataset.k)}});
 /* tuvalde seç, taşı, büyüt, döndür */
 const hmSvgEl=$('hmSvg');hmSvgEl.setAttribute('tabindex','0');
+/* mobilde basılı tutunca tarayıcı menüsü (indir, paylaş…) açılmasın */
+document.querySelector('.hm-pv').addEventListener('contextmenu',e=>e.preventDefault());
+['selectstart','dragstart'].forEach(ev=>document.querySelector('.hm-pv').addEventListener(ev,e=>e.preventDefault()));
 hmSvgEl.addEventListener('pointerdown',e=>{
   const h=e.target.closest('[data-h]'),g=e.target.closest('[data-sel]'),p=hmPt(e);
   if(h&&HM.sel!=null&&HM.sel!=='harf'){const st=hmState(HM.sel);hmDrag={m:h.dataset.h,p0:p,st0:{...st}}}
