@@ -357,6 +357,7 @@ document.getElementById('introX').onclick=function(){clearTimeout(t1);clearTimeo
     <a class="dc" href="#tasarla-isim-lambasi"><div class="im"><img src="img/isim-aylin.jpg" alt="Sıcak sarı ışıkla yanan Aylin isim lambası" loading="lazy" style="object-position:50% 40%"></div><div class="tx"><h3>Işıklı isim lambası</h3><p>Yazını gir; yazı stilini, harf, çerçeve ve ışık rengini seç. Işığı açıp kapatarak gece ve gündüz halini gör.</p><span class="btn btn-or">Tasarlamaya başla</span></div></a>
     <a class="dc" href="#tasarla-anahtarlik"><div class="im" id="hubKey"></div><div class="tx"><h3>İsim anahtarlık</h3><p>İsmini yaz, rengini, şeklini ve süsünü seç. Çantana takacağın tek parça.</p><span class="btn btn-or">Tasarlamaya başla</span></div></a>
     <a class="dc" href="#tasarla-plaka"><div class="im" id="hubPlate"></div><div class="tx"><h3>Plaka anahtarlık</h3><p>Aracının plakasını yaz, zemin rengini ve şeridi seç. Arka yüzüne isim ya da not ekle.</p><span class="btn btn-or">Tasarlamaya başla</span></div></a>
+    <a class="dc" href="#tasarla-harf-magnet"><div class="im"><img src="img/s-harf-magnet.jpg" alt="Büyük M harfi üstünde Meva yazılı, balon, uçak, araba, kiraz ve fiyonk süslü magnet" loading="lazy"></div><div class="tx"><h3>Harf magnet</h3><p>Baş harf ve isim yaz, süsleri sürükleyip yerleştir, renklerini seç.</p><span class="btn btn-or">Hemen tasarla</span></div></a>
     <a class="dc" href="#tasarla-ay-lambasi"><div class="im"><img src="img/ay-lamba.jpg" alt="Işık yanınca fotoğraf beliren ay lambası" loading="lazy"></div><div class="tx"><h3>Fotoğraflı ay lambası</h3><p>Fotoğrafını yükle, ay lambasında ışık yanınca nasıl görüneceğini dene.</p><span class="btn btn-or">Fotoğrafınla dene</span></div></a>
   </div>
   <div class="other dark"><div><h3>Aklındaki ürün burada yok mu?</h3><p>Figür, maskot, logo ya da tamamen yeni bir fikir; anlat, birlikte tasarlayalım.</p></div><a class="btn btn-or" href="#siparis" data-pre="Başka bir şey">Fikrimi anlatmak istiyorum</a></div>
@@ -465,6 +466,58 @@ textarea.field{min-height:120px;resize:vertical}
     <div><label class="lbl" for="pQty">Adet</label><div class="qty"><button type="button" data-q="-1" data-for="pQty" aria-label="Azalt">−</button><input class="field" id="pQty" type="number" min="1" value="1" inputmode="numeric"><button type="button" data-q="1" data-for="pQty" aria-label="Artır">+</button></div></div>
     <p class="prl" id="pPrice"></p><a class="btn btn-or" id="pOrder" href="#siparis">Bu tasarımı sipariş et</a>
     <p class="note">Galeri, oto yıkama ya da servisler için toplu plaka anahtarlık da yapıyoruz; adedi yazman yeterli.</p>
+  </div>
+</div></div>
+</section>
+
+<!-- ============ TASARLA: HARF MAGNET ============ -->
+<section data-page="tasarla-harf-magnet">
+<style>
+.hm-pv{display:grid;grid-template-columns:64px minmax(0,1fr);gap:12px;align-items:start}
+.hm-tray{display:grid;gap:8px}
+.hm-tray button{width:64px;height:64px;border-radius:16px;border:0;background:var(--card);cursor:grab;padding:8px;display:grid;place-items:center;touch-action:none}
+.hm-tray button:hover,.hm-tray button:focus-visible{background:var(--line)}
+.hm-tray svg{width:100%;height:100%;fill:var(--ink)}
+.hm-st{border-radius:28px;background:radial-gradient(circle at 50% 40%,#3a312b,#15110e);aspect-ratio:1/1;overflow:hidden;position:relative}
+.hm-st svg{width:100%;height:100%;display:block;touch-action:none;user-select:none;-webkit-user-select:none}
+.hm-st [data-sel]{cursor:move}
+.hm-st .hd{cursor:nwse-resize}.hm-st .hr{cursor:grab}
+.hm-load{position:absolute;inset:0;display:grid;place-items:center;color:#f4f1ea;font-weight:700}
+.hm-sel{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-top:12px}
+.hm-sel b{margin-right:auto}
+.hm-warn{margin:0;padding:12px 14px;border-radius:14px;background:#fff3d1;color:#5c4300;font-size:14px}
+.hm-warn:empty{display:none}
+@media(max-width:860px){.hm-pv{grid-template-columns:1fr}.hm-tray{grid-template-columns:repeat(5,1fr);order:-1}.hm-tray button{width:100%;height:auto;aspect-ratio:1}}
+</style>
+<div class="ph-hero band" style="padding-bottom:clamp(30px,4vw,48px)"><div class="wrap">
+  <div class="crumb"><a href="#anasayfa">Ana sayfa</a>/<a href="#tasarla">Tasarla</a>/<span>Harf magnet</span></div>
+  <h1>Harf magnetini tasarla</h1>
+  <p class="lede" style="max-width:60ch">Baş harfi ve ismi yaz. Yandaki süslerden birine dokununca harfin üstüne eklenir; sürükleyip yerleştir, köşesinden büyüt. Süs seçiliyken bir renge dokunursan rengi değişir.</p>
+</div></div>
+<div class="band"><div class="wrap maker">
+  <div class="pv">
+    <div class="hm-pv">
+      <div class="hm-tray" id="hmTray" role="group" aria-label="Süs ekle"></div>
+      <div>
+        <div class="hm-st"><svg id="hmSvg" role="img" aria-label="Harf magnet önizlemesi"></svg><div class="hm-load" id="hmLoad">Hazırlanıyor…</div></div>
+        <div class="hm-sel" id="hmSel"></div>
+      </div>
+    </div>
+    <p class="note" style="text-align:center;margin-top:10px">Önizleme, baskı dosyasıyla aynı ölçülerden çizilir. Beyaz kenar, magnetin zeminidir; arkasında iki mıknatıs yuvası olur.</p>
+  </div>
+  <div class="ctl">
+    <div style="display:grid;grid-template-columns:90px 1fr;gap:12px">
+      <div><label class="lbl" for="hmH">Baş harf</label><input class="field" id="hmH" maxlength="1" value="M" autocomplete="off" style="text-align:center;font-weight:800;text-transform:uppercase"></div>
+      <div><label class="lbl" for="hmN">İsim</label><input class="field" id="hmN" maxlength="14" value="Meva" autocomplete="off"></div>
+    </div>
+    <div><span class="lbl" id="hmCl">Renk: <span id="hmCt"></span></span><div class="sw" id="hmCol" role="group" aria-labelledby="hmCl"></div></div>
+    <div><span class="lbl" id="hmNfL">İsim yazı tipi</span><div class="seg" id="hmNf" role="group" aria-labelledby="hmNfL"></div></div>
+    <div><span class="lbl" id="hmHfL">Harf yazı tipi</span><div class="seg" id="hmHf" role="group" aria-labelledby="hmHfL"></div></div>
+    <div><span class="lbl" id="hmBL">Harf yüksekliği</span><div class="seg" id="hmB" role="group" aria-labelledby="hmBL"></div></div>
+    <p class="hm-warn" id="hmWarn" aria-live="polite"></p>
+    <div><label class="lbl" for="hmQty">Adet</label><div class="qty"><button type="button" data-q="-1" data-for="hmQty" aria-label="Azalt">−</button><input class="field" id="hmQty" type="number" min="1" value="1" inputmode="numeric"><button type="button" data-q="1" data-for="hmQty" aria-label="Artır">+</button></div></div>
+    <a class="btn btn-or" id="hmOrder" href="#siparis">Bu tasarımı sipariş et</a>
+    <p class="note">Magnet buzdolabına, kapıya ya da metal panoya yapışır. Mıknatıslar dahildir.</p>
   </div>
 </div></div>
 </section>
@@ -827,6 +880,7 @@ const P=[
  {id:"balon",n:"Işıklı sıcak hava balonu",c:"lamba",real:1,m:[I("balon.jpg")],s:"Şeffaf balonu içeriden aydınlanan lamba.",d:"Örgü desenli sepetin içindeki ışık, şeffaf basılan balonu içeriden aydınlatıyor. Kapadokya hatırası, gece lambası ya da raf dekoru olarak.",o:[["Işık","Sepette alev efektli ışık"],["Balon","Şeffaf ya da renkli"],["Sepet","Örgü desenli"],["Kullanım","Gece lambası, raf"]],x:["Gezginler","Çocuk odası","Doğum günü hediyesi"]},
  {id:"tutsuluk",n:"Tütsülük",c:"figur",real:1,m:[I("tutsuluk.jpg")],s:"Kılıç tutan ninja figürlü tütsü tabağı.",d:"Ninjanın uzattığı kılıç tütsü çubuğunu taşıyor; düşen kül uzun tabağın içinde toplanıyor. Çalışma masası ya da meditasyon köşesi için.",o:[["Parçalar","Ninja figürü ve tabak"],["Renk","Siyah, istersen başka renk"],["Kullanım","Tütsü, masa dekoru"],["Boyut","Yaklaşık tütsü boyu"]],x:["Tütsü sevenler","Erkeklere hediye","Çalışma masası"]},
  {id:"isim-anahtarlik",n:"İsim anahtarlık",c:"anahtarlik",art:"name",tz:"tasarla-anahtarlik",s:"İsmin, istediğin renkte ve şekilde.",d:"İsmin ya da kısa bir kelime, seçtiğin renkte ve şekilde basılıyor. Tasarla sayfasında nasıl görüneceğini hemen deneyebilirsin.",o:[["Yazı","14 karaktere kadar"],["Şekil","Oval, kalp, yıldız, dikdörtgen"],["Renk","Tek ya da çift renk"],["Halka","Metal halka dahil"]],x:["Okul çantası","Sevgiliye hediye","Ekip ya da sınıf hediyesi"]},
+ {id:"harf-magnet",n:"Harf magnet",c:"hediye",tz:"tasarla-harf-magnet",m:[I("s-harf-magnet.jpg")],s:"Baş harf, isim ve seçtiğin süslerle buzdolabı magneti.",d:"Büyük baş harfin üstüne isim yazılır; balon, uçak, araba, kiraz, fiyonk, kalp, yıldız, çiçek, taç ve kelebek süslerinden istediğini ekleyip yerleştirirsin. Beyaz kenarlı, çok renkli tek parça basılır; arkasında mıknatıs yuvaları vardır.",o:[["Harf yüksekliği","8, 10, 12 ya da 15 cm"],["Süs","10 çeşit, en fazla 12 adet"],["Renk","Tek baskıda en fazla 4 renk"],["Mıknatıs","Arkada 2 yuva, mıknatıs dahil"]],x:["Çocuk odası kapısı","Doğum günü hediyesi","Kardeş magnetleri"]},
  {id:"plaka-anahtarlik",n:"Plaka anahtarlık",c:"anahtarlik",art:"plate",tz:"tasarla-plaka",s:"Aracının plakası, cebinde.",d:"Aracının plakasını minik bir anahtarlığa dönüştürüyoruz. Tasarla sayfasında kendi plakanla deneyebilirsin. Yeni araç alan biri için güzel bir hediye; galeriler için toplu yapılabilir.",o:[["Kişiselleştirme","Plaka yazısı"],["Renk","Beyaz zemin, siyah yazı"],["Halka","Metal halka dahil"],["Toplu","Galeriler için"]],x:["Yeni araç hediyesi","Galeri ve servisler","Babalar günü"]},
  {id:"logo-anahtarlik",n:"Logolu anahtarlık",c:"anahtarlik",art:"logo",s:"İşletmen için tanıtım hediyesi.",d:"İşletmenin logosunu kabartma olarak basıyoruz. Müşterilere hediye, personel anahtarlığı ya da etkinlik dağıtımı için. Toplu siparişte adet ve tarihe göre planlıyoruz.",o:[["Kişiselleştirme","Logo ve yazı"],["Renk","Kurumsal renklerine göre"],["Adet","Toplu üretime uygun"],["Onay","Önce tek örnek"]],x:["Seracılık ve tarım firmaları","Kafe ve restoranlar","Emlak ve galeriler"]}
 ];
@@ -1021,7 +1075,7 @@ if(document.fonts)document.fonts.ready.then(drawLamp);
 /* ---------- boyut + yardımcılar ---------- */
 let l3w=200;
 $('lW').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;l3w=+b.dataset.w;lampPrice();$('lW').querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b))});
-const LV='?v=20261213g';
+const LV='?v=20261213h';
 const loadJs=src=>new Promise((ok,no)=>{if(src.startsWith('lib/')&&!src.includes('?'))src+=LV;if(document.querySelector(`script[src="${src}"]`))return ok();const s=document.createElement('script');s.src=src;s.onload=ok;s.onerror=()=>no(new Error('Dosya yüklenemedi: '+src));document.head.appendChild(s)});
 const tr2a=t=>t.replace(/[çÇ]/g,'c').replace(/[ğĞ]/g,'g').replace(/[ıİ]/g,'i').replace(/[öÖ]/g,'o').replace(/[şŞ]/g,'s').replace(/[üÜ]/g,'u').replace(/[^a-zA-Z0-9]+/g,'-').replace(/^-|-$/g,'').toLowerCase()||'isim';
 /* ---------- anahtarlık tasarlayıcı ---------- */
@@ -1094,6 +1148,134 @@ $('pTxt').addEventListener('input',()=>{if(PL.back){PL.back=false;$('pSide').set
 $('pBack').addEventListener('input',()=>{if(!PL.back){PL.back=true;$('pSide').setAttribute('aria-pressed',true);$('pSide').textContent='Ön yüzü göster'}drawPlate()});
 $('pOrder').addEventListener('click',()=>{const b=$('pBack').value.trim();pre={t:'Plaka anahtarlık',q:$('pQty').value,col:lc(PBG[PL.bg][0])+' zemin',d:`Plaka: ${plateTxt()}\nŞerit: ${PST.find(x=>x[1]===PL.st)[0]}${b?`\nArka yüz: ${b}`:''}`,tz:{tip:'plaka-anahtarlik',plaka:plateTxt(),zemin:PL.bg,serit:PL.st,arka:b}}});
 drawPlate();
+
+/* ---------- harf magnet tasarlayıcı ---------- */
+/* önizleme, 3MF dosyasını üreten aynı geometriden (Urun3MF.harf) çizilir */
+const HMC=[["Turuncu","#ff7a1a"],["Kırmızı","#d7262e"],["Sarı","#ffcc1f"],["Yeşil","#2e9d5b"],["Turkuaz","#14a6a0"],["Mavi","#1b3fd6"],["Açık mavi","#7fb2ff"],["Mor","#7a3fd1"],["Pembe","#e8338a"],["Beyaz","#f4f4f0"],["Gri","#9aa0aa"],["Siyah","#22252b"],["Altın","#c9a24a"],["Kahverengi","#6b3b24"]];
+const HMS={balon:'Balon',ucak:'Uçak',araba:'Araba',kiraz:'Kiraz',fiyonk:'Fiyonk',kalp:'Kalp',yildiz:'Yıldız',cicek:'Çiçek',tac:'Taç',kelebek:'Kelebek'};
+const HMNF=[[1,'El yazısı'],[4,'Zarif'],[9,'Fırça'],[3,'Balon'],[0,'Yuvarlak'],[2,'Kalın']];
+const HMHF=[[2,'Kalın'],[0,'Yuvarlak'],[3,'Balon'],[10,'Klasik'],[5,'Retro']];
+const HMB=[[80,'8 cm'],[100,'10 cm'],[120,'12 cm'],[150,'15 cm']];
+const HM={harf:'M',yazi:'Meva',font:1,hf:2,boy:100,nc:8,bc:9,nx:0,ny:-18,ns:1,sel:'isim',
+  el:[{k:'balon',x:-24,y:62,s:30,r:0,c:5},{k:'ucak',x:-30,y:36,s:26,r:0,c:5},{k:'araba',x:2,y:36,s:26,r:0,c:1},{k:'kiraz',x:-38,y:12,s:26,r:0,c:1},{k:'fiyonk',x:36,y:12,s:26,r:0,c:8}]};
+let hmDrawn=null,hmBusy=false,hmAgain=false,hmReady=false,hmDrag=null,hmThumbs={};
+const hmTz=()=>({tip:'harf-magnet',harf:HM.harf,yazi:HM.yazi,font:HM.font,hf:HM.hf,boy:HM.boy,nc:HM.nc,bc:HM.bc,nx:+HM.nx.toFixed(1),ny:+HM.ny.toFixed(1),ns:+HM.ns.toFixed(2),el:HM.el.map(e=>({k:e.k,x:+e.x.toFixed(1),y:+e.y.toFixed(1),s:+e.s.toFixed(1),r:Math.round(e.r||0),c:e.c}))});
+const hmD=p=>p.map(pl=>'M'+pl.map(q=>q[0].toFixed(2)+' '+(-q[1]).toFixed(2)).join('L')+'Z').join('');
+const hmShade=(h,k)=>{const n=parseInt(h.slice(1),16),f=v=>Math.max(0,Math.min(255,Math.round(v*k)));return`rgb(${f(n>>16)},${f(n>>8&255)},${f(n&255)})`};
+function hmBox(polys){let x0=1e9,x1=-1e9,y0=1e9,y1=-1e9;polys.forEach(pl=>pl.forEach(([x,y])=>{x0=Math.min(x0,x);x1=Math.max(x1,x);y0=Math.min(y0,y);y1=Math.max(y1,y)}));return{x0,x1,y0,y1}}
+function hmState(sel){if(sel==='isim')return{x:HM.nx,y:HM.ny,s:HM.ns,r:0};const e=HM.el[sel];return e?{x:e.x,y:e.y,s:e.s,r:e.r||0}:null}
+async function hmRender(){
+  if(!hmReady)return; if(hmBusy){hmAgain=true;return} hmBusy=true;
+  try{
+    const tz=hmTz(),L=await Urun3MF.harf.layers(tz);
+    const drawn={isim:{x:tz.nx,y:tz.ny,s:tz.ns,r:0}};tz.el.forEach((e,i)=>drawn[i]={x:e.x,y:e.y,s:e.s,r:e.r});
+    const B=HM.boy,bb=L.bounds,m=B*0.08;
+    let x0=Math.min(-B*0.95,bb.min[0]-m),x1=Math.max(B*0.95,bb.max[0]+m),y0=Math.min(-B*0.95,-bb.max[1]-m),y1=Math.max(B*0.95,-bb.min[1]+m);
+    const w=Math.max(x1-x0,y1-y0);x0=(x0+x1)/2-w/2;y0=(y0+y1)/2-w/2;
+    const svg=$('hmSvg'),bc=HMC[HM.bc][1],sh=B*0.012;
+    svg.setAttribute('viewBox',`${x0} ${y0} ${w} ${w}`);
+    let s=`<defs><filter id="hmF" x="-20%" y="-20%" width="140%" height="140%"><feDropShadow dx="${sh*1.6}" dy="${sh*2.4}" stdDeviation="${sh*2}" flood-opacity=".45"/></filter><filter id="hmT" x="-20%" y="-20%" width="140%" height="140%"><feDropShadow dx="${sh*.5}" dy="${sh*.8}" stdDeviation="${sh*.5}" flood-opacity=".35"/></filter></defs>`;
+    s+=`<g data-sel="harf"><path d="${hmD(L.base)}" fill="${bc}" filter="url(#hmF)"/><path d="${hmD(L.letter)}" fill="${bc}" stroke="${hmShade(bc,.78)}" stroke-width="${B*0.008}"/></g>`;
+    const hit=p=>{const b=hmBox(p);return`<rect x="${b.x0}" y="${-b.y1}" width="${b.x1-b.x0}" height="${b.y1-b.y0}" fill="transparent"/>`};
+    L.els.forEach((e,i)=>{s+=`<g data-sel="${i}">${hit(e.polys)}<path d="${hmD(e.polys)}" fill="${HMC[e.c]?HMC[e.c][1]:'#888'}" filter="url(#hmT)"/></g>`});
+    if(L.name.length)s+=`<g data-sel="isim">${hit(L.name)}<path d="${hmD(L.name)}" fill="${HMC[HM.nc][1]}" filter="url(#hmT)"/></g>`;
+    s+=`<g id="hmOv"></g>`;
+    svg.innerHTML=s;hmDrawn=drawn;hmDrawn._L=L;
+    $('hmLoad').style.display='none';
+    hmOverlay();hmLive();hmWarn(L);
+  }catch(e){$('hmLoad').textContent='Önizleme hazırlanamadı. Sayfayı yenileyip tekrar dene.';$('hmLoad').style.display='grid'}
+  hmBusy=false; if(hmAgain){hmAgain=false;hmRender()}
+}
+function hmOverlay(){
+  const ov=$('hmOv');if(!ov||!hmDrawn)return;const sel=HM.sel;
+  if(sel==null||sel==='harf'){ov.innerHTML='';ov.removeAttribute('transform');hmSelBar();return}
+  const L=hmDrawn._L,polys=sel==='isim'?L.name:(L.els[sel]||{}).polys;if(!polys||!polys.length){ov.innerHTML='';hmSelBar();return}
+  const b=hmBox(polys),B=HM.boy,p=B*0.025,r=B*0.035,x0=b.x0-p,x1=b.x1+p,ya=-b.y1-p,yb=-b.y0+p;
+  ov.removeAttribute('transform');
+  ov.innerHTML=`<rect x="${x0}" y="${ya}" width="${x1-x0}" height="${yb-ya}" rx="${B*.02}" fill="none" stroke="#ffcc1f" stroke-width="${B*.008}" stroke-dasharray="${B*.03} ${B*.02}" pointer-events="none"/>
+   <circle class="hd" data-h="size" cx="${x1}" cy="${yb}" r="${r}" fill="#ffcc1f" stroke="#15110e" stroke-width="${B*.006}"/>
+   ${sel!=='isim'?`<line x1="${(x0+x1)/2}" y1="${ya}" x2="${(x0+x1)/2}" y2="${ya-B*.07}" stroke="#ffcc1f" stroke-width="${B*.008}" pointer-events="none"/><circle class="hr" data-h="rot" cx="${(x0+x1)/2}" cy="${ya-B*.07}" r="${r*.85}" fill="#fff" stroke="#15110e" stroke-width="${B*.006}"/>`:''}`;
+  hmSelBar();
+}
+function hmLive(){ /* sürüklerken: yeniden hesap gelene kadar çizili öğeyi dönüşümle taşı */
+  const sel=HM.sel;if(sel==null||sel==='harf'||!hmDrawn||!hmDrawn[sel])return;
+  const d=hmDrawn[sel],c=hmState(sel),k=c.s/d.s,t=`translate(${c.x} ${-c.y}) rotate(${-(c.r-d.r)}) scale(${k}) translate(${-d.x} ${d.y})`;
+  const g=$('hmSvg').querySelector(`[data-sel="${sel}"]`);if(g)g.setAttribute('transform',t);$('hmOv').setAttribute('transform',t);
+}
+function hmSelBar(){
+  const sel=HM.sel,el=$('hmSel');
+  const nm=sel==='isim'?'İsim':sel==='harf'||sel==null?'Zemin ve harf':HMS[(HM.el[sel]||{}).k]||'';
+  const ci=sel==='isim'?HM.nc:sel==='harf'||sel==null?HM.bc:(HM.el[sel]||{}).c;
+  $('hmCt').textContent=`${nm} · ${(HMC[ci]||HMC[0])[0]}`;
+  [...$('hmCol').children].forEach((b,i)=>b.setAttribute('aria-pressed',i===ci));
+  const st=sel!=null&&sel!=='harf';
+  el.innerHTML=`<b>Seçili: ${nm}</b>${st?`<button type="button" class="chip" data-a="kucult">Küçült</button><button type="button" class="chip" data-a="buyut">Büyüt</button>`:''}${st&&sel!=='isim'?`<button type="button" class="chip" data-a="dondur">Döndür</button><button type="button" class="chip" data-a="kopya">Kopyala</button><button type="button" class="chip" data-a="sil">Sil</button>`:''}`;
+}
+function hmWarn(L){
+  const used=new Set([HM.bc,...(HM.yazi.trim()?[HM.nc]:[]),...HM.el.map(e=>e.c)]),w=[];
+  if(L.islands>1)w.push('Bazı süsler harfe ya da isme değmiyor; ayrı parça olarak basılır. Biraz yaklaştırırsan beyaz kenar birleşir.');
+  if(used.size>4)w.push(`Tasarımda ${used.size} renk var. Yazıcımız tek baskıda en fazla 4 renk kullanır; bazı süsleri aynı renkte yapabilirsin.`);
+  if(L.w>240||L.h>240)w.push('Magnet tablaya sığmayacak kadar büyüdü; harf yüksekliğini küçült ya da süsleri yaklaştır.');
+  $('hmWarn').textContent=w.join(' ');
+}
+const hmPt=ev=>{const svg=$('hmSvg'),p=svg.createSVGPoint();p.x=ev.clientX;p.y=ev.clientY;const q=p.matrixTransform(svg.getScreenCTM().inverse());return{x:q.x,y:-q.y}};
+function hmSet(sel,st){if(sel==='isim'){HM.nx=st.x;HM.ny=st.y;HM.ns=st.s}else{Object.assign(HM.el[sel],st)}}
+function hmAdd(k,x,y){if(HM.el.length>=12){$('hmWarn').textContent='En fazla 12 süs ekleyebilirsin.';return}
+  const B=HM.boy,n=HM.el.length;if(x==null){x=((n*17)%60-30)*B/100;y=B*(0.5+((n*7)%3)*0.06)}
+  HM.el.push({k,x,y,s:B*.27,r:0,c:[5,1,2,8,3,7,0][n%7]});HM.sel=HM.el.length-1;hmRender()}
+function hmAct(a){const sel=HM.sel;if(sel==null||sel==='harf')return;const st=hmState(sel);
+  if(a==='kucult'||a==='buyut'){const k=a==='buyut'?1.12:1/1.12;st.s=sel==='isim'?Math.min(1.8,Math.max(.5,st.s*k)):Math.min(HM.boy*.8,Math.max(HM.boy*.1,st.s*k));hmSet(sel,st)}
+  if(a==='dondur'){st.r=((st.r||0)+15)%360;hmSet(sel,st)}
+  if(a==='kopya'){const e=HM.el[sel];if(HM.el.length<12){HM.el.push({...e,x:e.x+HM.boy*.1,y:e.y-HM.boy*.06});HM.sel=HM.el.length-1}}
+  if(a==='sil'){HM.el.splice(sel,1);HM.sel='harf'}
+  hmRender()}
+async function hmOpen(){
+  if(hmReady){hmRender();return}
+  try{await exLoad();if(!Urun3MF.harf)throw new Error('eski dosya');}catch(e){$('hmLoad').textContent='Tasarım aracı yüklenemedi. Sayfayı yenileyip tekrar dene.';return}
+  hmReady=true;
+  const tr=$('hmTray');tr.innerHTML=Object.entries(HMS).map(([k,n])=>`<button type="button" data-k="${k}" aria-label="${n} ekle" title="${n} ekle"><svg viewBox="-17 -17 34 34" aria-hidden="true"></svg></button>`).join('');
+  for(const k of Object.keys(HMS)){const p=await Urun3MF.harf.sticker(k);tr.querySelector(`[data-k="${k}"] svg`).innerHTML=`<path d="${hmD(p)}"/>`}
+  hmRender();
+}
+swatches($('hmCol'),HMC,HM.nc);
+$('hmNf').innerHTML=HMNF.map(([k,t])=>`<button type="button" class="chip" aria-pressed="${k===HM.font}" data-k="${k}">${t}</button>`).join('');
+$('hmHf').innerHTML=HMHF.map(([k,t])=>`<button type="button" class="chip" aria-pressed="${k===HM.hf}" data-k="${k}">${t}</button>`).join('');
+$('hmB').innerHTML=HMB.map(([k,t])=>`<button type="button" class="chip" aria-pressed="${k===HM.boy}" data-k="${k}">${t}</button>`).join('');
+pick($('hmCol'),b=>{const i=+b.dataset.i,sel=HM.sel;if(sel==='isim')HM.nc=i;else if(sel==null||sel==='harf')HM.bc=i;else HM.el[sel].c=i;hmRender()});
+pick($('hmNf'),b=>{HM.font=+b.dataset.k;hmRender()});
+pick($('hmHf'),b=>{HM.hf=+b.dataset.k;hmRender()});
+pick($('hmB'),b=>{const nb=+b.dataset.k,k=nb/HM.boy;HM.boy=nb;HM.nx*=k;HM.ny*=k;HM.el.forEach(e=>{e.x*=k;e.y*=k;e.s*=k});hmRender()});
+let hmTyp=0;
+$('hmH').addEventListener('input',()=>{HM.harf=$('hmH').value.trim()||'M';hmRender()});
+$('hmN').addEventListener('input',()=>{HM.yazi=$('hmN').value;clearTimeout(hmTyp);hmTyp=setTimeout(hmRender,150)});
+$('hmSel').addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(b)hmAct(b.dataset.a)});
+/* süs ekleme: dokununca harfin üstüne gelir, tuvale sürüklenirse bırakılan yere konur */
+let hmTrayK=null;
+$('hmTray').addEventListener('pointerdown',e=>{const b=e.target.closest('[data-k]');if(!b)return;hmTrayK=b.dataset.k;try{b.releasePointerCapture(e.pointerId)}catch(_){}});
+document.addEventListener('pointerup',e=>{if(!hmTrayK)return;const k=hmTrayK;hmTrayK=null;const svg=$('hmSvg'),r=svg.getBoundingClientRect();
+  if(e.clientX>=r.left&&e.clientX<=r.right&&e.clientY>=r.top&&e.clientY<=r.bottom){const p=hmPt(e);hmAdd(k,p.x,p.y)}else if(e.target.closest&&e.target.closest('#hmTray [data-k]'))hmAdd(k)});
+$('hmTray').addEventListener('keydown',e=>{const b=e.target.closest('[data-k]');if(b&&(e.key==='Enter'||e.key===' ')){e.preventDefault();hmAdd(b.dataset.k)}});
+/* tuvalde seç, taşı, büyüt, döndür */
+const hmSvgEl=$('hmSvg');hmSvgEl.setAttribute('tabindex','0');
+hmSvgEl.addEventListener('pointerdown',e=>{
+  const h=e.target.closest('[data-h]'),g=e.target.closest('[data-sel]'),p=hmPt(e);
+  if(h&&HM.sel!=null&&HM.sel!=='harf'){const st=hmState(HM.sel);hmDrag={m:h.dataset.h,p0:p,st0:{...st}}}
+  else if(g){const s=g.dataset.sel,sel=s==='harf'||s==='isim'?s:+s;HM.sel=sel;hmOverlay();if(sel!=='harf'){hmDrag={m:'move',p0:p,st0:{...hmState(sel)}}}}
+  else{HM.sel='harf';hmOverlay()}
+  if(hmDrag){hmSvgEl.setPointerCapture(e.pointerId);e.preventDefault()}
+});
+hmSvgEl.addEventListener('pointermove',e=>{if(!hmDrag)return;const p=hmPt(e),d=hmDrag,st={...d.st0};
+  if(d.m==='move'){st.x=d.st0.x+p.x-d.p0.x;st.y=d.st0.y+p.y-d.p0.y}
+  else if(d.m==='size'){const r0=Math.hypot(d.p0.x-d.st0.x,d.p0.y-d.st0.y)||1,r1=Math.hypot(p.x-d.st0.x,p.y-d.st0.y);st.s=HM.sel==='isim'?Math.min(1.8,Math.max(.5,d.st0.s*r1/r0)):Math.min(HM.boy*.8,Math.max(HM.boy*.1,d.st0.s*r1/r0))}
+  else if(d.m==='rot'){const a0=Math.atan2(d.p0.y-d.st0.y,d.p0.x-d.st0.x),a1=Math.atan2(p.y-d.st0.y,p.x-d.st0.x);st.r=Math.round(d.st0.r+(a1-a0)*180/Math.PI)}
+  hmSet(HM.sel,st);hmLive();hmRender()});
+const hmUp=()=>{if(hmDrag){hmDrag=null;hmRender()}};
+hmSvgEl.addEventListener('pointerup',hmUp);hmSvgEl.addEventListener('pointercancel',hmUp);
+hmSvgEl.addEventListener('keydown',e=>{const sel=HM.sel;if(sel==null||sel==='harf')return;const st=hmState(sel),k=e.shiftKey?6:2,mv={ArrowLeft:[-k,0],ArrowRight:[k,0],ArrowUp:[0,k],ArrowDown:[0,-k]}[e.key];
+  if(mv){e.preventDefault();st.x+=mv[0];st.y+=mv[1];hmSet(sel,st);hmRender()}else if((e.key==='Delete'||e.key==='Backspace')&&sel!=='isim'){e.preventDefault();hmAct('sil')}});
+$('hmOrder').addEventListener('click',()=>{const tz=hmTz(),cn=i=>lc(HMC[i][0]);
+  const els=HM.el.map(e=>`${HMS[e.k]} (${cn(e.c)})`).join(', ')||'yok';
+  pre={t:'Harf magnet',q:$('hmQty').value,col:`${cn(HM.bc)} zemin, ${cn(HM.nc)} isim`,d:`Baş harf: ${HM.harf.toLocaleUpperCase('tr-TR')}\nİsim: ${HM.yazi.trim()||'-'} (${HMNF.find(x=>x[0]===HM.font)[1]})\nHarf yüksekliği: ${HM.boy/10} cm\nSüsler: ${els}`,tz}});
 
 /* ---------- ay lambası tasarlayıcı ---------- */
 const MLIGHT=[["Turuncu",[[40,12,0],[255,122,26],[255,232,170]]],["Sıcak beyaz",[[48,34,18],[240,200,140],[255,248,232]]]];
@@ -1263,7 +1445,7 @@ function lampPrice(){$('lPrice').innerHTML=prHtml(LAMP_PR[l3w]||LAMP_PR[200])}
 lampPrice();
 [['kPrice','isim-anahtarlik'],['pPrice','plaka-anahtarlik'],].forEach(([e,id])=>{$(e).innerHTML=prHtml(PM[id].pr)});$('mPrice').innerHTML=prHtml(MOON_PR[M.cap]);
 document.querySelectorAll('[data-pr]').forEach(e=>{const p=PM[e.dataset.pr];if(p&&p.pr)e.innerHTML=prHtml(p.pr)});
-const TZ=[...SALE.filter(x=>x.c==='ramazan'||x.id==='qr-tabela').map(x=>[x.id,x.n]),["ay-lambasi","Ay lambası"],["isim-lambasi","Işıklı isim lambası"],["anahtarlik","İsim anahtarlık"],["plaka","Plaka anahtarlık"],...GEN.map(g=>[g.id,g.n]),...SALE.filter(x=>x.c!=='ramazan'&&x.id!=='qr-tabela').map(x=>[x.id,x.n])];
+const TZ=[["harf-magnet","Harf magnet"],...SALE.filter(x=>x.c==='ramazan'||x.id==='qr-tabela').map(x=>[x.id,x.n]),["ay-lambasi","Ay lambası"],["isim-lambasi","Işıklı isim lambası"],["anahtarlik","İsim anahtarlık"],["plaka","Plaka anahtarlık"],...GEN.map(g=>[g.id,g.n]),...SALE.filter(x=>x.c!=='ramazan'&&x.id!=='qr-tabela').map(x=>[x.id,x.n])];
 $('hubJump').innerHTML=TZ.map(([k,n])=>`<a class="chip" style="display:inline-flex;align-items:center;text-decoration:none" href="#tasarla-${k}">${n}</a>`).join('');
 $('stP').textContent=P.length;$('stT').textContent=TZ.length;
 
@@ -1366,7 +1548,7 @@ const SOC=(()=>{
 /* ana sayfa görsellerinde küçük fiyat */
 document.querySelectorAll('.hmos a[href^="#urun-"],.xmas a[href^="#urun-"]').forEach(a=>{const p=PM[a.getAttribute('href').slice(6)];if(p&&p.pr)a.insertAdjacentHTML('beforeend',`<em class="hp">${p.from?tl(p.pr)+"'den":tl(p.pr)}</em>`)});
 /* Tasarla: Ramazan, QR tabela ve ay lambası en üstte */
-['hurma-kutusu','ramazan-sayac','ucaylar-levha','hilal-susu','qr-tabela','ay-lambasi'].reverse().forEach(id=>{const a=$('dhub').querySelector(`a[href="#tasarla-${id}"]`);if(a)$('dhub').prepend(a)});
+['harf-magnet','hurma-kutusu','ramazan-sayac','ucaylar-levha','hilal-susu','qr-tabela','ay-lambasi'].reverse().forEach(id=>{const a=$('dhub').querySelector(`a[href="#tasarla-${id}"]`);if(a)$('dhub').prepend(a)});
 async function saveOrder(){
   if(fotoUp&&curTz&&(curTz.tip==='ay-lambasi'||curTz.tip==='litofan')){const ok=await Promise.race([fotoUp,new Promise(r=>setTimeout(()=>r(false),15000))]);if(!ok){delete curTz.foto;$('oDet').value=$('oDet').value.replace('Fotoğrafı sitede yükledim.','Fotoğraf yüklenemedi, WhatsApp\'tan göndereceğim.')}}
   const t=$('oType').value, body={p:{urun:t,adet:Math.max(1,parseInt($('oQty').value)||1),musteri_adi:$('oName').value,telefon:$('oTel').value,renk:$('oCol').value,detay:$('oDet').value,ne_zaman:$('oDate').value,tasarim:curTz&&curTzFor===t?curTz:null}};
@@ -1619,7 +1801,7 @@ async function panelInit(){
 $('pOut').onclick=async()=>{await sbc.auth.signOut();clearInterval(pTimer);showLogin('Çıkış yapıldı.')};
 
 /* ---------- yönlendirici ---------- */
-const TITLES={...Object.fromEntries(PAGES),siparis:'Sipariş',panel:'Sipariş paneli','tasarla-isim-lambasi':'Işıklı isim lambası tasarla','tasarla-anahtarlik':'İsim anahtarlık tasarla','tasarla-ay-lambasi':'Fotoğraflı ay lambası tasarla','tasarla-plaka':'Plaka anahtarlık tasarla',...Object.fromEntries(GEN.map(g=>['tasarla-'+g.id,g.n+' tasarla'])),...Object.fromEntries(SALE.map(x=>['tasarla-'+x.id,x.n+' tasarla']))};
+const TITLES={...Object.fromEntries(PAGES),siparis:'Sipariş',panel:'Sipariş paneli','tasarla-isim-lambasi':'Işıklı isim lambası tasarla','tasarla-anahtarlik':'İsim anahtarlık tasarla','tasarla-harf-magnet':'Harf magnet tasarla','tasarla-ay-lambasi':'Fotoğraflı ay lambası tasarla','tasarla-plaka':'Plaka anahtarlık tasarla',...Object.fromEntries(GEN.map(g=>['tasarla-'+g.id,g.n+' tasarla'])),...Object.fromEntries(SALE.map(x=>['tasarla-'+x.id,x.n+' tasarla']))};
 /* ---------- ziyaret sayacı (yöneticiler sayılmaz) ---------- */
 const TRK=(()=>{
   const ls=(k,v)=>{try{if(v===undefined)return localStorage.getItem('3dk-'+k);localStorage.setItem('3dk-'+k,v)}catch(e){return null}};
@@ -1662,6 +1844,7 @@ function route(){
   if(page==='tasarla-isim-lambasi')requestAnimationFrame(drawLamp);
   if(page==='tasarla-anahtarlik')drawKey();
   if(page==='tasarla-plaka')drawPlate();
+  if(page==='tasarla-harf-magnet')hmOpen();
   if(page.startsWith('tasarla-')&&EXG.includes(page.slice(8)))drawGen(page.slice(8));
   if(page.startsWith('tasarla-')&&SALE_IDS.includes(page.slice(8)))sxDraw(page.slice(8));
   if(page==='panel')panelInit();
