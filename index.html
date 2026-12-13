@@ -365,6 +365,24 @@ document.getElementById('introX').onclick=function(){clearTimeout(t1);clearTimeo
 </section>
 
 <style>
+.admbar{position:fixed;left:12px;bottom:12px;z-index:90;display:flex;flex-wrap:wrap;gap:6px;align-items:center;padding:6px 6px 6px 14px;border-radius:999px;background:#15110e;color:#f4f1ea;box-shadow:0 8px 24px rgba(0,0,0,.28);font-size:14px;max-width:calc(100vw - 24px)}
+.admbar button,.admbar a{border:0;border-radius:999px;padding:9px 14px;background:#2c2520;color:inherit;font:inherit;font-weight:700;cursor:pointer;text-decoration:none}
+.admbar button[aria-pressed="true"]{background:#ff7a1a;color:#15110e}
+.admbar :focus-visible{outline:3px solid #ffcc1f;outline-offset:2px}
+body.adm-edit main img{outline:3px dashed #ff7a1a;outline-offset:-3px;cursor:copy}
+.admdlg{border:0;border-radius:24px;padding:22px;width:min(520px,94vw);max-height:92vh;overflow:auto}
+.admdlg::backdrop{background:rgba(20,16,12,.6)}
+.admdlg form{display:grid;gap:12px}
+#admPv{width:100%;max-height:300px;object-fit:contain;border-radius:14px;background:var(--card)}
+.admtoast{position:fixed;left:50%;bottom:76px;transform:translate(-50%,20px);opacity:0;pointer-events:none;z-index:95;background:#15110e;color:#f4f1ea;padding:12px 18px;border-radius:14px;font-size:14.5px;max-width:min(92vw,460px);text-align:center;transition:opacity .2s,transform .2s}
+.admtoast.on{opacity:1;transform:translate(-50%,0)}
+.admbox{margin-top:24px;padding:18px;border-radius:20px;border:2px dashed #ff7a1a;display:grid;gap:12px}
+.apg{display:flex;flex-wrap:wrap;gap:10px}.apg figure{margin:0;display:grid;gap:6px;width:96px}.apg img{width:96px;height:96px;object-fit:cover;border-radius:12px}
+.exsat{display:grid;gap:10px;padding:14px;border-radius:16px;background:var(--card)}
+.exsh{display:flex;gap:8px;align-items:center}
+.exbad{display:inline-block;padding:2px 10px;border-radius:999px;background:#2e9d5b;color:#fff;font-size:12.5px;font-weight:800}
+.exc.exlive{box-shadow:0 0 0 3px #2e9d5b}
+@media (prefers-reduced-motion:reduce){.admtoast{transition:none}}
 .arl{display:grid;gap:10px;margin-top:14px}.arr{display:flex;gap:14px;align-items:center;justify-content:space-between;padding:14px 16px;border-radius:16px;background:var(--card)}.arr .btn{flex:none}.arw{color:#b3261e;font-size:13.5px;font-weight:700}@media(max-width:600px){.arr{flex-direction:column;align-items:flex-start}}
 .maker{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:clamp(22px,4vw,56px);align-items:start}
 .pv{position:sticky;top:90px}
@@ -954,7 +972,7 @@ const SALE=[
  {id:"dogum-plaketi",n:"Bebek doğum plaketi",d:"Bebeğin adı, doğum tarihi ve saati, kilosu ve boyu yazılı plaket; bebek odası kapısına ya da duvara iple asılır. Bulut, kalp ya da dikdörtgen. Yaklaşık 17×12 cm.",pr:200,c:"isim",s:"İsim, doğum tarihi, saat, kilo ve boy yazılı plaket.",o:[["Yazı", "İsim, tarih, kilo ve boy"], ["Şekil", "Bulut, kalp, dikdörtgen"], ["Asma", "İple"], ["Renk", "Zemin ve yazı ayrı"]],x:["Doğum hediyesi", "Bebek odası", "Hastane ziyareti"]},
  {id:"ev-tabelasi",n:"Ev şeklinde aile tabelası",d:"Bacalı ev silüeti, penceresi ayrı renkte; aile adın ve altında \"Hoş geldiniz\" gibi bir yazı. Kapıya iple asılır. Yaklaşık 19×13 cm.",pr:200,c:"isim",s:"Bacalı ev şeklinde, aile adı yazılı kapı tabelası.",o:[["Yazı", "Aile adı ve alt yazı"], ["Şekil", "Bacalı ev"], ["Asma", "İple"], ["Renk", "Zemin ve yazı ayrı"]],x:["Yeni ev hediyesi", "Kapı süsü", "Aileler"]},
  {id:"telefon-standi",n:"İsimli telefon standı",d:"Telefonu yaslayan eğimli sırt, önünde ismin yazılı dudak. Masa ve komodin için. 7,6 cm genişlik, 8,4 cm yükseklik.",pr:200,c:"hediye",s:"Önünde ismin yazan masa üstü telefon standı.",o:[["Yazı", "İsim, 12 harfe kadar"], ["Boyut", "7,6×8,4 cm"], ["Renk", "Gövde ve yazı ayrı"], ["Kullanım", "Masa, komodin"]],x:["Öğrenciler", "Ofis masası", "Küçük hediye"]}];
-const SALE_IDS=SALE.map(x=>x.id);
+const SALE_IDS=SALE.map(x=>x.id),SALE_FIX=[...SALE_IDS];
 SALE.forEach(x=>{const e=EX.find(y=>y.id===x.id);x.e=e;P.push({id:x.id,n:x.n,c:x.c,m:[I('s-'+x.id+'.jpg')],tz:'tasarla-'+x.id,sale:1,s:x.s,d:x.d+' Tasarla sayfasında kendi yazınla önizleyebilirsin.',o:x.o,x:x.x,pr:x.pr})});
 GEN.forEach(g=>P.push({id:g.id,n:g.n,c:g.c,gen:1,tz:'tasarla-'+g.id,s:g.s,d:g.d+' Tasarla sayfasında kendi yazınla önizleyebilirsin.',o:g.o,x:g.x}));
 /* fiyatlar (TL / adet). Işıklı isim lambası boyuta göre: LAMP_PR */
@@ -966,8 +984,9 @@ P.forEach(p=>{if(PRICES[p.id])p.pr=PRICES[p.id];const sx=SALE.find(x=>x.id===p.i
 const PM=Object.fromEntries(P.map(p=>[p.id,p]));
 const tl=n=>n.toLocaleString('tr-TR')+' TL';
 const prLabel=p=>p.pr?(p.from?tl(p.pr)+"'den başlayan":tl(p.pr)):'';
+const IP=x=>/^(https?:|data:|blob:)/.test(x)?x:'img/'+x;
 const cover=p=>p.m?(p.m[0].i||p.m[0].p):null;
-const pic=p=>p.m?`<img src="img/${cover(p)}" alt="${esc(p.n)}" loading="lazy">`:p.gen?genThumb(p.id):art(p.art);
+const pic=p=>p.m?`<img src="${IP(cover(p))}" alt="${esc(p.n)}" loading="lazy">`:p.gen?genThumb(p.id):art(p.art);
 const card=p=>`<a class="pc" href="#urun-${p.id}"><div class="im">${pic(p)}<span class="badge${p.real?' real':''}">${p.real?'Atölyeden':'Tasarım fikri'}</span>${p.tz?'<span class="badge r2">Tasarla</span>':p.m&&p.m.some(x=>x.v)?'<span class="badge r2">Video</span>':''}</div><div class="tx"><b>${esc(p.n)}</b><small>${esc(p.s)}</small>${p.pr?`<span class="price">${prLabel(p)}</span>`:''}<span class="meta"><span></span><span class="fv" role="button" tabindex="0" data-fv="${p.id}" aria-pressed="false" aria-label="Favorilere ekle"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20.5 4.3 13a4.8 4.8 0 0 1 7.7-5.6A4.8 4.8 0 0 1 19.7 13Z"/></svg><i></i></span></span></div></a>`;
 
 /* ---------- menüler ---------- */
@@ -1003,7 +1022,7 @@ $('q').addEventListener('input',renderList);
 let curP=null;
 function showMedia(k){
   const x=curP.m[k];
-  $('pdMain').innerHTML=x.v?`<video src="vid/${x.v}" poster="img/${x.p}" autoplay muted loop playsinline controls></video>`:`<img src="img/${x.i}" alt="${esc(curP.n)}">`;
+  $('pdMain').innerHTML=x.v?`<video src="vid/${x.v}" poster="img/${x.p}" autoplay muted loop playsinline controls></video>`:`<img src="${IP(x.i)}" alt="${esc(curP.n)}">`;
   document.querySelectorAll('#pdThumbs button').forEach((b,i)=>b.setAttribute('aria-pressed',i===k));
 }
 function renderProduct(id){
@@ -1011,7 +1030,7 @@ function renderProduct(id){
   const ct=CATS.find(c=>c[0]===p.c)[1];
   const i=P.indexOf(p), prev=P[(i-1+P.length)%P.length], next=P[(i+1)%P.length];
   $('pdCrumb').innerHTML=`<a href="#anasayfa">Ana sayfa</a>/<a href="#urunler">Ürünler</a>/<span>${esc(p.n)}</span>`;
-  const media=p.m?`<div class="main" id="pdMain"></div>${p.m.length>1?`<div class="thumbs" id="pdThumbs">${p.m.map((x,k)=>`<button type="button" data-k="${k}" aria-label="Görsel ${k+1}"><img src="img/${x.i||x.p}" alt="" loading="lazy">${x.v?'<span class="pl">▶</span>':''}</button>`).join('')}</div>`:''}`:`<div class="main">${p.gen?genThumb(p.id):art(p.art)}</div>`;
+  const media=p.m?`<div class="main" id="pdMain"></div>${p.m.length>1?`<div class="thumbs" id="pdThumbs">${p.m.map((x,k)=>`<button type="button" data-k="${k}" aria-label="Görsel ${k+1}"><img src="${IP(x.i||x.p)}" alt="" loading="lazy">${x.v?'<span class="pl">▶</span>':''}</button>`).join('')}</div>`:''}`:`<div class="main">${p.gen?genThumb(p.id):art(p.art)}</div>`;
   $('pd').innerHTML=`<div class="media">${media}</div>
   <div><a class="cat" href="#urunler" data-cat="${p.c}">${ct}</a><h1>${esc(p.n)}</h1>${p.pr?`<p class="pd-price">${p.from?`${tl(p.pr)}'den başlıyor<small>${p.sizes.map(([a,v])=>a+' '+tl(v)).join(', ')}</small>`:`${tl(p.pr)}<small> / adet</small>`}</p>`:''}<div class="soc"><button class="fv" type="button" data-fv="${p.id}" data-long="1" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20.5 4.3 13a4.8 4.8 0 0 1 7.7-5.6A4.8 4.8 0 0 1 19.7 13Z"/></svg><b>Favorilere ekle</b><i></i></button></div><p class="lede">${esc(p.d)}</p>
   ${p.real?'':'<p class="note" style="margin-top:12px">Görsel, ürünü anlatan bir önizleme çizimidir; senin siparişine göre tasarlanıp basılır.</p>'}
@@ -1024,6 +1043,7 @@ function renderProduct(id){
   if(p.m){showMedia(0); $('pdThumbs')?.addEventListener('click',e=>{const b=e.target.closest('button');if(b)showMedia(+b.dataset.k)})}
   $('related').innerHTML=[...P.filter(x=>x.c===p.c&&x!==p),...P.filter(x=>x.c!==p.c&&x!==p&&x.real)].slice(0,4).map(card).join('');
   SOC.yorumlar(p.id);
+  if(ADM.on)admProd(p);
   return true;
 }
 
@@ -1079,7 +1099,7 @@ if(document.fonts)document.fonts.ready.then(drawLamp);
 /* ---------- boyut + yardımcılar ---------- */
 let l3w=200;
 $('lW').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;l3w=+b.dataset.w;lampPrice();$('lW').querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b))});
-const LV='?v=20261213i';
+const LV='?v=20261213j';
 const loadJs=src=>new Promise((ok,no)=>{if(src.startsWith('lib/')&&!src.includes('?'))src+=LV;if(document.querySelector(`script[src="${src}"]`))return ok();const s=document.createElement('script');s.src=src;s.onload=ok;s.onerror=()=>no(new Error('Dosya yüklenemedi: '+src));document.head.appendChild(s)});
 const tr2a=t=>t.replace(/[çÇ]/g,'c').replace(/[ğĞ]/g,'g').replace(/[ıİ]/g,'i').replace(/[öÖ]/g,'o').replace(/[şŞ]/g,'s').replace(/[üÜ]/g,'u').replace(/[^a-zA-Z0-9]+/g,'-').replace(/^-|-$/g,'').toLowerCase()||'isim';
 /* ---------- anahtarlık tasarlayıcı ---------- */
@@ -1467,12 +1487,12 @@ const prHtml=n=>`Fiyat: <b>${tl(n)}</b> / adet`;
 /* ---------- satıştaki özel tasarımlar (Ramazan, QR tabela, spiral kase) ---------- */
 const SXS={};
 const sxSw=(id,k,lbl,cur)=>`<div><span class="lbl">${lbl}: <span data-name="${k}">${COLS[cur][0]}</span></span><div class="sw" data-grp="${k}">${COLS.map(([n,c],i)=>`<button type="button" style="background:${c}" aria-label="${n}" title="${n}" aria-pressed="${i===cur}" data-val="${i}"></button>`).join('')}</div></div>`;
-document.querySelector('[data-page="tasarla-ay-lambasi"]').insertAdjacentHTML('afterend',SALE.map(x=>{const e=x.e,ring=x.id==='spiral-kase';
+function sxSection(x){const e=x.e,ring=x.id==='spiral-kase';
  SXS[x.id]={v:Object.fromEntries(e.f.map(f=>[f[0],f[2]])),sh:e.sh?e.sh[0][0]:null,sz:e.sz?e.sz.d:null,font:e.font,body:e.body,text:ring?2:e.text,c3:e.c3};const S=SXS[x.id];
  return `<section data-page="tasarla-${x.id}">
 <div class="ph-hero band" style="padding-bottom:clamp(30px,4vw,48px)"><div class="wrap"><div class="crumb"><a href="#anasayfa">Ana sayfa</a>/<a href="#tasarla">Tasarla</a>/<span>${esc(x.n)}</span></div><h1>${esc(x.n)} tasarla</h1></div></div>
 <div class="band"><div class="wrap maker" data-sx="${x.id}">
- <div class="pv"><div class="preview" aria-live="polite"><svg viewBox="0 0 400 300" class="sxsvg" role="img" aria-label="${esc(x.n)} önizlemesi"><image href="img/s-${x.id}.jpg" x="50" y="0" width="300" height="300"/></svg></div><p class="note" style="text-align:center;margin-top:10px">${esc(x.d)}</p></div>
+ <div class="pv"><div class="preview" aria-live="polite"><svg viewBox="0 0 400 300" class="sxsvg" role="img" aria-label="${esc(x.n)} önizlemesi"><image href="${x.foto&&x.foto[0]?esc(x.foto[0]):`img/s-${x.id}.jpg`}" x="50" y="0" width="300" height="300"/></svg></div><p class="note" style="text-align:center;margin-top:10px">${esc(x.d)}</p></div>
  <div class="ctl">
   ${e.f.map(f=>`<div><label class="lbl" for="sx-${x.id}-${f[0]}">${f[1]}</label><input class="field" id="sx-${x.id}-${f[0]}" data-k="${f[0]}" maxlength="${f[3]}" value="${esc(f[2])}" autocomplete="off"></div>`).join('')}
   ${e.sz?`<div><span class="lbl">${e.sz.l}</span><div class="seg" data-grp="sz">${e.sz.o.map(v=>`<button type="button" class="chip" data-val="${v}" aria-pressed="${v===e.sz.d}">${v} ${e.sz.u}</button>`).join('')}</div></div>`:''}
@@ -1483,10 +1503,11 @@ document.querySelector('[data-page="tasarla-ay-lambasi"]').insertAdjacentHTML('a
   ${e.c3!=null?sxSw(x.id,'c3',e.c3l||'Süs rengi',S.c3):''}
   <div><label class="lbl" for="sx-${x.id}-q">Adet</label><div class="qty"><button type="button" data-q="-1" data-for="sx-${x.id}-q" aria-label="Azalt">−</button><input class="field" id="sx-${x.id}-q" type="number" min="1" value="1" inputmode="numeric"><button type="button" data-q="1" data-for="sx-${x.id}-q" aria-label="Artır">+</button></div></div>
   <p class="prl">${prHtml(x.pr)}</p><a class="btn btn-or" href="#siparis" data-act="order">Bu tasarımı sipariş et</a>
- </div></div></div></section>`}).join(''));
+ </div></div></div></section>`}
+document.querySelector('[data-page="tasarla-ay-lambasi"]').insertAdjacentHTML('afterend',SALE.map(sxSection).join(''));
 const sxTz=id=>{const S=SXS[id],e=SALE.find(x=>x.id===id).e,o={tip:id,...S.v,sekil:S.sh,font:S.font};if(e.sz)o[e.sz.k]=S.sz;return o};
 function sxDraw(id){const w=document.querySelector(`[data-sx="${id}"]`),S=SXS[id];exact('sx'+id,w.querySelector('.sxsvg'),sxTz(id),{body:COLS[S.body][1],text:COLS[S.text][1],extra:S.c3!=null?COLS[S.c3][1]:undefined})}
-document.querySelectorAll('[data-sx]').forEach(w=>{const id=w.dataset.sx,S=SXS[id],x=SALE.find(y=>y.id===id),e=x.e;
+function sxBind(w){const id=w.dataset.sx,S=SXS[id],x=SALE.find(y=>y.id===id),e=x.e;
  w.addEventListener('input',ev=>{const k=ev.target.dataset.k;if(k){S.v[k]=ev.target.value;sxDraw(id)}});
  w.addEventListener('click',ev=>{const b=ev.target.closest('button,a');if(!b)return;const grp=b.parentElement.dataset.grp;
   if(grp){b.parentElement.querySelectorAll('button').forEach(y=>y.setAttribute('aria-pressed',y===b));S[grp]=grp==='sh'?b.dataset.val:+b.dataset.val;const nm=w.querySelector(`[data-name="${grp}"]`);if(nm)nm.textContent=COLS[S[grp]][0];sxDraw(id)}
@@ -1494,8 +1515,10 @@ document.querySelectorAll('[data-sx]').forEach(w=>{const id=w.dataset.sx,S=SXS[i
    if(e.sz)L.push(`${e.sz.l}: ${S.sz} ${e.sz.u}`);if(e.sh)L.push(`${id==='qr-tabela'?'Tür':id==='ucaylar-levha'?'Motif':'Şekil'}: ${e.sh.find(y=>y[0]===S.sh)[1]}`);if(!e.nofont)L.push(`Yazı stili: ${lc(FONTS[S.font][0])}`);
    const col=ring?`halkalar ${lc(COLS[S.body][0])} ve ${lc(COLS[S.text][0])}`:`gövde ${lc(COLS[S.body][0])}, yazı ${lc(COLS[S.text][0])}${e.c3!=null?`, ${lc(e.c3l||'süs')} ${lc(COLS[S.c3][0])}`:''}`;
    pre={t:x.n,q:$(`sx-${id}-q`).value,col,d:L.join('\n'),tz:{...sxTz(id),govde:S.body,yazi_rengi:S.text,...(e.c3!=null?{c3:S.c3}:{})}}}});
-});
-$('dhub').insertAdjacentHTML('beforeend',SALE.map(x=>`<a class="dc" href="#tasarla-${x.id}"><div class="im"><img src="img/s-${x.id}.jpg" alt="" loading="lazy"></div><div class="tx"><h3>${esc(x.n)}</h3><p>${esc(x.s)}</p><span class="btn btn-or">Tasarlamaya başla</span></div></a>`).join(''));
+}
+document.querySelectorAll('[data-sx]').forEach(sxBind);
+const sxHub=x=>`<a class="dc" href="#tasarla-${x.id}"><div class="im"><img src="${x.foto&&x.foto[0]?esc(x.foto[0]):`img/s-${x.id}.jpg`}" alt="" loading="lazy"></div><div class="tx"><h3>${esc(x.n)}</h3><p>${esc(x.s)}</p><span class="btn btn-or">Tasarlamaya başla</span></div></a>`;
+$('dhub').insertAdjacentHTML('beforeend',SALE.map(sxHub).join(''));
 function lampPrice(){$('lPrice').innerHTML=prHtml(LAMP_PR[l3w]||LAMP_PR[200])}
 lampPrice();
 [['kPrice','isim-anahtarlik'],['pPrice','plaka-anahtarlik'],].forEach(([e,id])=>{$(e).innerHTML=prHtml(PM[id].pr)});$('mPrice').innerHTML=prHtml(MOON_PR[M.cap]);
@@ -1652,7 +1675,8 @@ document.addEventListener('click',e=>{
 /* ---------- yönetici paneli ---------- */
 const DURUM=[["yeni","Yeni"],["onaylandi","Onaylandı"],["baskida","Baskıda"],["hazir","Hazır"],["teslim","Teslim edildi"],["iptal","İptal"]];
 let sbc=null, PO=[], pFilter='all', pTimer=null, pReady=false;
-async function sbClient(){if(sbc)return sbc;await loadJs('lib/supabase.js');sbc=supabase.createClient(SB_URL,SB_KEY,{auth:{persistSession:true,detectSessionInUrl:true}});sbc.auth.onAuthStateChange(ev=>{if(ev==='PASSWORD_RECOVERY')showReset()});return sbc}
+let sbcP=null;
+async function sbClient(){if(sbc)return sbc;return sbcP||(sbcP=(async()=>{await loadJs('lib/supabase.js');sbc=supabase.createClient(SB_URL,SB_KEY,{auth:{persistSession:true,detectSessionInUrl:true}});sbc.auth.onAuthStateChange(ev=>{if(ev==='PASSWORD_RECOVERY')showReset()});return sbc})().catch(e=>{sbcP=null;throw e}))}
 const pnl=()=>$('pnl');
 const back=()=>location.origin+location.pathname+'#panel';
 function showLogin(msgTxt){
@@ -1736,7 +1760,7 @@ const EXS={};let exReady=false;
 function exInit(){
   if(exReady)return;exReady=true;
   const fontOpts=FONTS.map((f,i)=>`<option value="${i}">${f[0]}</option>`).join(''),colOpts=COLS.map((c,i)=>`<option value="${i}">${c[0]}</option>`).join('');
-  $('exG').innerHTML=EX.filter(e=>!SALE_IDS.includes(e.id)).map(e=>{EXS[e.id]={v:Object.fromEntries(e.f.map(f=>[f[0],f[2]])),sh:e.sh?e.sh[0][0]:null,sz:e.sz?e.sz.d:null,fc:e.cols?Object.fromEntries(e.cols.map(c=>[c[0],c[2]])):null,font:e.font,body:e.body,text:e.text,c3:e.c3};return `<article class="exc" data-ex="${e.id}">
+  $('exG').innerHTML=EX.filter(e=>!SALE_FIX.includes(e.id)).map(e=>{EXS[e.id]={v:Object.fromEntries(e.f.map(f=>[f[0],f[2]])),sh:e.sh?e.sh[0][0]:null,sz:e.sz?e.sz.d:null,fc:e.cols?Object.fromEntries(e.cols.map(c=>[c[0],c[2]])):null,font:e.font,body:e.body,text:e.text,c3:e.c3};return `<article class="exc" data-ex="${e.id}">
    <div class="exp"><svg class="exsvg" viewBox="0 0 400 300" aria-label="${esc(e.n)} önizleme"></svg></div>
    <div class="exf"><h3>${esc(e.n)}</h3><p class="note">${esc(e.d)}</p>
    ${e.f.map(f=>`<div><label class="lbl" for="ex-${e.id}-${f[0]}">${f[1]}</label><input class="field" id="ex-${e.id}-${f[0]}" data-k="${f[0]}" maxlength="${f[3]}" value="${esc(f[2])}"></div>`).join('')}
@@ -1747,9 +1771,14 @@ function exInit(){
    ${e.sh?`<div><span class="lbl">${e.id==='qr-tabela'?'Tür':'Şekil'}</span><div class="seg" data-grp="sh">${e.sh.map((x,i)=>`<button type="button" class="chip" data-val="${x[0]}" aria-pressed="${i?'false':'true'}">${x[1]}</button>`).join('')}</div></div>`:''}
    <div class="ex3"${e.nofont?' hidden':''}><div><label class="lbl" for="ex-${e.id}-font">Yazı tipi</label><select class="field" id="ex-${e.id}-font" data-s="font">${e.fonts?FONTS.map((f,i)=>e.fonts.includes(i)?`<option value="${i}">${f[0]}</option>`:'').join(''):fontOpts}</select>${e.fonts?'<small class="note">Sadece altı düz oturan yazı tipleri</small>':''}</div><div><label class="lbl" for="ex-${e.id}-body">Gövde rengi</label><select class="field" id="ex-${e.id}-body" data-s="body">${colOpts}</select></div>${e.c3!=null?`<div><label class="lbl" for="ex-${e.id}-c3">${e.c3l||'Orta katman'}</label><select class="field" id="ex-${e.id}-c3" data-s="c3">${colOpts}</select></div>`:''}<div><label class="lbl" for="ex-${e.id}-text">Yazı rengi</label><select class="field" id="ex-${e.id}-text" data-s="text">${colOpts}</select></div></div>
    <p class="note"><b>Boyut:</b> ${e.boy}<br><b>Fiyat için:</b> ${e.cmp}<br><span data-vol>Hacim hesaplanıyor…</span></p>
+   <div class="exsat" data-sat><div class="exsh"><b>Satış</b><span class="exbad" data-bad hidden>Satışta</span></div>
+    <div class="ex3"><div><label class="lbl" for="ex-${e.id}-fy">Fiyat (TL)</label><input class="field" type="number" min="0" inputmode="numeric" id="ex-${e.id}-fy" data-fy></div><div><label class="lbl" for="ex-${e.id}-kt">Kategori</label><select class="field" id="ex-${e.id}-kt" data-kt>${CATS.map(([k,t])=>`<option value="${k}">${t}</option>`).join('')}</select></div></div>
+    <div class="apg" data-phs></div>
+    <div class="oacts"><label class="btn btn-soft">Fotoğraf ekle<input type="file" accept="image/*" multiple hidden data-phin></label><button class="btn btn-or" type="button" data-canli>Satışa aç</button></div>
+    <p class="pmsg" data-smsg aria-live="polite"></p><p class="note" style="margin:0">Fotoğraf eklemezsen satışa açarken yukarıdaki önizlemeden fotoğraf hazırlanır.</p></div>
    <div class="oacts"><button class="btn btn-or" type="button" data-dl>3MF indir</button><button class="btn btn-soft" type="button" data-del>Sil</button></div><p class="pmsg" data-msg></p></div></article>`}).join('')+'<div id="exGone" class="note" style="grid-column:1/-1"></div>';
   exHidden();
-  EX.filter(e=>!SALE_IDS.includes(e.id)).forEach(e=>{const w=document.querySelector(`[data-ex="${e.id}"]`),S=EXS[e.id];
+  EX.filter(e=>!SALE_FIX.includes(e.id)).forEach(e=>{const w=document.querySelector(`[data-ex="${e.id}"]`),S=EXS[e.id];
     ['font','body','text','c3'].forEach(k=>{const q=w.querySelector(`[data-s="${k}"]`);if(q)q.value=S[k]});
     w.addEventListener('input',ev=>{const t=ev.target;if(t.dataset.k)S.v[t.dataset.k]=t.value;if(t.dataset.s)S[t.dataset.s]=+t.value;exDraw(e.id)});
     w.addEventListener('change',ev=>{const t=ev.target;if(t.dataset.s){S[t.dataset.s]=+t.value;exDraw(e.id)}
@@ -1765,12 +1794,12 @@ function exInit(){
 }
 async function exHidden(){const{data}=await sbc.from('kumluca_ornek_gizli').select('id');const g=new Set((data||[]).map(x=>x.id));
   EX.forEach(e=>{const w=document.querySelector(`[data-ex="${e.id}"]`);if(w)w.hidden=g.has(e.id)});
-  const gone=EX.filter(e=>g.has(e.id)&&!SALE_IDS.includes(e.id));$('exGone').innerHTML=gone.length?`<b>Silinen örnekler:</b> ${gone.map(e=>`${esc(e.n)} <button class="chip" type="button" data-geri="${e.id}">Geri getir</button>`).join(' ')}`:'';}
+  const gone=EX.filter(e=>g.has(e.id)&&!SALE_FIX.includes(e.id));$('exGone').innerHTML=gone.length?`<b>Silinen örnekler:</b> ${gone.map(e=>`${esc(e.n)} <button class="chip" type="button" data-geri="${e.id}">Geri getir</button>`).join(' ')}`:'';}
 document.addEventListener('click',async e=>{const b=e.target.closest('[data-geri]');if(!b)return;b.disabled=true;await sbc.from('kumluca_ornek_gizli').delete().eq('id',b.dataset.geri);exHidden()});
 /* örnekler: görünür olunca çiz (100+ örnek tek seferde çizilince telefon yavaşlar) */
 const exIO=('IntersectionObserver' in window)?new IntersectionObserver(es=>es.forEach(en=>{if(en.isIntersecting){exIO.unobserve(en.target);exDraw(en.target.dataset.ex)}}),{rootMargin:'300px'}):{observe:w=>exDraw(w.dataset.ex),unobserve(){}};
 let exCat='Tümü';
-function exFilterUI(){const L=EX.filter(e=>!SALE_IDS.includes(e.id)),cats=['Tümü',...new Set(L.map(e=>e.k||'Önceki örnekler'))];
+function exFilterUI(){const L=EX.filter(e=>!SALE_FIX.includes(e.id)),cats=['Tümü',...new Set(L.map(e=>e.k||'Önceki örnekler'))];
   $('exK').innerHTML=cats.map(c=>`<button class="chip${c===exCat?' on':''}" type="button" data-k="${esc(c)}">${esc(c)} <small>${c==='Tümü'?L.length:L.filter(e=>(e.k||'Önceki örnekler')===c).length}</small></button>`).join('');
   const go=()=>{const q=$('exQ').value.trim().toLocaleLowerCase('tr');let n=0;L.forEach(e=>{const w=document.querySelector(`[data-ex="${e.id}"]`);if(!w)return;const ok=(exCat==='Tümü'||(e.k||'Önceki örnekler')===exCat)&&(!q||(e.n+' '+e.d).toLocaleLowerCase('tr').includes(q));w.classList.toggle('fo',!ok);if(ok&&!w.hidden)n++});$('exN').textContent=n+' örnek'};
   $('exK').onclick=e=>{const b=e.target.closest('[data-k]');if(!b)return;exCat=b.dataset.k;$('exK').querySelectorAll('.chip').forEach(x=>x.classList.toggle('on',x===b));go()};
@@ -1799,6 +1828,7 @@ async function loadYorum(onlyCount){const{data,error}=await sbc.from('kumluca_yo
   const w=(data||[]).filter(y=>!y.onayli).length;$('pYm').innerHTML=w?`Yorumlar <i>${w}</i>`:'Yorumlar';if(onlyCount)return;
   $('ymG').innerHTML=error?`<p class="note">Yüklenemedi: ${esc(error.message)}</p>`:!data.length?'<p class="note">Henüz yorum yok.</p>':data.map(y=>`<div class="yi${y.onayli?'':' wait'}" data-yid="${y.id}"><div><b>${esc(y.ad)}</b> · <a href="#urun-${esc(y.urun)}">${esc(PM[y.urun]?PM[y.urun].n:y.urun)}</a>${y.puan?` · ${'★'.repeat(y.puan)}`:''} <small class="note">${new Date(y.tarih).toLocaleString('tr-TR')} · ${y.onayli?'Yayında':'Onay bekliyor'}</small></div><p style="margin:0;white-space:pre-wrap">${esc(y.metin)}</p><div class="oacts">${y.onayli?'<button class="btn btn-soft" type="button" data-ya="gizle">Yayından kaldır</button>':'<button class="btn btn-or" type="button" data-ya="onay">Onayla</button>'}<button class="btn btn-soft" type="button" data-ya="sil">Sil</button></div></div>`).join('')}
 async function showDash(email){
+  admOn();
   $('pOut').hidden=false; TRK.admin(); SOC.load();
   pnl().innerHTML=`<nav class="ptabs" id="pTabs" role="tablist" aria-label="Panel bölümleri">
    <button type="button" role="tab" data-pt="siparis">Siparişler <i id="ptS"></i></button><button type="button" role="tab" data-pt="istatistik">İstatistikler</button><button type="button" role="tab" data-pt="ziyaretci">Ziyaretçiler</button><button type="button" role="tab" data-pt="ornek">Örnekler</button><button type="button" role="tab" data-pt="arac">Araç parçaları</button><button type="button" role="tab" data-pt="yorum" id="pYm">Yorumlar</button><button type="button" role="tab" data-pt="yonetici">Yöneticiler</button></nav>
@@ -1812,7 +1842,7 @@ async function showDash(email){
   <section class="ptp" data-pp="yonetici" hidden><h2>Yöneticiler</h2><div class="pcard" style="margin:14px 0 20px"><p class="note">Şu an yönetici: <span id="admL">…</span></p><p class="note">Yeni yönetici önce bu sayfadan "Hesap oluştur" ile kaydolup e-postasını onaylamalı. Sonra e-postasını buraya yazıp ekle.</p><div><label class="lbl" for="admE">E-posta</label><input class="field" id="admE" type="email"></div><button class="btn btn-soft" type="button" id="admB">Yönetici ekle</button><p class="pmsg" id="admM"></p></div><p class="note">Giriş yapan: ${esc(email)}</p></section>`;
   const ptDone={};
   const ptShow=t=>{document.querySelectorAll('#pTabs [data-pt]').forEach(b=>{const on=b.dataset.pt===t;b.setAttribute('aria-selected',on);b.classList.toggle('on',on)});document.querySelectorAll('.ptp').forEach(x=>x.hidden=x.dataset.pp!==t);try{sessionStorage.setItem('3dk-pt',t)}catch(e){}
-    if(!ptDone[t]){ptDone[t]=1;if(t==='ziyaretci')loadStats(30);if(t==='ornek')exInit();if(t==='arac')arInit();if(t==='yorum')loadYorum();if(t==='istatistik')salesStats(30)}else if(t==='istatistik')salesStats(+(document.querySelector('#isD .on')||{dataset:{d:30}}).dataset.d)};
+    if(!ptDone[t]){ptDone[t]=1;if(t==='ziyaretci')loadStats(30);if(t==='ornek'){exInit();admSamples()}if(t==='arac')arInit();if(t==='yorum')loadYorum();if(t==='istatistik')salesStats(30)}else if(t==='istatistik')salesStats(+(document.querySelector('#isD .on')||{dataset:{d:30}}).dataset.d)};
   $('pTabs').addEventListener('click',e=>{const b=e.target.closest('[data-pt]');if(b)ptShow(b.dataset.pt)});
   $('isD').addEventListener('click',e=>{const b=e.target.closest('[data-d]');if(!b)return;$('isD').querySelectorAll('.chip').forEach(x=>x.classList.toggle('on',x===b));salesStats(+b.dataset.d)});
   ptShow((()=>{try{return sessionStorage.getItem('3dk-pt')||'siparis'}catch(e){return 'siparis'}})());
@@ -1854,7 +1884,7 @@ async function panelInit(){
     showDash(session.user.email);
   }catch(err){pnl().innerHTML=`<p class="note">Panel yüklenemedi: ${esc(err.message)}. Panel 3dkumluca.github.io adresinde çalışır.</p>`}
 }
-$('pOut').onclick=async()=>{await sbc.auth.signOut();clearInterval(pTimer);showLogin('Çıkış yapıldı.')};
+$('pOut').onclick=async()=>{await sbc.auth.signOut();admOff();clearInterval(pTimer);showLogin('Çıkış yapıldı.')};
 
 /* ---------- yönlendirici ---------- */
 const TITLES={...Object.fromEntries(PAGES),siparis:'Sipariş',panel:'Sipariş paneli','tasarla-isim-lambasi':'Işıklı isim lambası tasarla','tasarla-anahtarlik':'İsim anahtarlık tasarla','tasarla-harf-magnet':'Harf magnet tasarla','tasarla-ay-lambasi':'Fotoğraflı ay lambası tasarla','tasarla-plaka':'Plaka anahtarlık tasarla',...Object.fromEntries(GEN.map(g=>['tasarla-'+g.id,g.n+' tasarla'])),...Object.fromEntries(SALE.map(x=>['tasarla-'+x.id,x.n+' tasarla']))};
@@ -1884,6 +1914,159 @@ const TRK=(()=>{
   document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='hidden')send('')});
   return {page:h=>{if(h!=='panel')send(h)}, admin:()=>ls('yon','1')};
 })();
+/* ===================== yönetici: düzenleme modu, fotoğraflar, veritabanından satış ===================== */
+/* Müşteriler yalnızca okur (kumluca_icerik, kumluca_satis aktif satırlar). Yazma yetkisi veritabanında yalnız yöneticide. */
+const ADM={on:false,edit:false,C:{},S:[],SALL:null};
+const admGet=async q=>{const r=await fetch(SB_URL+'/rest/v1/'+q,{headers:{apikey:SB_KEY,Authorization:'Bearer '+SB_KEY}});if(!r.ok)throw new Error('HTTP '+r.status);return r.json()};
+const admLS=(k,v)=>{try{if(v===undefined)return JSON.parse(localStorage.getItem(k)||'null');localStorage.setItem(k,JSON.stringify(v))}catch(e){return null}};
+const admFirst=s=>{const m=String(s||'').match(/^.*?[.!?](\s|$)/);return (m?m[0]:String(s||'')).trim().slice(0,200)};
+const admBase=(p,b)=>{p._b={m:b.m,pr:b.pr,d:b.d}};
+function saleAdd(r){
+  const e=EX.find(y=>y.id===r.id);if(!e)return;
+  const foto=(r.foto||[]).filter(Boolean),m=foto.length?foto.map(i=>({i})):[{i:'logo-bg.webp'}],d=r.aciklama||e.d;
+  let x=SALE.find(y=>y.id===r.id);
+  if(x){if(!x.db)return;Object.assign(x,{n:r.ad,pr:r.fiyat,c:r.kategori,s:r.kisa||admFirst(d),d,foto});const p=PM[r.id];
+    if(p){Object.assign(p,{n:r.ad,c:r.kategori,s:x.s});admBase(p,{m,pr:r.fiyat,d:d+' Tasarla sayfasında kendi yazınla önizleyebilirsin.'})}return}
+  x={id:r.id,n:r.ad,d,pr:r.fiyat,c:r.kategori,s:r.kisa||admFirst(d),e,db:1,foto,
+     o:[["Kişiye özel",e.f.map(f=>f[1]).slice(0,3).join(', ')||'Renk seçimi'],["Boyut",e.boy||'Sorunuz'],["Renk","Gövde ve yazı ayrı"],["Üretim","3D baskı, Kumluca"]],
+     x:["Hediye","Kendine özel","Ev ve ofis"]};
+  SALE.push(x);SALE_IDS.push(x.id);
+  const p={id:x.id,n:x.n,c:x.c,m,tz:'tasarla-'+x.id,sale:1,db:1,s:x.s,d:x.d+' Tasarla sayfasında kendi yazınla önizleyebilirsin.',o:x.o,x:x.x,pr:x.pr};
+  admBase(p,p);P.push(p);PM[p.id]=p;
+  document.querySelector('[data-page="tasarla-ay-lambasi"]').insertAdjacentHTML('afterend',sxSection(x));
+  sxBind(document.querySelector(`[data-sx="${x.id}"]`));
+  $('dhub').insertAdjacentHTML('beforeend',sxHub(x));
+  TITLES['tasarla-'+x.id]=x.n+' tasarla';
+}
+function saleRemove(id){const x=SALE.find(y=>y.id===id);if(!x||!x.db)return;SALE.splice(SALE.indexOf(x),1);SALE_IDS.splice(SALE_IDS.indexOf(id),1);
+  const p=PM[id];if(p){P.splice(P.indexOf(p),1);delete PM[id]}
+  document.querySelector(`[data-page="tasarla-${id}"]`)?.remove();document.querySelector(`#dhub a[href="#tasarla-${id}"]`)?.remove()}
+function admApplyProducts(){
+  P.forEach(p=>{if(!p._b)admBase(p,p);const c=ADM.C['urun:'+p.id]||{},ek=c.ekler||[];
+    const m=ek.length?[...(p._b.m||[]),...ek.map(i=>({i}))]:p._b.m;if(m)p.m=m;else delete p.m;
+    if(!p.from)p.pr=c.fiyat!=null?c.fiyat:p._b.pr;p.d=c.aciklama||p._b.d});
+  SALE.forEach(x=>{const p=PM[x.id];if(!p)return;x.pr=p.pr;const el=document.querySelector(`[data-sx="${x.id}"] .prl`);if(el)el.innerHTML=prHtml(x.pr)});
+}
+/* sitedeki <img> fotoğraflarının yerine yöneticinin yüklediği fotoğraf ve açıklama */
+function admImg(img){const o=img.dataset.o||img.getAttribute('src');if(!o||!o.startsWith('img/'))return;const c=ADM.C[o];
+  if(c&&c.foto){img.dataset.o=o;if(img.getAttribute('src')!==c.foto)img.src=c.foto}else if(img.dataset.o&&img.getAttribute('src')!==o)img.src=o;
+  if(c&&c.aciklama)img.alt=c.aciklama;if(ADM.edit)img.title=(img.alt||'Açıklama yok')+' · '+o.slice(4)}
+const admScan=n=>{if(n.tagName==='IMG')admImg(n);else if(n.querySelectorAll)n.querySelectorAll('img').forEach(admImg)};
+new MutationObserver(ms=>{if(!ADM.edit&&!Object.keys(ADM.C).length)return;ms.forEach(m=>m.addedNodes.forEach(n=>n.nodeType===1&&admScan(n)))}).observe(document.body,{childList:true,subtree:true});
+function admData(C,S){
+  ADM.C=Object.fromEntries((C||[]).map(r=>[r.anahtar,r]));ADM.S=S||[];
+  const ids=new Set(ADM.S.map(r=>r.id));SALE.filter(x=>x.db&&!ids.has(x.id)).map(x=>x.id).forEach(saleRemove);
+  ADM.S.forEach(saleAdd);admApplyProducts();admScan(document.body);
+}
+function admRefresh(){const h=(location.hash||'').slice(1),on=document.querySelector('[data-page].on'),pg=on&&on.dataset.page;
+  if((h.startsWith('urun-')&&PM[h.slice(5)]&&pg!=='urun')||(h.startsWith('tasarla-')&&pg!==h&&document.querySelector(`[data-page="${h}"]`)))return route();
+  if(pg==='urun'&&h.startsWith('urun-')){renderProduct(h.slice(5));SOC.paint()}else if(pg==='urunler')renderList()}
+admData(admLS('3dk-icerik'),admLS('3dk-satis'));
+(async()=>{try{const[C,S]=await Promise.all([admGet('kumluca_icerik?select=*'),admGet('kumluca_satis?select=*&aktif=eq.true&order=sira.asc,eklendi.asc')]);
+  const same=JSON.stringify(C)===JSON.stringify(admLS('3dk-icerik'))&&JSON.stringify(S)===JSON.stringify(admLS('3dk-satis'));
+  admLS('3dk-icerik',C);admLS('3dk-satis',S);if(!same){admData(C,S);admRefresh()}}catch(e){}})();
+
+/* ---- yönetici araçları (yalnız yönetici oturumu açıkken) ---- */
+async function admShrink(file,max=1600){const bmp=await createImageBitmap(file);const k=Math.min(1,max/Math.max(bmp.width,bmp.height)),c=document.createElement('canvas');c.width=Math.round(bmp.width*k);c.height=Math.round(bmp.height*k);c.getContext('2d').drawImage(bmp,0,0,c.width,c.height);return new Promise(ok=>c.toBlob(ok,'image/jpeg',.86))}
+async function admUpload(blob){const name=`g/${Date.now().toString(36)}-${Math.random().toString(36).slice(2,8)}.jpg`;
+  const{error}=await sbc.storage.from('kumluca-gorsel').upload(name,blob,{contentType:'image/jpeg',cacheControl:'31536000'});if(error)throw error;
+  return sbc.storage.from('kumluca-gorsel').getPublicUrl(name).data.publicUrl}
+async function admSaveC(row){const{data,error}=await sbc.from('kumluca_icerik').upsert({...row,guncel:new Date().toISOString()}).select().single();if(error)throw error;
+  ADM.C[data.anahtar]=data;admLS('3dk-icerik',Object.values(ADM.C));return data}
+async function svgJpeg(svg){const vb=(svg.getAttribute('viewBox')||'0 0 400 300').split(/[\s,]+/).map(Number),W=1000,H=Math.round(W*vb[3]/vb[2]);
+  let s=new XMLSerializer().serializeToString(svg);s=s.replace(/^<svg/,`<svg width="${W}" height="${H}"`);if(!/xmlns=/.test(s))s=s.replace(/^<svg/,'<svg xmlns="http://www.w3.org/2000/svg"');
+  const url=URL.createObjectURL(new Blob([s],{type:'image/svg+xml'})),im=new Image();await new Promise((ok,no)=>{im.onload=ok;im.onerror=no;im.src=url});
+  const c=document.createElement('canvas');c.width=W;c.height=H;const g=c.getContext('2d');g.fillStyle='#f4f1ea';g.fillRect(0,0,W,H);g.drawImage(im,0,0,W,H);URL.revokeObjectURL(url);
+  return new Promise(ok=>c.toBlob(ok,'image/jpeg',.88))}
+function admOn(){
+  if(ADM.on)return;ADM.on=true;document.body.classList.add('adm');
+  document.body.insertAdjacentHTML('beforeend',`<div class="admbar" id="admBar" role="region" aria-label="Yönetici araçları"><b>Yönetici</b><button type="button" id="admEd" aria-pressed="false">Fotoğraf düzenleme kapalı</button><a href="#panel">Panel</a></div>
+  <dialog class="admdlg" id="admDlg" aria-labelledby="admH"><form method="dialog">
+   <h2 id="admH" style="margin:0">Fotoğrafı düzenle</h2><p class="note" id="admK" style="margin:0"></p>
+   <img id="admPv" alt="">
+   <label class="btn btn-soft" style="justify-self:start">Yeni fotoğraf seç<input type="file" accept="image/*" id="admFile" hidden></label>
+   <div><label class="lbl" for="admAlt">Açıklama</label><textarea class="field" id="admAlt" rows="2" maxlength="300"></textarea><small class="note">Fotoğrafta ne olduğunu kısaca yaz. Göremeyen ziyaretçiler ve Google bu yazıyı okur.</small></div>
+   <p class="pmsg" id="admMsg" aria-live="polite"></p>
+   <div class="oacts"><button class="btn btn-or" type="button" id="admSave">Kaydet</button><button class="btn btn-soft" type="button" id="admReset">Orijinal fotoğrafa dön</button><button class="btn btn-soft" type="button" id="admX">Vazgeç</button></div>
+  </form></dialog>`);
+  const ed=$('admEd');
+  ed.onclick=()=>{ADM.edit=!ADM.edit;document.body.classList.toggle('adm-edit',ADM.edit);ed.setAttribute('aria-pressed',ADM.edit);ed.textContent=ADM.edit?'Fotoğraf düzenleme açık':'Fotoğraf düzenleme kapalı';
+    if(ADM.edit){admScan(document.body);admToast('Değiştirmek istediğin fotoğrafa dokun. Bitince bu düğmeyle kapat.')}else document.querySelectorAll('main img[title]').forEach(i=>i.removeAttribute('title'))};
+  let cur=null,key=null,file=null;
+  document.addEventListener('click',ev=>{if(!ADM.edit)return;if(ev.target.closest('#admBar,#admDlg,.admbox,.exsat'))return;
+    let img=ev.target.closest('img');if(!img){const h=ev.target.closest('a,button,.im,figure');img=h&&h.querySelector('img')}
+    if(!img||!img.closest('main'))return;const o=img.dataset.o||img.getAttribute('src');if(!o||!o.startsWith('img/'))return;
+    ev.preventDefault();ev.stopPropagation();cur=img;key=o;file=null;$('admFile').value='';
+    const c=ADM.C[o]||{},n=[...document.querySelectorAll('img')].filter(i=>(i.dataset.o||i.getAttribute('src'))===o).length;
+    $('admPv').src=img.src;$('admAlt').value=c.aciklama||img.alt||'';$('admMsg').textContent='';
+    $('admK').textContent=`Dosya: ${o.slice(4)} · sitede ${n} yerde kullanılıyor; hepsi birlikte değişir.`;$('admReset').hidden=!c.foto;$('admDlg').showModal()},true);
+  $('admFile').onchange=e=>{file=e.target.files[0]||null;if(file)$('admPv').src=URL.createObjectURL(file)};
+  $('admX').onclick=()=>$('admDlg').close();
+  $('admSave').onclick=async()=>{const b=$('admSave');b.disabled=true;$('admMsg').textContent=file?'Fotoğraf yükleniyor…':'Kaydediliyor…';
+    try{const c=ADM.C[key]||{};const foto=file?await admUpload(await admShrink(file)):(c.foto||null);
+      await admSaveC({anahtar:key,foto,aciklama:$('admAlt').value.trim()||null});admScan(document.body);$('admDlg').close();admToast('Kaydedildi. Müşteriler sayfayı açınca yeni hâlini görür.')}
+    catch(e){$('admMsg').textContent='Kaydedilemedi: '+(e.message||e)}b.disabled=false};
+  $('admReset').onclick=async()=>{try{await admSaveC({anahtar:key,foto:null});admScan(document.body);$('admDlg').close();admToast('Orijinal fotoğrafa dönüldü.')}catch(e){$('admMsg').textContent='Olmadı: '+(e.message||e)}};
+  const h=(location.hash||'').slice(1);if(h.startsWith('urun-')&&PM[h.slice(5)])admProd(PM[h.slice(5)]);
+}
+function admOff(){ADM.on=ADM.edit=false;document.body.classList.remove('adm','adm-edit');$('admBar')?.remove();$('admDlg')?.remove();document.querySelectorAll('.admbox').forEach(x=>x.remove())}
+function admToast(t){let el=$('admT');if(!el){document.body.insertAdjacentHTML('beforeend','<div class="admtoast" id="admT" role="status"></div>');el=$('admT')}el.textContent=t;el.classList.add('on');clearTimeout(el._t);el._t=setTimeout(()=>el.classList.remove('on'),3800)}
+/* ürün sayfasında yönetici kutusu: fiyat, açıklama, ek fotoğraflar */
+function admProd(p){
+  if(!ADM.on||!$('pd'))return;document.querySelectorAll('.admbox').forEach(x=>x.remove());
+  const k='urun:'+p.id,c=ADM.C[k]||{},ek=c.ekler||[],col=$('pd').lastElementChild;
+  col.insertAdjacentHTML('beforeend',`<div class="admbox"><h3 style="margin:0">Yönetici: bu ürünü düzenle</h3>
+   <div><label class="lbl" for="apF">Fiyat (TL)</label>${p.from?`<p class="note" style="margin:0">Bu ürünün fiyatı boyuta göre değişiyor; boyut fiyatları için bize yaz.</p>`:`<input class="field" id="apF" type="number" min="0" inputmode="numeric" value="${p.pr||''}" style="max-width:180px">`}</div>
+   <div><label class="lbl" for="apD">Açıklama</label><textarea class="field" id="apD" rows="4" maxlength="500">${esc(p.d||'')}</textarea></div>
+   <div><span class="lbl">Bu ürüne eklediğin fotoğraflar</span><div class="apg" id="apG">${ek.length?ek.map((u,i)=>`<figure><img src="${esc(u)}" alt=""><button class="chip" type="button" data-apdel="${i}">Kaldır</button></figure>`).join(''):'<p class="note" style="margin:0">Henüz yok.</p>'}</div></div>
+   <div class="oacts"><label class="btn btn-soft">Fotoğraf ekle<input type="file" accept="image/*" multiple hidden id="apIn"></label><button class="btn btn-or" type="button" id="apSave">Fiyatı ve açıklamayı kaydet</button></div>
+   <p class="pmsg" id="apM" aria-live="polite"></p>
+   <p class="note" style="margin:0">İlk fotoğrafı değiştirmek için alttaki "Fotoğraf düzenleme" düğmesini aç ve fotoğrafa dokun.</p></div>`);
+  const msg=t=>$('apM').textContent=t,again=()=>{admApplyProducts();renderProduct(p.id);SOC.paint()};
+  $('apSave').onclick=async()=>{const f=$('apF'),pr=f&&f.value!==''?Math.max(0,parseInt(f.value,10)||0):null,d=$('apD').value.trim();
+    msg('Kaydediliyor…');try{await admSaveC({anahtar:k,fiyat:p.from?null:pr,aciklama:d&&d!==p._b.d?d:null});again();admToast('Ürün güncellendi.')}catch(e){msg('Kaydedilemedi: '+(e.message||e))}};
+  $('apIn').onchange=async e=>{const fs=[...e.target.files];if(!fs.length)return;msg(`${fs.length} fotoğraf yükleniyor…`);
+    try{const urls=[];for(const f of fs)urls.push(await admUpload(await admShrink(f)));await admSaveC({anahtar:k,ekler:[...((ADM.C[k]||{}).ekler||[]),...urls]});again();admToast('Fotoğraf eklendi.')}catch(er){msg('Yüklenemedi: '+(er.message||er))}};
+  $('apG').onclick=async e=>{const b=e.target.closest('[data-apdel]');if(!b||!confirm('Bu fotoğraf üründen kaldırılsın mı?'))return;const L=[...((ADM.C[k]||{}).ekler||[])];L.splice(+b.dataset.apdel,1);
+    try{await admSaveC({anahtar:k,ekler:L});again()}catch(er){msg('Olmadı: '+(er.message||er))}};
+}
+/* panel > örnekler: fiyat, kategori, fotoğraf, satışa aç */
+const admCat=e=>{const k=(e.k||'')+' '+e.n;return /ramazan|hilal|kandil/i.test(k)?'ramazan':/yılbaşı|noel|kardan|kar küre/i.test(k)?'yilbasi':/ışık|lamba/i.test(k)?'lamba':/anahtarlık/i.test(k)?'anahtarlik':/figür|diorama/i.test(k)?'figur':/isim/i.test(k)?'isim':'hediye'};
+async function admSamples(){
+  const{data,error}=await sbc.from('kumluca_satis').select('*');if(error)return;ADM.SALL=Object.fromEntries(data.map(r=>[r.id,r]));
+  document.querySelectorAll('#exG [data-ex]').forEach(w=>{const id=w.dataset.ex,e=EX.find(x=>x.id===id),b=w.querySelector('[data-sat]');if(!e||!b||b.dataset.on)return;b.dataset.on=1;
+    const q=s=>b.querySelector(s),msg=t=>q('[data-smsg]').textContent=t;
+    const draw=()=>{const r=ADM.SALL[id],on=!!(r&&r.aktif);q('[data-fy]').value=r&&r.fiyat!=null?r.fiyat:'';q('[data-kt]').value=r?r.kategori:admCat(e);
+      q('[data-phs]').innerHTML=(r&&r.foto||[]).map((u,i)=>`<figure><img src="${esc(u)}" alt=""><button type="button" class="chip" data-phdel="${i}">Kaldır</button></figure>`).join('');
+      q('[data-bad]').hidden=!on;q('[data-canli]').textContent=on?'Satıştan kaldır':'Satışa aç';w.classList.toggle('exlive',on)};
+    const up=async patch=>{const r=ADM.SALL[id]||{id,ad:e.n,kisa:admFirst(e.d),aciklama:e.d,kategori:q('[data-kt]').value,foto:[],aktif:false};
+      const row={...r,...patch,guncel:new Date().toISOString()};delete row.eklendi;
+      const{data,error}=await sbc.from('kumluca_satis').upsert(row).select().single();if(error)throw error;ADM.SALL[id]=data;draw();
+      const L=Object.values(ADM.SALL).filter(x=>x.aktif);admLS('3dk-satis',L);if(data.aktif)saleAdd(data);else saleRemove(id);admApplyProducts();return data};
+    draw();
+    b.addEventListener('change',async ev=>{const t=ev.target;
+      if(t.matches('[data-phin]')){const fs=[...t.files];if(!fs.length)return;msg(`${fs.length} fotoğraf yükleniyor…`);
+        try{const urls=[];for(const f of fs)urls.push(await admUpload(await admShrink(f)));await up({foto:[...((ADM.SALL[id]||{}).foto||[]),...urls]});msg('Fotoğraf eklendi.')}catch(er){msg('Yüklenemedi: '+(er.message||er))}t.value='';return}
+      if(t.matches('[data-fy],[data-kt]')&&ADM.SALL[id]){const fy=q('[data-fy]').value;try{await up({fiyat:fy===''?null:Math.max(0,parseInt(fy,10)||0),kategori:q('[data-kt]').value});msg('Kaydedildi.')}catch(er){msg('Kaydedilemedi: '+(er.message||er))}}});
+    b.addEventListener('click',async ev=>{
+      const d=ev.target.closest('[data-phdel]');if(d){const L=[...(ADM.SALL[id].foto||[])];L.splice(+d.dataset.phdel,1);try{await up({foto:L})}catch(er){msg('Olmadı: '+(er.message||er))}return}
+      const c=ev.target.closest('[data-canli]');if(!c)return;const r=ADM.SALL[id];c.disabled=true;
+      try{
+        if(r&&r.aktif){await up({aktif:false});msg('Satıştan kaldırıldı; müşteriler artık görmüyor.')}
+        else{const fy=parseInt(q('[data-fy]').value,10);if(!(fy>0)){msg('Önce fiyatı yaz.');q('[data-fy]').focus();c.disabled=false;return}
+          let foto=(r&&r.foto)||[];
+          if(!foto.length){msg('Fotoğraf yok; önizlemeden fotoğraf hazırlanıyor…');const sv=w.querySelector('.exsvg');if(!sv.dataset.ex)exDraw(id);
+            for(let i=0;i<40&&!sv.dataset.ex;i++)await new Promise(ok=>setTimeout(ok,250));if(!sv.dataset.ex)throw new Error('Önizleme hazır değil, biraz bekleyip tekrar dene');
+            foto=[await admUpload(await svgJpeg(sv))]}
+          await up({aktif:true,fiyat:fy,kategori:q('[data-kt]').value,foto});
+          msg('');q('[data-smsg]').innerHTML=`Satışa açıldı. <a href="#urun-${id}">Ürün sayfasını gör</a> · <a href="#tasarla-${id}">Tasarla sayfası</a>`}
+      }catch(er){msg('Olmadı: '+(er.message||er))}c.disabled=false});
+  });
+}
+/* oturum açık bir yöneticiyse çubuğu göster; müşterilerde supabase hiç yüklenmez */
+(async()=>{let has=false;try{has=Object.keys(localStorage).some(k=>/^sb-.*-auth-token$/.test(k))}catch(e){}if(!has)return;
+  try{await sbClient();const{data:{session}}=await sbc.auth.getSession();if(!session)return;const{data:ok}=await sbc.rpc('kumluca_yonetici_mi');if(ok)admOn()}catch(e){}})();
+
 function route(){
   let h=(location.hash||'#anasayfa').slice(1);
   if(h==='kisiye-ozel')h='tasarla';
