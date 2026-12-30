@@ -1015,7 +1015,7 @@ const MOON_PR={8:350,10:400,12:450,15:500};
 PRICES['ay-lambasi']=350;
 P.forEach(p=>{if(PRICES[p.id])p.pr=PRICES[p.id];const sx=SALE.find(x=>x.id===p.id);if(sx)p.pr=sx.pr;if(p.id==='isim-lambasi'||p.id==='el-yazisi-isimlik'){p.from=1;p.sizes=Object.entries(LAMP_PR).map(([w,v])=>[w/10+' cm',v])}if(p.id==='ay-lambasi'){p.from=1;p.sizes=Object.entries(MOON_PR).map(([d,v])=>[d+' cm',v])}});
 const PM=Object.fromEntries(P.map(p=>[p.id,p]));
-const tl=n=>n.toLocaleString('tr-TR')+' TL';
+const tl=n=>(n==null||n===''||isNaN(+n))?'Fiyat için yazın':(+n).toLocaleString('tr-TR')+' TL'; // fiyatı boş ürün siteyi çökertmesin
 const prLabel=p=>p.pr?(p.from?tl(p.pr)+"'den başlayan":tl(p.pr)):'';
 const IP=x=>/^(https?:|data:|blob:)/.test(x)?x:'img/'+x;
 const cover=p=>p.m?(p.m[0].i||p.m[0].p):null;
